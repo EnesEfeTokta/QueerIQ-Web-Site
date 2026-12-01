@@ -1,0 +1,82 @@
+QueerIQ: Trivia for LGBTQIA+ – Terms of Use
+
+Version 1.1 – Effective and last updated: November 28, 2026
+
+1. Service Provider and General Information
+App / Platform: QueerIQ: Trivia for LGBTQIA+
+URL of These Terms: https://queer-iq.enesefetokta.com/terms.html
+Service Provider: Enes Efe Tokta (individual developer), Turkey
+Contact: queer-iq@enesefetokta.com or enesefetokta009@gmail.com
+
+By downloading, creating an account in, or using QueerIQ, you agree to these Terms. How your personal data is processed is explained in our Privacy Policy at https://queer-iq.enesefetokta.com/privacy.html, which forms an integral part of these Terms. If you do not agree to these Terms, do not use the app.
+
+2. Age Limit and User Eligibility (18+)
+QueerIQ is strictly for adults aged 18 and older. Anyone registering for or using the app represents that they are at least 18 years old and agree to be bound by these Terms. Age is not separately verified by the developer; if a user is found to be under 18, their account and data may be deleted.
+
+3. Health and Educational Content Disclaimer
+Content Scope: Information on sexual health, protection methods (such as condoms and PrEP), and reproductive health included in Queer Academy and trivia questions is for general awareness and educational purposes only.
+Not Medical Advice: Nothing in the app replaces professional medical advice, clinical diagnosis, or treatment. Always consult a qualified healthcare professional before making decisions about your health. In a medical emergency, call your local emergency number (112 in Turkey).
+Accuracy: We strive to keep content accurate and up to date; however, medical information may change over time and may not apply the same way in every country. If you notice an error, please report it to queer-iq@enesefetokta.com.
+
+4. User Accounts and Acceptable Use
+Account Security: You are responsible for keeping your account credentials (email account, password, and verification codes) secure. Your account is personal and may not be transferred or shared.
+Username and Avatar: Your chosen username must not impersonate anyone else and must be free of hate speech, harassment, or obscene language. You can report inappropriate usernames to queer-iq@enesefetokta.com; we reserve the right to change or remove such names.
+Prohibited Conduct:
+Attempting to gain unauthorized access to the app's server infrastructure, APIs, or database.
+Using bots, automation, or similar methods to earn unfair XP or manipulate Ship Battles votes.
+Reverse-engineering the app to copy it or harming its infrastructure (except where permitted by law).
+Using the platform for hate speech, harassment, threats, or illegal purposes.
+Attempting to access other users' accounts or collecting their personal information without permission.
+Account Suspension / Deletion: If we detect any violation of these rules, we reserve the right to temporarily suspend or permanently close your account, with or without prior notice. To appeal an account closure, you may write to our contact email. You may also permanently delete your account at any time inside the app (Profile → Delete Account) or through the other methods described in the Privacy Policy.
+Important: Deleting your account does not automatically cancel subscriptions you started through Google Play. If you do not want to be charged further, you must cancel your subscription separately on Google Play before deleting your account.
+
+5. Advertising
+The free version of the app displays ads through third-party ad networks (Google AdMob, Meta, and Unity Ads). The respective advertisers are responsible for the content of their ads. Details about your ad personalization preferences can be found in the Privacy Policy.
+
+6. Intellectual Property Rights
+App Assets: The QueerIQ name, logo, custom interface designs, badge illustrations, question database, and software code belong to developer Enes Efe Tokta. They may not be copied, reproduced, or commercially distributed without written permission. You are granted a limited, non-exclusive, non-transferable right to use the app for personal, non-commercial purposes.
+Third-Party References: Names of TV shows, films, books, or fictional characters mentioned in trivia questions and the Ship Battles section belong to their respective rights holders. These names are referenced for educational, critical, and cultural trivia purposes within the scope permitted by applicable law (including quotation provisions under Turkish Law No. 5846 on Intellectual and Artistic Works and similar exceptions in other jurisdictions). QueerIQ is not endorsed by or affiliated with the mentioned works or rights holders.
+Copyright Infringement Notice: If you believe any content infringes your rights, you can send a notice specifying the content and your ownership to queer-iq@enesefetokta.com; we will review the notice and edit or remove the content if necessary.
+
+7. Scoring and Reward System
+In QueerIQ, XP (experience points), levels, Pride Badges, and success rates are used solely to show your in-app progress and make the game enjoyable. They have no real-world monetary value, cannot be converted into cash, products, or other rewards, and cannot be transferred.
+
+7.1 XP Earning Rules
+a) Trivia rounds: You have 15 seconds for each question. The XP you earn in a round depends on your success rate in that round.
+Speed bonus: If you answer a question correctly within the first 5 seconds, you earn +5 XP. The speed bonus is part of the round's XP: if your round success rate is below 50%, no XP is awarded, including the bonus.
+b) Queer Academy content: You earn 20 XP the first time you complete an academy item. Repeating the same item does not award additional XP.
+c) Ship Battles: You earn 30 XP for each vote you cast in Ship Battles.
+
+7.2 Success Rate
+Success rate is independent of XP and is calculated individually for each question. All questions presented to you since installing the app are counted; wrong answers and unanswered questions (where time runs out) are treated the same. Success rate is calculated by dividing the number of correct answers by the total number of questions.
+Example: If you answer 60 out of 100 questions correctly, 30 incorrectly, and leave 10 unanswered, your success rate is 60%. Success rate ranges from 0% to 100%. Currently, success rate is calculated only on a per-question basis; additional metrics may be added in the future.
+
+7.3 General Rules
+When your account is deleted, your XP, level, badge, and success rate data are also deleted.
+We reserve the right to adjust or reset XP, badges, and rates found to have been obtained unfairly through bots, automation, or bugs/exploits (see Section 4).
+We may correct XP or rates miscalculated due to a technical error.
+We may update these rules and XP amounts; significant changes will be announced as described in Section 11.
+
+8. Monetization and In-App Features
+Payment Infrastructure: In-app subscriptions (QueerIQ+) and one-time digital items (extra lives, lifeline packs, special trivia packs) are purchased exclusively through Google Play Billing. The developer does not see or store your credit card or bank details.
+Pricing and Billing Period: The current price of each subscription, billing period (monthly or annual), and any free trial or discount terms are clearly displayed on the purchase screen before you buy. The information shown on the purchase screen is binding.
+Auto-Renewal: QueerIQ+ subscriptions automatically renew according to the selected period (monthly or annual). Unless canceled at least 24 hours before the end of the current period, the next period's fee will be charged to your Google Play account.
+Cancellation and Management: You can manage or cancel your subscription at any time from Google Play Store → Payments & subscriptions → Subscriptions. Cancellation takes effect at the end of the current billing period; your premium benefits (such as 5-minute life regeneration, offline mode, etc.) continue for the remainder of that period.
+Refunds and Right of Withdrawal: Refund requests are handled through Google Play under Google Play's refund policy. For digital content and services, your statutory right of withdrawal may end once performance begins with your consent. However, mandatory consumer rights in your country (for example, if the service cannot be provided due to a technical failure, or statutory withdrawal rights in the EU/UK) are reserved and are not limited by these Terms.
+Virtual Items: Fast life regeneration, lifelines, trivia packs, and XP points only grant a right to use them within the app; they have no real-world monetary value, cannot be cashed out, and cannot be transferred. Unused virtual items become void if your account is deleted or closed.
+Price Changes: We reserve the right to update subscription prices. Price increases will be notified to you via Google Play before taking effect, and your consent will be requested where required. If you do not agree, your subscription will not renew at the new price.
+
+9. Service Interruptions and Changes
+We aim to provide the app without interruption or errors; however, temporary access issues may occur due to server maintenance, third-party service outages, or extraordinary circumstances. We may modify or remove features and content from time to time. If a paid feature cannot be provided, your statutory rights (including a refund) remain reserved.
+
+10. Limitation of Liability
+To the extent permitted by law, the app is provided "as is" and "as available." To the maximum extent permitted by law, the developer cannot be held liable for indirect damages arising from the use of or inability to use the app. This limitation does not apply to liability arising from intent or gross negligence, death or personal injury, or other liabilities that cannot be limited by law.
+
+11. Changes to These Terms
+We may update these Terms from time to time. We will announce significant changes in the app or on our website before they take effect. Continuing to use the app after changes take effect means you accept the updated Terms. If you do not agree, you may delete your account.
+
+12. Governing Law and Disputes
+These Terms are governed by the laws of the Republic of Turkey. Turkish courts and enforcement offices have jurisdiction over disputes. However, as a consumer, mandatory consumer protection laws of your country of residence and your right to apply to courts or consumer arbitration bodies in that country remain reserved. In Turkey, you may apply to the relevant Consumer Arbitration Committee or Consumer Court for consumer complaints.
+
+13. Severability and Contact
+If any provision of these Terms is held to be invalid, the remaining provisions remain in full force and effect. For questions, complaints, and requests, contact: queer-iq@enesefetokta.com or enesefetokta009@gmail.com

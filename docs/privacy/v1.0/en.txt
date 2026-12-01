@@ -1,0 +1,68 @@
+QueerIQ: Trivia for LGBTQIA+ – Privacy Policy and Data Protection Notice
+
+Last updated: November 19, 2026
+
+1. Data Controller
+Enes Efe Tokta (Individual Developer), Turkey
+Contact: queer-iq@enesefetokta.com or enesefetokta009@gmail.com
+Website: https://queer-iq.enesefetokta.com
+
+This policy applies to the QueerIQ mobile app and website. It has been prepared in accordance with KVKK (Turkish Personal Data Protection Law), GDPR, and CCPA/CPRA principles.
+
+2. Data We Collect
+Account Information: Email address, username/display name, avatar chosen in the app, and unique user ID (UUID). If you sign in with Google or Facebook, we only receive the basic information required to sign you in (email address and name).
+In-App Activity: Trivia scores, XP, level, lives/hearts count, completed Queer Academy cards, Pride Badges, and Ship Battles votes.
+Technical Data: IP address (temporarily processed in server logs for security and spam prevention), device model, operating system and app version, crash and error logs, advertising ID, and app usage statistics.
+Data We Do Not Collect: GPS/precise location, contacts, SMS, call logs, camera, microphone, biometric data, health data, or bank/card details. Note: Approximate location (city/country level) may be derived from your IP address by advertising and security services.
+
+3. About Sexual Orientation and Gender Identity
+QueerIQ is a trivia game about LGBTQIA+ history and culture. You are not asked to state your sexual orientation or gender identity to create an account or use the app, and we do not record this information. We do not infer this information from your use of the app, build profiles for this purpose, or use this context for ad targeting. Your email address and usage data are not analyzed for this purpose.
+
+4. Why and on What Legal Basis We Process Data
+Performance of a Contract: Creating your account, saving your progress, running the app, and authenticating you via social sign-in.
+Legitimate Interest: Security, abuse and spam prevention, debugging, and maintaining app stability.
+Explicit Consent: Personalized ads, use of the advertising ID, optional analytics, and notifications. You can withdraw your consent at any time in the app or device settings.
+Legal Obligation: Fulfilling valid requests from authorized public authorities.
+
+5. Service Providers and Sub-processors
+Supabase Inc.: Database, authentication, and server functions.
+Resend: Verification code (OTP), password reset, and account deletion emails.
+Cloudflare, Inc.: DNS, DDoS protection, and SSL/TLS.
+Google LLC (Firebase): Analytics and crash reporting.
+Sign in with Google and Sign in with Meta (Facebook): Only if you choose to use them.
+Ad Networks: Google AdMob, Meta Ads/Audience Network, and Unity Ads. To display ads, these providers may process data such as your advertising ID, IP address, and device information under their own privacy policies.
+Google Play Billing: Payments are processed by Google; we do not see your card details.
+
+6. Advertising
+The app displays ads. You can manage your ad personalization preferences inside the app (via the consent screen shown at launch in the EU/UK). If you decline personalization, only non-personalized ads will be shown. You can also reset or disable your advertising ID in your device settings. We do not target ads—or request ad targeting—based on sensitive categories such as sexual orientation or gender identity.
+
+7. Sale and Sharing of Data (CCPA/CPRA)
+We do not sell your data for money. However, sharing data such as your advertising ID with ad networks may be considered "sharing" under California law. If you do not want this, you can turn off personalized ads in the app's ad preferences or opt out by writing to queer-iq@enesefetokta.com. You will not face discrimination for exercising this right.
+
+8. International Data Transfers
+Your data may be processed outside Turkey (such as in the US or EU) on the infrastructure of Supabase, Resend, Cloudflare, Google, and ad networks. These transfers are carried out in compliance with Article 9 of KVKK, appropriate safeguards under GDPR (such as Standard Contractual Clauses), and applicable laws. Industry-standard safeguards, such as TLS encryption in transit and encryption at rest, are used.
+
+9. Data Retention
+Your data is kept for as long as your account remains active. OTP and security logs are automatically deleted once they expire. When you delete your account, your data is removed from active systems; it may remain in technical backups for up to 30 days before being permanently erased. Where required by law, relevant records may be retained for the legally required period.
+
+10. Deleting Your Account and Data
+In the App: Profile → Delete Account. Accounts created with email/password require your password and a 6-digit email code; accounts created with Google/Facebook require an email code or re-authentication.
+On the Web: Requests submitted via https://queer-iq.enesefetokta.com/delete-account are processed within 5 business days at the latest.
+By Email: Send a deletion request to queer-iq@enesefetokta.com or enesefetokta009@gmail.com. Your request will be processed within 5 business days at the latest.
+If you signed in with Facebook, you can also remove app access from your Facebook settings and request data deletion using the methods above.
+
+11. Age Limit
+QueerIQ is for users aged 18 and older; it is not intended for children under 18. If we learn that data belonging to someone under 18 has been collected, we will delete the account and data, and manage ad requests in a non-child-directed manner.
+
+12. Your Rights
+KVKK Article 11 (Turkey): The right to learn whether your data is processed; to request information; to learn whether it is used for its intended purpose; to know third parties to whom it is transferred domestically or abroad; to request correction if incomplete or inaccurate; to request deletion or destruction; to request notification of these actions to third parties; to object to an adverse outcome resulting from automated analysis; and to claim compensation for damages caused by unlawful processing.
+GDPR (EU/UK): The right of access, rectification, erasure, restriction of processing, data portability, objection, withdrawal of consent, and the right to lodge a complaint with a supervisory authority.
+CCPA/CPRA (California): The right to know, delete, correct, opt out of sharing, and non-discrimination.
+
+For Requests: Contact queer-iq@enesefetokta.com or enesefetokta009@gmail.com. We respond to requests within statutory timeframes (no later than 30 days under KVKK).
+
+13. Security
+We apply reasonable technical and administrative measures—such as encryption in transit (TLS), access controls, and authentication—to protect your data. However, no data transmission over the internet can be guaranteed to be 100% secure.
+
+14. Changes to This Policy
+We may update this policy from time to time. We will announce significant changes in the app or on our website. The latest version is always published on this page.

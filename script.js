@@ -1,268 +1,2216 @@
 /**
- * QueerIQ — Official Website Core Engine
- * Modules: Mobile Navigation, Interactive Trivia Simulator, FAQ Accordion,
- *          Smooth Anchor Scroll & Support Fund Simulator
- * Zero Build / Vanilla JS — GitHub Pages Ready
+ * QueerIQ Promotional Website JavaScript
+ * Bilingual Engine (TR <-> EN) & Interactive Trivia Simulator
+ * Dedicated Legal Pages Navigation (No Popups/Modals)
+ * Zero Emojis - Cupertino Minimalist Interactivity
  */
 
-document.addEventListener('DOMContentLoaded', () => {
+(function () {
   'use strict';
 
   // ===================================================================
-  // 1. Mobile Navigation Drawer
+  // Translation Dictionary (Turkish & English)
   // ===================================================================
-  const mobileToggle = document.getElementById('mobileNavToggle');
-  const mobileDrawer = document.getElementById('mobileDrawer');
+  const TRANSLATIONS = {
+    tr: {
+      // Nav
+      'nav.features': 'Özellikler',
+      'nav.duels': 'Düello & Öğrenme',
+      'nav.safety': 'Güvenlik & Gizlilik',
+      'nav.community': 'Topluluk',
+      'nav.legal': 'Yasal & Şartlar',
+      'nav.download': 'Uygulamayı Keşfet',
 
-  const HAMBURGER_ICON = `
-    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <line x1="4" y1="7" x2="20" y2="7"></line>
-      <line x1="4" y1="12" x2="20" y2="12"></line>
-      <line x1="4" y1="17" x2="20" y2="17"></line>
-    </svg>
-  `;
+      // Hero
+      'hero.badge': 'Yeni Nesil Kuir Kültür & Öğrenme Platformu',
+      'hero.title_part1': 'Kuir Kültürü Keşfet.',
+      'hero.title_part2': 'Bilgini Sına.',
+      'hero.title_part3': 'Topluluğunla Büyü.',
+      'hero.subtitle': 'Tarih, sanat, terimler ve kuir hafızayı interaktif testler, günlük seriler ve dostane düellolarla deneyimle. Tamamen güvenli, kapsayıcı ve anonim.',
+      'hero.cta_start': 'Hemen İncele',
+      'hero.cta_features': 'Özellikleri Keşfet',
+      'hero.meta_safe': 'Uçtan Uca Şifreli',
+      'hero.meta_ads': '0 Reklam & Takipçi Yok',
+      'hero.meta_community': 'Güvenli Topluluk Alanı',
 
-  const CLOSE_ICON = `
-    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <line x1="18" y1="6" x2="6" y2="18"></line>
-      <line x1="6" y1="6" x2="18" y2="18"></line>
-    </svg>
-  `;
+      // Phone Simulator
+      'sim.streak': '14 Gün Seri',
+      'sim.category': 'Kuir Tarihi',
+      'sim.difficulty': 'Orta Seviye',
+      'sim.question': '1969 yılında modern LGBTİ+ hakları hareketinin kıvılcımını ateşleyen ayaklanmalar hangi şehirde gerçekleşti?',
+      'sim.opt_a': 'Berlin',
+      'sim.opt_b': 'New York (Stonewall)',
+      'sim.opt_c': 'Londra',
+      'sim.opt_d': 'Paris',
+      'sim.feedback_correct': 'Tebrikler! 28 Haziran 1969\'da New York Greenwich Village\'daki Stonewall Inn direnişi, modern onur hareketinin temeli kabul edilir.',
+      'sim.feedback_wrong': 'Farklı bir seçenek deneyebilirsin. Tarihi ipucu: Christopher Street ve Greenwich Village.',
+      'sim.stat_label': 'Günlük Hedef',
+      'sim.stat_val': '3/3 Tamamlandı',
+      'sim.lives_label': 'Can Durumu',
+      'sim.lives_val': '5/5 Dolu',
 
-  const closeMobileMenu = () => {
-    if (!mobileToggle || !mobileDrawer) return;
-    mobileDrawer.classList.add('hidden');
-    mobileToggle.setAttribute('aria-expanded', 'false');
-    mobileToggle.innerHTML = HAMBURGER_ICON;
+      // Metrics
+      'metric.q_count': '1000+',
+      'metric.q_label': 'Küratörlü Trivia Sorusu',
+      'metric.safe_count': '%100',
+      'metric.safe_label': 'Uçtan Uca Güvenli & Şifreli',
+      'metric.zero_count': '0',
+      'metric.zero_label': 'Ticari Reklam & Veri Satışı',
+      'metric.cat_count': '5+',
+      'metric.cat_label': 'Kapsamlı Bilgi Kategorisi',
+
+      // Features
+      'feat.tag': 'Neden QueerIQ?',
+      'feat.title': 'Öğrenmeyi Keyifli, Güvenli ve Güçlendirici Kılan Tasarım',
+      'feat.desc': 'Apple standartlarında sade bir arayüz, zengin arşiv ve toksisiteden arındırılmış bir topluluk deneyimi.',
+      
+      'feat.f1_title': 'Günlük Seriler & Mikro-Öğrenme',
+      'feat.f1_desc': 'Günde sadece 5 dakikada kuir tarihin dönüm noktalarını, unutulan kahramanları ve güncel hak mücadelelerini keşfet. Serini bozmadan bilgini canlı tut.',
+      
+      'feat.f2_title': 'Kimlik & Zamir Özgürlüğü',
+      'feat.f2_desc': 'Kişisel zamirlerinizi, yönelim ve cinsiyet kimliğinizi profilinizde dilediğiniz gibi yansıtın. Gerçek ad zorunluluğu olmaksızın kendi alanınızı oluşturun.',
+      
+      'feat.f3_title': 'Zengin Kategori Arşivi',
+      'feat.f3_desc': 'Tarih, Kültür & Sanat, Bilim & Sağlık ve Temel Terimler. Uzmanlar ve sivil toplum kaynakları ile doğrulanmış yüzlerce içerik.',
+      
+      'feat.f4_title': 'Dostane Düello Modu',
+      'feat.f4_desc': 'Arkadaşlarınla veya topluluk üyeleriyle eşleşerek gerçek zamanlı bilgi yarışlarına katıl. Rekabet ederken birlikte öğren.',
+      
+      'feat.f5_title': 'Sıfır Tolerans & Güvenli Alan',
+      'feat.f5_desc': 'Nefret söylemine, ayrımcılığa ve siber zorbalığa karşı sıfır tolerans. Saygı, eşitlik ve empati ilkeleriyle korunan dijital vaha.',
+
+      // Categories
+      'cat.history': 'Tarih',
+      'cat.culture': 'Kültür & Sanat',
+      'cat.science': 'Bilim',
+      'cat.terms': 'Terimler & Kavramlar',
+      'cat.all': 'Genel Kültür',
+
+      // Duels (Iconic Ships / Couples)
+      'duel.title': 'Favori Çiftlerinle Düellolara Katıl',
+      'duel.desc': 'Tarlos, Malec, Heartstopper ve kuir popüler kültürün ikonik çiftleri trivia arenasında karşılaşıyor! Takımını seç, bilgilerini yarıştır ve liglerde yüksel.',
+      'duel.item1_title': 'İkonik Ship Karşılaşmaları: ',
+      'duel.item1_text': 'Favori kuir çiftlerini destekleyerek popüler kültür ve tarih sorularında yarış.',
+      'duel.item2_title': 'Gerçek Zamanlı Rekabet: ',
+      'duel.item2_text': 'Aynı anda aynı sorulara yanıt vererek takımına en yüksek puanı kazandır.',
+      'duel.item3_title': 'Haftalık Çiftler Sıralaması: ',
+      'duel.item3_text': 'Her hafta en çok puan toplayan fandom ve çiftleri liderlik tablosunun zirvesine taşı.',
+      'duel.card_header': 'Canlı Çiftler Düellosu',
+      'duel.status_live': 'Canlı Maç',
+      'duel.p1_name': 'Tarlos (TK & Carlos)',
+      'duel.p1_series': '9-1-1: Lone Star',
+      'duel.p2_name': 'Malec (Magnus & Alec)',
+      'duel.p2_series': 'Shadowhunters',
+      'duel.round_category': 'Popüler Kültür & Kuir Dizi Evreni',
+      'duel.round_status': 'İkonik Karşılaşma • Tur 5/5',
+
+      // Safety
+      'safety.tag': 'Kuir Güvenlik & Gizlilik Güvencesi',
+      'safety.title': 'Gizliliğin Bir Tercih Değil, Temel Hak.',
+      'safety.desc': 'QueerIQ, kullanıcılarının fiziksel ve dijital güvenliğini her tasarım kararının merkezine koyar. Gerçek kimliğinizi açıklamadan güvenle öğrenin ve sosyalleşin.',
+      'safety.p1_title': 'Anonim Profil Desteği',
+      'safety.p1_desc': 'Gerçek adınızı veya telefon numaranızı vermek zorunda değilsiniz. Sadece seçtiğiniz takma ad ve zamirlerinizle var olun.',
+      'safety.p2_title': 'Veri Satışı Asla Yok',
+      'safety.p2_desc': 'Verileriniz hiçbir üçüncü tarafla, reklam ağıyla veya ticari kuruluşla paylaşılmaz veya satılmaz.',
+      'safety.p3_title': 'Şifrelenmiş Altyapı',
+      'safety.p3_desc': 'Tüm kullanıcı kimlik bilgileri endüstri standardı şifreleme ile Supabase altyapısında güvenle muhafaza edilir.',
+      'safety.p4_title': 'Tek Tıkla Hesap Silme',
+      'safety.p4_desc': 'Dilediğiniz anda hesabınızı ve geçmişe dönük tüm verilerinizi sistemden kalıcı olarak silebilirsiniz.',
+
+      // Legal Section (Landing)
+      'legal.tag': 'Şeffaflık & İlkeler',
+      'legal.title': 'Kullanım Koşulları ve Gizlilik Politikası',
+      'legal.desc': 'Topluluk sözleşmemiz ve veri işleme ilkelerimiz hakkında detaylı bilgi edinin.',
+      'legal.terms_title': 'Kullanım Şartları',
+      'legal.terms_excerpt': 'Topluluk güvenliği yönergeleri, nefret söylemine sıfır tolerans prensibi, fikri mülkiyet hakları ve kullanıcı sorumlulukları.',
+      'legal.privacy_title': 'Gizlilik Politikası',
+      'legal.privacy_excerpt': 'Uçtan uca şifreleme, veri minimizasyonu taahhüdü, reklam takipçilerinin bulunmaması ve GDPR/KVKK veri silme hakları.',
+      'legal.read_more': 'Metnin Tamamını İncele',
+
+      // Dedicated Legal Pages Commons & Previews
+      'legal.page_home': 'Ana Sayfa',
+      'legal.last_updated': 'Son Güncelleme: 2026',
+      'legal.version': 'Sürüm 1.0',
+      'legal.switch_to_privacy': 'Gizlilik Politikası',
+      'legal.switch_to_terms': 'Kullanım Şartları',
+      'legal.btn_back_home': 'Ana Sayfa',
+      'legal.terms_card_title': 'Topluluk Standartları & Şartlar',
+      'legal.privacy_card_title': 'Veri Güvenliği & Mahremiyet',
+
+      // Dedicated Terms Page
+      'terms.title': 'Kullanım Koşulları',
+      'terms.main_heading': 'QueerIQ: Trivia for LGBTQIA+ – Kullanım Koşulları',
+      'terms.last_updated': 'Yürürlük ve son güncelleme tarihi: 28 Kasım 2026',
+      'terms.version': 'Sürüm 1.1',
+      'terms.s1_title': '1. Hizmet Sağlayıcı ve Genel Bilgiler',
+      'terms.s1_p1': 'Uygulama / Platform: QueerIQ: Trivia for LGBTQIA+',
+      'terms.s1_p2': 'Koşulların Adresi: https://queer-iq.enesefetokta.com/terms.html',
+      'terms.s1_p3': 'Hizmet Sağlayıcı: Enes Efe Tokta (bireysel geliştirici), Türkiye',
+      'terms.s1_p4': 'İletişim: queer-iq@enesefetokta.com veya enesefetokta009@gmail.com',
+      'terms.s1_p5': 'QueerIQ\'yu indirerek, hesap oluşturarak veya kullanarak bu Koşullar\'ı kabul etmiş sayılırsınız. Kişisel verilerinizin nasıl işlendiği https://queer-iq.enesefetokta.com/privacy.html adresindeki Gizlilik Politikası\'nda açıklanmıştır ve bu Koşullar\'ın ayrılmaz bir parçasıdır. Koşullar\'ı kabul etmiyorsanız uygulamayı kullanmayın.',
+      'terms.s2_title': '2. Yaş Sınırı ve Kullanıcı Uygunluğu (18+)',
+      'terms.s2_p1': 'QueerIQ yalnızca 18 yaş ve üzeri yetişkinler içindir. Uygulamaya kayıt olan veya uygulamayı kullanan herkes en az 18 yaşında olduğunu ve bu Koşullar\'ı bağlayıcı olarak kabul ettiğini beyan eder. Yaş, geliştirici tarafından ayrıca doğrulanmaz; 18 yaşın altında olduğu anlaşılan bir kullanıcının hesabı ve verileri silinebilir.',
+      'terms.s3_title': '3. Sağlık ve Eğitim İçeriklerine İlişkin Sorumluluk Reddi',
+      'terms.s3_p1': 'İçerik Kapsamı: Kuir Akademi ve trivia sorularında yer alan cinsel sağlık, korunma yöntemleri (kondom, PrEP vb.) ve üreme sağlığı bilgileri yalnızca genel farkındalık ve eğitim amaçlıdır.',
+      'terms.s3_callout': 'Tıbbi Tavsiye Değildir: Uygulamadaki hiçbir içerik profesyonel tıbbi tavsiye, klinik tanı veya tedavi yerine geçmez. Sağlığınızla ilgili kararları vermeden önce yetkili bir sağlık uzmanına başvurunuz. Acil bir sağlık durumunda bulunduğunuz ülkenin acil yardım hattını (Türkiye\'de 112) arayın.',
+      'terms.s3_p2': 'Doğruluk: İçerikleri güncel ve doğru tutmaya özen gösteririz; ancak tıbbi bilgiler zamanla değişebilir ve her ülkede aynı geçerli olmayabilir. Bir hata fark ederseniz queer-iq@enesefetokta.com adresine bildirebilirsiniz.',
+      'terms.s4_title': '4. Kullanıcı Hesapları ve Kabul Edilebilir Kullanım',
+      'terms.s4_p1': 'Hesap Güvenliği: Hesap bilgilerinizin (e-posta hesabınız, şifreniz ve doğrulama kodlarınız) güvenliğinden siz sorumlusunuz. Hesabınız kişiseldir; devredilemez ve paylaşılamaz.',
+      'terms.s4_p2': 'Kullanıcı Adı ve Avatar: Seçtiğiniz kullanıcı adı başkasının kimliğini taklit etmemeli; nefret söyleminden, tacizden veya müstehcen ifadelerden arındırılmış olmalıdır. Uygunsuz bulduğunuz kullanıcı adlarını queer-iq@enesefetokta.com adresine bildirebilirsiniz; bu tür adları değiştirme veya kaldırma hakkımız saklıdır.',
+      'terms.s4_p3': 'Yasaklı davranışlar: Uygulamanın sunucu altyapısına, API\'lerine veya veritabanına yetkisiz erişmeye çalışmak; bot, otomasyon veya benzeri yöntemlerle haksız XP kazanmak ya da Çift Arenası oylarını manipüle etmek; uygulamayı kopyalamak amacıyla tersine mühendislik yapmak veya alt yapıya zarar vermek (kanunen izin verilen haller saklıdır); nefret söylemi, taciz, tehdit veya yasa dışı amaçlarla platformu kullanmak; başka kullanıcıların hesaplarına erişmeye çalışmak veya kişisel bilgilerini izinsiz toplamak.',
+      'terms.s4_p4': 'Hesabın Askıya Alınması / Silinmesi: Bu kurallara aykırı davranışları tespit etmemiz hâlinde hesabı uyarı yaparak veya yapmadan geçici olarak askıya alma ya da kapatma hakkımız saklıdır. Hesabınızın kapatılmasına itiraz etmek için iletişim adresimize yazabilirsiniz. Siz de dilediğiniz zaman uygulama içinden (Profil → Hesabı Sil) veya Gizlilik Politikası\'nda belirtilen diğer yöntemlerle hesabınızı kalıcı olarak silebilirsiniz.',
+      'terms.s4_callout': 'Önemli: Hesabınızı silmeniz, Google Play üzerinden başlattığınız abonelikleri otomatik olarak iptal etmez. Abonelik ücretlerinin tahsil edilmesini istemiyorsanız, hesabınızı silmeden önce aboneliğinizi Google Play\'den ayrıca iptal etmeniz gerekir.',
+      'terms.s5_title': '5. Reklamlar',
+      'terms.s5_p1': 'Uygulamanın ücretsiz sürümünde üçüncü taraf reklam ağları (Google AdMob, Meta ve Unity Ads) üzerinden reklamlar gösterilir. Reklamların içeriğinden ilgili reklam verenler sorumludur. Reklam kişiselleştirme tercihlerinize ilişkin ayrıntılar Gizlilik Politikası’ndadır.',
+      'terms.s6_title': '6. Fikri Mülkiyet Hakları',
+      'terms.s6_p1': 'Uygulama Varlıkları: QueerIQ adı, logosu, özel arayüz tasarımları, rozet illüstrasyonları, soru veritabanı ve yazılım kodları geliştirici Enes Efe Tokta\'ya aittir. Yazılı izin olmaksızın kopyalanamaz, çoğaltılamaz veya ticari amaçla dağıtılamaz. Size, uygulamayı kişisel ve ticari olmayan amaçlarla kullanmak için sürekli olmayan, devredilemez, sınırlı bir kullanım hakkı tanınır.',
+      'terms.s6_p2': 'Üçüncü Taraf Referanslar: Trivia sorularında ve Çift Arenası bölümünde adı geçen dizi, film, kitap veya kurgusal karakter adları ilgili hak sahiplerine aittir. Bu adlar; eğitim, eleştiri ve kültürel bilgi yarışması amacıyla, ilgili mevzuatta (Türkiye\'de 5846 sayılı FSEK\'in alıntı hükümleri ve diğer ülkelerdeki benzer istisnalar) izin verilen çerçevede referans gösterilmektedir. QueerIQ, adı geçen yapımların veya hak sahiplerinin onayladığı ya da onlarla bağlantılı bir uygulama değildir.',
+      'terms.s6_p3': 'Telif İhlali Bildirimi: Bir içeriğin haklarınızı ihlal ettiğini düşünüyorsanız queer-iq@enesefetokta.com adresine ilgili içeriği ve hak sahipliğinizi belirten bir bildirim gönderebilirsiniz; bildirimi inceleyip gerekli hâllerde içeriği düzenler veya kaldırırız.',
+      'terms.s7_title': '7. Puanlama ve Ödüllendirme Sistemi',
+      'terms.s7_p1': 'QueerIQ\'da XP (deneyim puanı), seviye, Onur Rozetleri ve başarı oranı yalnızca uygulama içi ilerlemenizi göstermek ve oyun deneyimini eğlenceli kılmak için kullanılır. Bunların gerçek para değeri yoktur; nakde, ürüne veya başka bir ödüle çevrilemez ve devredilemez.',
+      'terms.s7_p2': '7.1 XP kazanma kuralları — a) Trivia turları: Her soru için süre 15 saniyedir. Bir turda kazandığınız XP, o turdaki başarı oranınıza göre belirlenir. Hız bonusu: Bir soruyu ilk 5 saniye içinde doğru yanıtlarsanız +5 XP kazanırsınız. Hız bonusu, turun XP\'sinin parçasıdır: tur başarı oranınız %50\'nin altında kalırsa bonus dahil hiçbir XP verilmez.',
+      'terms.s7_p3': 'b) Kuir Akademi içerikleri: Bir akademi içeriğini ilk kez tamamladığınızda 20 XP kazanırsınız. Aynı içeriği tekrar kullanmanız XP kazandırmaz. c) Çift Arenası (Ship Battles): Çift Arenası\'nda kullandığınız her oy için 30 XP kazanırsınız.',
+      'terms.s7_p4': '7.2 Başarı oranı: Başarı oranı XP\'den bağımsızdır ve her soru için ayrı hesaplanır. Uygulamayı kurduğunuz andan itibaren yanıtlamanız istenen tüm sorular dikkate alınır; yanlış yanıt ile boş bırakılan (süresi dolan) soru aynı sayılır. Başarı oranı, doğru yanıt sayısının toplam soru sayısına bölünmesiyle bulunur. Örnek: 100 sorunun 60\'ına doğru, 30\'una yanlış yanıt verdiyseniz ve 10\'unu boş bıraktıysanız başarı oranınız %60\'tır. Başarı oranı %0 ile %100 arasında değer alır. Şimdilik başarı oranı yalnızca soru bazında hesaplanır; ileride farklı ölçütler eklenebilir.',
+      'terms.s7_p5': '7.3 Genel kurallar: Hesabınız silindiğinde XP, seviye, rozet ve başarı oranı verileriniz de silinir. Bot, otomasyon veya hata/açık kullanımı gibi haksız yollarla elde edildiği anlaşılan XP, rozet ve oranları düzeltme veya sıfırlama hakkımız saklıdır (bkz. Madde 4). Teknik bir hata nedeniyle yanlış hesaplanan XP veya oranları düzeltebiliriz. Bu kuralları ve XP miktarlarını güncelleyebiliriz; önemli değişiklikleri Madde 11\'de belirtildiği şekilde duyururuz.',
+      'terms.s8_title': '8. Gelir Modeli ve Uygulama İçi Özellikler',
+      'terms.s8_p1': 'Ödeme Altyapısı: Uygulama içi abonelikler (QueerIQ+) ve tek seferlik dijital ürünler (ekstra can, joker paketleri, özel trivia paketleri) yalnızca Google Play Faturalandırma (Google Play Billing) üzerinden satın alınır. Geliştirici kredi kartı veya banka bilgilerinizi görmez ve saklamaz.',
+      'terms.s8_p2': 'Fiyat ve Dönem Bilgisi: Her aboneliğin güncel ücreti, faturalandırma dönemi (aylık veya yıllık) ve varsa ücretsiz deneme/indirim koşulları satın alma ekranında satın almadan önce açıkça gösterilir. Satın alma ekranında gösterilen bilgiler esastır.',
+      'terms.s8_p3': 'Otomatik Yenileme: QueerIQ+ abonelikleri seçilen döneme göre (aylık veya yıllık) otomatik olarak yenilenir. Mevcut dönemin bitiminden en az 24 saat önce iptal edilmediği sürece, bir sonraki dönemin ücreti Google Play hesabınızdan tahsil edilir.',
+      'terms.s8_p4': 'İptal ve Yönetim: Aboneliğinizi dilediğiniz zaman Google Play Store → Ödemeler ve abonelikler → Abonelikler menüsünden yönetebilir veya iptal edebilirsiniz. İptal, mevcut faturalandırma dönemi sonunda geçerli olur; o dönemin kalan süresi boyunca premium ayrıcalıklarınız (5 dakikada bir can yenilenmesi, çevrimdışı mod vb.) devam eder.',
+      'terms.s8_p5': 'İade ve Cayma: İade talepleri Google Play\'in iade politikası kapsamında Google Play üzerinden değerlendirilir. Dijital içerik ve hizmetlerde, ifasına sizin onayınızla başlanmış olması hâlinde mevzuat uyarınca cayma hakkı sona erebilir. Bununla birlikte, bulunduğunuz ülkedeki zorunlu tüketici hakları (örneğin hizmetin teknik bir arıza nedeniyle hiç sunulamaması veya AB/Birleşik Krallık\'taki yasal cayma hakkı kuralları) saklıdır ve bu Koşullar bunları sınırlamaz.',
+      'terms.s8_p6': 'Sanal Öğeler: Hızlı can yenilenmesi, jokerler, trivia paketleri ve XP puanları yalnızca uygulama içinde kullanım hakkı sağlar; gerçek para değeri yoktur, nakde çevrilemez ve devredilemez. Hesabınız silindiğinde veya kapatıldığında kullanılmamış sanal öğeler geçersiz olur.',
+      'terms.s8_p7': 'Fiyat Değişiklikleri: Abonelik fiyatlarını güncelleme hakkımız saklıdır. Fiyat artışları yürürlüğe girmeden önce size Google Play üzerinden bildirilir; gerekli durumlarda onayınız istenir. Onaylamazsanız abonelik yeni fiyatla yenilenmez.',
+      'terms.s9_title': '9. Hizmetin Kesintiye Uğraması ve Değişiklikler',
+      'terms.s9_p1': 'Uygulamayı kesintisiz ve hatasız sunmayı hedefleriz; ancak sunucu bakımı, üçüncü taraf hizmet kesintileri veya olağanüstü durumlar nedeniyle geçici erişim sorunları yaşanabilir. Özellikleri ve içerikleri zaman zaman değiştirebilir veya kaldırabiliriz. Ücretli bir özelliğin sunulmaması hâlinde, mevzuattan doğan haklarınız (ücret iadesi dahil) saklıdır.',
+      'terms.s10_title': '10. Sorumluluğun Sınırlandırılması',
+      'terms.s10_p1': 'Uygulama, yasaların izin verdiği ölçüde "olduğu gibi" ve "mevcut haliyle" sunulur. Yasaların izin verdiği azami ölçüde, geliştirici uygulamanın kullanımından veya kullanılamamasından doğan dolaylı zararlardan sorumlu tutulamaz. Bu sınırlama; kast veya ağır kusurdan doğan sorumluluğu, ölüm veya bedensel zarar sorumluluğunu ve kanunen sınırlandırılamayacak diğer sorumlulukları kapsamaz.',
+      'terms.s11_title': '11. Koşullar\'ın Değiştirilmesi',
+      'terms.s11_p1': 'Bu Koşullar\'ı zaman zaman güncelleyebiliriz. Önemli değişiklikleri yürürlüğe girmeden önce uygulama içinden veya web sitesinden duyururuz. Değişiklikten sonra uygulamayı kullanmaya devam etmeniz, güncel Koşullar\'ı kabul ettiğiniz anlamına gelir. Kabul etmiyorsanız hesabınızı silebilirsiniz.',
+      'terms.s12_title': '12. Uygulanacak Hukuk ve Uyuşmazlıklar',
+      'terms.s12_p1': 'Bu Koşullar Türkiye Cumhuriyeti yasalarına tabidir. Uyuşmazlıklarda Türkiye mahkemeleri ve icra daireleri yetkilidir. Ancak tüketici sıfatıyla yerleşik olduğunuz ülkenin zorunlu tüketici koruma hükümleri ve o ülkedeki mahkemelere/tüketici hakem heyetlerine başvuru haklarınız saklıdır. Türkiye\'de tüketici şikayetleriniz için ilgili Tüketici Hakem Heyeti veya Tüketici Mahkemesi\'ne başvurabilirsiniz.',
+      'terms.s13_title': '13. Kısmi Geçersizlik ve İletişim',
+      'terms.s13_p1': 'Bu Koşullar\'ın herhangi bir hükmü geçersiz sayılırsa, diğer hükümler geçerliliğini korur. Sorularınız, şikâyetleriniz ve talepleriniz için: queer-iq@enesefetokta.com veya enesefetokta009@gmail.com',
+
+      // Dedicated Privacy Page
+      'privacy.title': 'Gizlilik Politikası',
+      'privacy.main_heading': 'QueerIQ: Trivia for LGBTQIA+ – Gizlilik Politikası ve KVKK Aydınlatma Metni',
+      'privacy.last_updated': 'Son güncelleme: 19 Kasım 2026',
+      'privacy.gdpr_label': 'KVKK, GDPR & CCPA/CPRA Uyumlu',
+      'privacy.s1_title': '1. Veri Sorumlusu',
+      'privacy.s1_p1': 'Enes Efe Tokta (Bireysel Geliştirici), Türkiye',
+      'privacy.s1_p2': 'İletişim: queer-iq@enesefetokta.com veya enesefetokta009@gmail.com',
+      'privacy.s1_p3': 'Web sitesi: https://queer-iq.enesefetokta.com',
+      'privacy.s1_p4': 'Bu politika, QueerIQ mobil uygulaması ve web sitesi için geçerlidir. Politika; KVKK, GDPR ve CCPA/CPRA ilkelerine uygun olarak hazırlanmıştır.',
+      'privacy.s2_title': '2. Topladığımız Veriler',
+      'privacy.s2_p1': 'Hesap Bilgileri: E-posta adresi, kullanıcı adı/görünen ad, uygulama içinden seçilen avatar ve benzersiz kullanıcı kimliği (UUID). Google veya Facebook ile giriş yaparsanız, bu sağlayıcıdan yalnızca giriş için gerekli temel bilgileri (e-posta, ad) alırız.',
+      'privacy.s2_p2': 'Uygulama İçi Etkinlik: Trivia skorları, XP, seviye, can/kalp sayısı, tamamlanan Kuir Akademi kartları, Onur Rozetleri ve Çift Arenası oylamaları.',
+      'privacy.s2_p3': 'Teknik Veriler: IP adresi (güvenlik ve spam önleme için sunucu günlüklerinde geçici olarak işlenir), cihaz modeli, işletim sistemi ve uygulama sürümü, çökme ve hata kayıtları, reklam kimliği ve uygulama kullanım istatistikleri.',
+      'privacy.s2_callout': 'Toplamadığımız Veriler: GPS/hassas konum, rehber, SMS, arama kaydı, kamera, mikrofon, biyometrik veri, sağlık verisi ve banka/kart bilgisi. Not: IP adresinden, reklam ve güvenlik hizmetleri tarafından kaba (şehir/ülke düzeyinde) konum türetilebilir.',
+      'privacy.s3_title': '3. Cinsel Yönelim ve Cinsiyet Kimliği Hakkında',
+      'privacy.s3_p1': 'QueerIQ, LGBTQIA+ tarihi ve kültürü üzerine bir bilgi yarışmasıdır. Hesap açmak veya uygulamayı kullanmak için cinsel yönelim ya da cinsiyet kimliği beyan etmeniz istenmez ve kaydedilmez. Uygulamayı kullanmanızdan bu tür bir çıkarım yapmaz, bu amaçla profil oluşturmaz ve bu bağlamı reklam hedeflemede kullanmayız. E-posta adresiniz ve kullanım verileriniz bu amaçla analiz edilmez.',
+      'privacy.s4_title': '4. Verileri Neden ve Hangi Hukuki Sebeple İşleriz',
+      'privacy.s4_p1': 'Sözleşmenin İfası: Hesap oluşturma, ilerlemenizin saklanması, uygulamanın çalışması ve sosyal girişle kimlik doğrulama.',
+      'privacy.s4_p2': 'Meşru Menfaat: Güvenlik, kötüye kullanım ve spam önleme, hata ayıklama ve uygulama kararlılığı.',
+      'privacy.s4_p3': 'Açık Rıza: Kişiselleştirilmiş reklamlar, reklam kimliği kullanımı, isteğe bağlı analitik ve bildirimler. Rızanızı dilediğiniz zaman uygulama veya cihaz ayarlarından geri çekebilirsiniz.',
+      'privacy.s4_p4': 'Hukuki Yükümlülük: Yetkili makamların geçerli taleplerinin karşılanması.',
+      'privacy.s5_title': '5. Hizmet Sağlayıcılar ve Alt İşleyiciler',
+      'privacy.s5_p1': 'Supabase Inc.: Veritabanı, kimlik doğrulama ve sunucu fonksiyonları.',
+      'privacy.s5_p2': 'Resend: Doğrulama kodu (OTP), şifre sıfırlama ve hesap silme e-postaları.',
+      'privacy.s5_p3': 'Cloudflare, Inc.: DNS, DDoS koruması ve SSL/TLS.',
+      'privacy.s5_p4': 'Google LLC (Firebase): Analitik ve çökme raporlama.',
+      'privacy.s5_p5': 'Google ile Giriş ve Meta (Facebook) ile Giriş: Yalnızca siz tercih ederseniz.',
+      'privacy.s5_p6': 'Reklam Ağları: Google AdMob, Meta Ads/Audience Network ve Unity Ads. Bu sağlayıcılar reklam göstermek için reklam kimliği, IP adresi ve cihaz bilgisi gibi verileri kendi gizlilik politikalarına göre işleyebilir.',
+      'privacy.s5_p7': 'Google Play Billing: Ödemeler Google tarafından işlenir; kart bilgilerinizi görmeyiz.',
+      'privacy.s6_title': '6. Reklamlar',
+      'privacy.s6_p1': 'Uygulamada reklam gösterilir. Reklam kişiselleştirme tercihinizi uygulama içinden (AB/Birleşik Krallık\'ta açılışta gösterilen onay ekranından) yönetebilirsiniz. Kişiselleştirmeyi reddederseniz yalnızca kişiselleştirilmemiş reklamlar gösterilir. Cihaz ayarlarınızdan reklam kimliğini sıfırlayabilir veya devre dışı bırakabilirsiniz. Cinsel yönelim, cinsiyet kimliği gibi hassas kategorilere dayalı reklam hedeflemesi yapmayız ve yapılmasını talep etmeyiz.',
+      'privacy.s7_title': '7. Veri Satışı ve Paylaşımı (CCPA/CPRA)',
+      'privacy.s7_p1': 'Verilerinizi para karşılığında satmayız. Ancak reklam ağlarıyla reklam kimliği gibi verilerin paylaşılması Kaliforniya yasasında "paylaşım" sayılabilir. Bunu istemiyorsanız, uygulamadaki reklam tercihlerinden kişiselleştirilmiş reklamları kapatabilir veya queer-iq@enesefetokta.com adresine yazarak itiraz edebilirsiniz. Bu hakkınızı kullandığınız için ayrımcılığa uğramazsınız.',
+      'privacy.s8_title': '8. Yurt Dışına Aktarım',
+      'privacy.s8_p1': 'Verileriniz; Supabase, Resend, Cloudflare, Google ve reklam ağlarının altyapısında Türkiye dışında (ABD, AB vb.) işlenebilir. Bu aktarımlar KVKK Madde 9, GDPR\'daki uygun güvenceler (ör. standart sözleşme maddeleri) ve ilgili mevzuata uygun şekilde yapılır. Aktarım sırasında TLS, bekleme anında şifreleme gibi sektör standardı önlemler kullanılır.',
+      'privacy.s9_title': '9. Saklama Süresi',
+      'privacy.s9_p1': 'Verileriniz hesabınız aktif olduğu sürece saklanır. OTP ve güvenlik kayıtları süresi dolunca otomatik olarak silinir. Hesabınız silindiğinde verileriniz aktif sistemlerden silinir; teknik yedeklerde en fazla 30 gün kalabilir ve ardından yok edilir. Yasal yükümlülük gerektirdiği hâllerde ilgili kayıtlar gereken süre boyunca saklanabilir.',
+      'privacy.s10_title': '10. Hesabınızı ve Verilerinizi Silme',
+      'privacy.s10_p1': 'Uygulama İçinden: Profil → Hesabı Sil. E-posta/şifre ile açılan hesaplarda şifre ve 6 haneli e-posta kodu; Google/Facebook ile açılan hesaplarda e-posta kodu veya yeniden giriş ile onay istenir.',
+      'privacy.s10_p2': 'Web Üzerinden: https://queer-iq.enesefetokta.com/delete-account ile yapılan taleplerde en geç 5 iş günü içinde işleme alınır.',
+      'privacy.s10_p3': 'E-posta İle: queer-iq@enesefetokta.com veya enesefetokta009@gmail.com adresine silme talebi gönderin. Talebiniz en geç 5 iş günü içinde işleme alınır.',
+      'privacy.s10_p4': 'Facebook ile giriş yaptıysanız, Facebook ayarlarından uygulama erişimini kaldırıp yukarıdaki yollardan verilerinizin silinmesini de isteyebilirsiniz.',
+      'privacy.s11_title': '11. Yaş Sınırı',
+      'privacy.s11_p1': 'QueerIQ 18 yaş ve üzeri kullanıcılar içindir; 18 yaşın altındaki çocuklara yönelik değildir. 18 yaş altı bir kişiye ait veri toplandığını fark edersek ilgili hesabı ve verileri siler, reklam taleplerini çocuğa yönelik olmayan şekilde yönetiriz.',
+      'privacy.s12_title': '12. Haklarınız',
+      'privacy.s12_p1': 'KVKK Madde 11 (Türkiye): Verilerinizin işlenip işlenmediğini öğrenme; bilgi talep etme; amacına uygun kullanılıp kullanılmadığını öğrenme; yurt içi/yurt dışı aktarılan üçüncü kişileri bilme; eksik veya yanlış işlenmişse düzeltilmesini isteme; silinmesini veya yok edilmesini isteme; bu işlemlerin üçüncü kişilere bildirilmesini isteme; otomatik analiz sonucu aleyhinize bir sonuca itiraz etme ve kanuna aykırı işleme nedeniyle zararın giderilmesini talep etme.',
+      'privacy.s12_p2': 'GDPR (AB/Birleşik Krallık): Erişim, düzeltme, silme, işlemeyi kısıtlama, veri taşınabilirliği, itiraz, rızayı geri çekme ve yetkili denetim otoritesine şikâyet hakkı.',
+      'privacy.s12_p3': 'CCPA/CPRA (Kaliforniya): Bilme, silme, düzeltme, paylaşımdan çıkma (opt-out) ve ayrımcılığa uğramama hakkı.',
+      'privacy.s12_callout': 'Başvurular İçin: queer-iq@enesefetokta.com veya enesefetokta009@gmail.com. Talepleri mevzuattaki sürelerde (KVKK\'da en geç 30 gün) yanıtlarız.',
+      'privacy.s13_title': '13. Güvenlik',
+      'privacy.s13_p1': 'Verilerinizin korunması için aktarımda şifreleme (TLS), erişim kontrolü ve kimlik doğrulama gibi makul teknik ve idari önlemler uygularız. Ancak internet üzerinden yapılan hiçbir aktarımın tamamen güvenli olduğu garanti edilemez.',
+      'privacy.s14_title': '14. Değişiklikler',
+      'privacy.s14_p1': 'Bu politikayı güncelleyebiliriz. Önemli değişiklikleri uygulama içinden veya web sitesinden duyururuz. Güncel sürüm her zaman bu sayfada yayımlanır.',
+
+      // CTA
+      'cta.title': 'Kuir Kültür Hafızasını Birlikte Yaşatalım.',
+      'cta.subtitle': 'QueerIQ ile öğrenmeye başla, serini kur ve topluluğunla güçlen. İndir ve hemen aramıza katıl.',
+      'cta.app_store_sub': 'App Store\'dan',
+      'cta.app_store_title': 'Çok Yakında',
+      'cta.google_play_sub': 'Google Play\'den',
+      'cta.google_play_title': 'Çok Yakında',
+
+      // Footer
+      'footer.brand_desc': 'Kuir kültürünü, tarihini ve dayanışmasını interaktif trivia ve mikro-öğrenme yoluyla herkes için güvenli kılan modern platform.',
+      'footer.col_product': 'Ürün',
+      'footer.col_safety': 'Güvenlik & İlkeler',
+      'footer.col_legal': 'Yasal Belgeler',
+      'footer.link_terms': 'Kullanım Şartları',
+      'footer.link_privacy': 'Gizlilik Politikası',
+      'footer.link_guidelines': 'Topluluk Kuralları',
+      'footer.link_contact': 'İletişim & Destek',
+      'footer.copy': '© 2026 QueerIQ. Tüm hakları saklıdır.',
+      'footer.pride_tag': 'Eşitlik, çeşitlilik ve onur ile geliştirildi.',
+
+      // Support Fund (Landing & Dedicated Page)
+      'nav.fund': 'Destek Fonu',
+      'fund.tag': 'Toplumsal Dayanışma',
+      'fund.title': 'Kuir Dostlarımıza Destek Fonu',
+      'fund.desc': 'QueerIQ uygulamasında elde edilen net reklam kazançlarının %10\'u Kuir Dostlarımıza Destek Fonu\'na aktarılır. Fon her ay belirlenen limitin üzerine çıktığında önceden belli olan LGBTİ+ derneklerine bağışlanır.',
+      'fund.item1_title': '%10 Otomatik Gelir Paylaşımı: ',
+      'fund.item1_text': 'Kullanıcılarımıza tamamen ücretsizdir; reklam gelirlerinin onda biri doğrudan fona ayrılır.',
+      'fund.item2_title': 'Aylık Limit ve Devir Güvencesi: ',
+      'fund.item2_text': 'Limit aşıldığında bağış yapılır; altında kalırsa bakiye sıfırlanmadan sonraki aya devreder.',
+      'fund.item3_title': 'Önceden Belirlenen Dernekler: ',
+      'fund.item3_text': 'Kaos GL, SPoD, Lambdaistanbul ve ÜniKuir gibi şeffaf LGBTİ+ dernekleri desteklenir.',
+      'fund.cta_details': 'Koşulları ve Şeffaflık Raporunu İncele',
+      'fund.card_header': 'Kuir Dostlarımıza Destek Fonu',
+      'fund.card_badge': 'Şeffaf Model',
+      'fund.metric1_label': 'Net Reklam Geliri',
+      'fund.metric2_label': 'Aylık Asgari Limit',
+      'fund.metric3_label': 'Devir Güvencesi',
+      'fund.card_ngos_label': 'Önceden Belirlenen Yararlanıcılar',
+      'fundpage.breadcrumb': 'Destek Fonu',
+      'fundpage.main_heading': 'QueerIQ Kuir Dostlarımıza Destek Fonu — Şartname ve Şeffaflık',
+      'fundpage.last_updated': 'Son güncelleme: 1 Aralık 2026',
+      'fundpage.badge_rate': '%10 Net Reklam Geliri',
+      'fundpage.sim_title': 'İnteraktif Fon Simülatörü',
+      'fundpage.sim_live': 'Canlı Hesaplama',
+      'fundpage.sim_desc': 'Aylık tahmini net reklam gelirini kaydırarak Kuir Dostlarımıza Destek Fonu\'na aktarılacak %10 payı ve aylık limit mekanizmasını test edin.',
+      'fundpage.sim_rev_label': 'Tahmini Aylık Net Reklam Geliri:',
+      'fundpage.sim_limit_label': 'Aylık Asgari Limit',
+      'fundpage.sim_limit_sub': 'Transfer eşiği',
+      'fundpage.sim_share_label': '%10 Fon Payı',
+      'fundpage.sim_share_sub': 'Net hasılatın onda biri',
+      'fundpage.sim_status_label': 'Dönem İşlem Durumu',
+      'fundpage.sim_ready_title': 'Limit Aşıldı: Bağış Yapılır',
+      'fundpage.sim_ready_desc': 'Belirlenen LGBTİ+ derneklerine aktarılır ve dekont yayımlanır.',
+      'fundpage.sim_roll_title': 'Limit Altında: Ertesi Aya Devreder',
+      'fundpage.sim_roll_desc': 'Fonda korunur, sıfırlanmaz ve bir sonraki aya eklenir.',
+      'fundpage.s1_title': '1. Fonun Misyonu ve Tanımı',
+      'fundpage.s1_p1': 'QueerIQ Kuir Dostlarımıza Destek Fonu; QueerIQ mobil uygulamasında elde edilen reklam kazançlarının %10\'unun doğrudan sivil toplum dayanışmasına ve LGBTİ+ hak savunucularına aktarılması amacıyla oluşturulmuş şeffaf bir sosyal sorumluluk modelidir.',
+      'fundpage.s1_callout': 'Kullanıcılar için %100 Ücretsiz: Fon, kullanıcılardan ekstra bağış veya ödeme talep etmez; yalnızca uygulama içi reklam gelirlerinin %10 payından karşılanır.',
+      'fundpage.s2_title': '2. Gelir Kaynağı ve %10 Hesaplama Yöntemi',
+      'fundpage.s2_p1': 'QueerIQ iOS ve Android uygulamalarındaki onaylı reklam sağlayıcılarından (Google AdMob) elde edilen brüt hasılattan reklam ağı kesintileri, mağaza komisyonları ve zorunlu yasal vergiler düşüldükten sonra kalan net tahsilat tutarının tam %10\'u Kuir Dostlarımıza Destek Fonu havuzuna aktarılır.',
+      'fundpage.s3_title': '3. Aylık Asgari Limit ve Devir Kuralı',
+      'fundpage.s3_p1': 'Bankacılık işlem maliyetlerini ve dernek makbuz süreçlerini verimli yönetmek amacıyla fonun aylık asgari transfer limiti 2.500 ₺ olarak belirlenmiştir. İlgili ayda fonda biriken tutar bu limitin üzerine çıktığında, ödeme takvimini izleyen 7 iş günü içinde seçili derneklere resmi banka havalesiyle bağışlanır.',
+      'fundpage.s3_callout': 'Devir Güvencesi: Bir takvim ayında fonda biriken tutar asgari limitin altında kalırsa bakiye asla sıfırlanmaz veya geri çekilmez; sonraki aya otomatik olarak devreder ve limit aşılana kadar birikmeye devam eder.',
+      'fundpage.s4_title': '4. Önceden Belirlenen LGBTİ+ Dernekleri',
+      'fundpage.s4_p1': 'Bağışlar; resmi tüzel kişiliğe sahip, mali şeffaflık ilkelerini benimsemiş ve sahada aktif hak mücadelesi yürüten önceden belirlenmiş LGBTİ+ derneklerine sıra usulü (rotasyon) veya eşit paylaşım modeliyle aktarılır:',
+      'fundpage.ngo1_desc': 'Medya izleme, insan hakları raporları, akademik arşiv ve kuir kültür çalışmaları.',
+      'fundpage.ngo2_desc': 'Sosyal Politika, Cinsiyet Kimliği ve Cinsel Yönelim Çalışmaları; danışma hattı ve hukuki destek.',
+      'fundpage.ngo3_desc': 'Dayanışma derneği; kuir topluluk alanı, akran buluşmaları ve kriz destek ağları.',
+      'fundpage.ngo4_desc': 'Üniversiteli ve genç LGBTİ+ların eşitlik mücadelesi, kampüs hakları ve gençlik dayanışması.',
+      'fundpage.s5_title': '5. Şeffaflık Defteri ve Dekont Paylaşımı',
+      'fundpage.s5_p1': 'Yapılan her bağışın banka dekontu ve ilgili dernekten alınan bağış makbuzu, kişisel veya hassas banka bilgileri maskelenerek aşağıdaki Şeffaflık Defteri\'nde kamuya açık olarak yayımlanır.',
+      'fundpage.tbl_period': 'Dönem',
+      'fundpage.tbl_rate': 'Fon Oranı',
+      'fundpage.tbl_status': 'Durum',
+      'fundpage.tbl_ngo': 'Yararlanıcı',
+      'fundpage.tbl_receipt': 'Dekont',
+      'fundpage.tbl_launch_status': 'Lansman Dönemi',
+      'fundpage.tbl_launch_receipt': 'İlk ödeme döneminde eklenecek',
+      'fundpage.s6_title': '6. Kullanıcı Mahremiyeti ve İletişim',
+      'fundpage.s6_p1': 'Kuir Dostlarımıza Destek Fonu kapsamında hiçbir kullanıcının kimlik, profil veya kullanım verisi reklamverenlerle ya da bağış yapılan derneklerle paylaşılmaz. Fona katılmak veya bilgi almak isteyen dernek ve topluluklar queer-iq@enesefetokta.com adresinden bize ulaşabilir.',
+
+      // Account Deletion Page & Form
+      'nav.delete_account': 'Hesap Silme',
+      'delpage.breadcrumb': 'Hesap Silme',
+      'delpage.main_heading': 'QueerIQ: Trivia for LGBTQIA+ — Hesap ve Veri Silme Talebi',
+      'delpage.last_updated': 'Son güncelleme: 1 Aralık 2026',
+      'delpage.developer_ref': 'Geliştirici: Enes Efe Tokta',
+      'delpage.s1_title': '1. Web Hesap Silme Talep Formu',
+      'delpage.s1_p1': 'QueerIQ: Trivia for LGBTQIA+ hesabınızı ve ilişkili tüm verilerinizi kalıcı olarak silmek için aşağıdaki formu doldurabilirsiniz. Talebiniz doğrulandıktan sonra en geç 5 iş günü içinde işleme alınır.',
+      'delpage.form_email_label': 'Kayıtlı E-posta Adresi *',
+      'delpage.form_user_label': 'Kullanıcı Adı / Rumuz (İsteğe Bağlı)',
+      'delpage.form_provider_label': 'Giriş Yöntemi',
+      'delpage.opt_email': 'E-posta ve Şifre',
+      'delpage.opt_google': 'Google ile Giriş',
+      'delpage.opt_facebook': 'Facebook ile Giriş',
+      'delpage.form_reason_label': 'Silme Nedeni (İsteğe Bağlı)',
+      'delpage.reason_none': 'Belirtmek istemiyorum',
+      'delpage.reason_unused': 'Uygulamayı artık kullanmıyorum',
+      'delpage.reason_privacy': 'Gizlilik tercihi',
+      'delpage.reason_other': 'Diğer',
+      'delpage.form_note_label': 'Ek Not (İsteğe Bağlı)',
+      'delpage.form_confirm': 'QueerIQ hesabımın, profil bilgilerimin, XP geçmişimin ve ilişkili tüm sunucu verilerimin geri döndürülemez biçimde silineceğini onaylıyorum.',
+      'delpage.form_submit': 'Hesap Silme Talebi Oluştur',
+      'delpage.form_success': 'Talebiniz hazırlandı! Varsayılan e-posta uygulamanız açılmazsa queer-iq@enesefetokta.com adresine kayıtlı e-postanızdan "QueerIQ Hesap Silme Talebi" konusuyla mesaj gönderebilirsiniz.',
+      'delpage.s2_title': '2. Hesap Silme Adımları (Uygulama İçi & E-posta)',
+      'delpage.s2_p1': 'Uygulama İçinden: QueerIQ uygulamasını açın → Profil → Hesabı Sil adımlarını izleyin. E-posta/şifre ile açılan hesaplarda şifre ve 6 haneli e-posta kodu; Google/Facebook ile açılan hesaplarda e-posta kodu veya yeniden giriş ile onay istenir.',
+      'delpage.s2_p2': 'E-posta İle Doğrudan Talep: Uygulamaya erişiminiz yoksa kayıtlı e-posta adresinizden queer-iq@enesefetokta.com veya enesefetokta009@gmail.com adresine "QueerIQ Hesap Silme Talebi" konusuyla yazabilirsiniz. Talepler en geç 5 iş günü içinde işleme alınır.',
+      'delpage.s3_title': '3. Silinen veya Saklanan Veri Türleri ve Saklama Süreleri',
+      'delpage.s3_p1': 'Hesap silme talebiniz tamamlandığında hangi veri türlerinin kalıcı olarak silindiği ve hangilerinin yasal/teknik zorunluluk nedeniyle geçici süre saklandığı aşağıda özetlenmiştir:',
+      'delpage.tbl_type': 'Veri Türü',
+      'delpage.tbl_scope': 'Kapsam',
+      'delpage.tbl_action': 'Durum',
+      'delpage.tbl_retention': 'Ek Saklama Süresi',
+      'delpage.badge_deleted': 'Kalıcı Silinir',
+      'delpage.badge_anon': 'Anonim Saklanır',
+      'delpage.badge_isolated': 'İzole Saklanır',
+      'delpage.badge_not_stored': 'Sunucuda Tutulmaz',
+      'delpage.r1_type': 'Kimlik ve Hesap',
+      'delpage.r1_scope': 'E-posta, kullanıcı kimliği (UID), oturum belirteçleri',
+      'delpage.r1_ret': '0 Gün (Anında / Maks. 5 iş günü)',
+      'delpage.r2_type': 'Profil ve Oyun İlerlemesi',
+      'delpage.r2_scope': 'Rumuz, avatar, zamirler, XP, rozetler, seriler ve düello puanları',
+      'delpage.r2_ret': '0 Gün',
+      'delpage.r3_type': 'Anonim Hata Kayıtları',
+      'delpage.r3_scope': 'Kimlikle eşleştirilemeyen çökme ve performans logları (Firebase)',
+      'delpage.r3_ret': 'En fazla 90 Gün',
+      'delpage.r4_type': 'Güvenlik ve Yasal Kayıtlar',
+      'delpage.r4_scope': 'Kötüye kullanım önleme ve yasal yükümlülük günlükleri',
+      'delpage.r4_ret': 'En fazla 30 Gün',
+      'delpage.r5_type': 'Reklam Kimliği (AdMob)',
+      'delpage.r5_scope': 'Cihaz bazlı AAID / IDFA; QueerIQ sunucularında saklanmaz',
+      'delpage.r5_ret': '0 Gün',
+      'delpage.s4_title': '4. Veri Sorumlusu ve İletişim',
+      'delpage.s4_p1': 'Uygulama: QueerIQ: Trivia for LGBTQIA+ • Geliştirici / Veri Sorumlusu: Enes Efe Tokta • İletişim: queer-iq@enesefetokta.com / enesefetokta009@gmail.com'
+    },
+
+    en: {
+      // Nav
+      'nav.features': 'Features',
+      'nav.duels': 'Duels & Learn',
+      'nav.safety': 'Safety & Privacy',
+      'nav.community': 'Community',
+      'nav.legal': 'Terms & Legal',
+      'nav.download': 'Explore App',
+
+      // Hero
+      'hero.badge': 'Next-Gen Queer Culture & Learning Platform',
+      'hero.title_part1': 'Discover Queer Culture.',
+      'hero.title_part2': 'Challenge Your Mind.',
+      'hero.title_part3': 'Grow Together.',
+      'hero.subtitle': 'Experience history, arts, terminology, and queer memory through interactive trivia, daily streaks, and friendly duels. Strictly safe, inclusive, and anonymous.',
+      'hero.cta_start': 'Get Started',
+      'hero.cta_features': 'Explore Features',
+      'hero.meta_safe': 'End-to-End Encrypted',
+      'hero.meta_ads': '0 Commercial Ads & Trackers',
+      'hero.meta_community': 'Protected Safe Space',
+
+      // Phone Simulator
+      'sim.streak': '14 Day Streak',
+      'sim.category': 'Queer History',
+      'sim.difficulty': 'Intermediate',
+      'sim.question': 'In which city did the 1969 uprising that ignited the modern LGBTQ+ rights movement take place?',
+      'sim.opt_a': 'Berlin',
+      'sim.opt_b': 'New York (Stonewall)',
+      'sim.opt_c': 'London',
+      'sim.opt_d': 'Paris',
+      'sim.feedback_correct': 'Correct! The Stonewall Inn uprising on June 28, 1969 in New York\'s Greenwich Village sparked the modern Pride movement.',
+      'sim.feedback_wrong': 'Try another option! Historical hint: Christopher Street and Greenwich Village.',
+      'sim.stat_label': 'Daily Goal',
+      'sim.stat_val': '3/3 Completed',
+      'sim.lives_label': 'Hearts',
+      'sim.lives_val': '5/5 Full',
+
+      // Metrics
+      'metric.q_count': '1000+',
+      'metric.q_label': 'Curated Trivia Challenges',
+      'metric.safe_count': '100%',
+      'metric.safe_label': 'End-to-End Encrypted',
+      'metric.zero_count': '0',
+      'metric.zero_label': 'Commercial Ads & Data Sales',
+      'metric.cat_count': '5+',
+      'metric.cat_label': 'Comprehensive Categories',
+
+      // Features
+      'feat.tag': 'Why QueerIQ?',
+      'feat.title': 'Engineered to Make Learning Fun, Safe, and Empowering',
+      'feat.desc': 'Apple-grade minimalist interface, rich archives, and a toxicity-free community experience designed from the ground up.',
+      
+      'feat.f1_title': 'Daily Streaks & Micro-Learning',
+      'feat.f1_desc': 'Discover queer historical milestones, unsung figures, and modern civil rights in just 5 minutes a day. Keep your streak and your knowledge alive.',
+      
+      'feat.f2_title': 'Identity & Pronoun Freedom',
+      'feat.f2_desc': 'Express your pronouns, orientation, and gender identity freely on your profile. No real-name requirement — create your authentic sanctuary.',
+      
+      'feat.f3_title': 'Rich Category Archive',
+      'feat.f3_desc': 'History, Culture & Arts, Science & Health, and Core Terminology. Verified by educators, historians, and civil society sources.',
+      
+      'feat.f4_title': 'Friendly Duels Mode',
+      'feat.f4_desc': 'Match with friends or global community members for real-time trivia battles. Learn together through friendly competition.',
+      
+      'feat.f5_title': 'Zero Tolerance & Safe Space',
+      'feat.f5_desc': 'Absolute zero tolerance for hate speech, harassment, or discrimination. A digital haven protected by empathy and mutual respect.',
+
+      // Categories
+      'cat.history': 'History',
+      'cat.culture': 'Culture & Arts',
+      'cat.science': 'Science',
+      'cat.terms': 'Terms & Concepts',
+      'cat.all': 'General Knowledge',
+
+      // Duels (Iconic Ships / Couples)
+      'duel.title': 'Compete in Duels with Iconic Ships',
+      'duel.desc': 'Tarlos, Malec, Heartstopper, and iconic queer couples clash in the trivia arena! Pick your team, test your pop culture mastery, and climb the fandom leaderboards.',
+      'duel.item1_title': 'Iconic Ship Battles: ',
+      'duel.item1_text': 'Root for your favorite queer couples and answer pop culture & history trivia.',
+      'duel.item2_title': 'Real-Time Showdowns: ',
+      'duel.item2_text': 'Answer simultaneous questions to score the highest points for your team.',
+      'duel.item3_title': 'Weekly Couples Leaderboard: ',
+      'duel.item3_text': 'Propel top-scoring fandoms and ships to the pinnacle of the weekly leaderboard.',
+      'duel.card_header': 'Live Ship Duel Arena',
+      'duel.status_live': 'Live Match',
+      'duel.p1_name': 'Tarlos (TK & Carlos)',
+      'duel.p1_series': '9-1-1: Lone Star',
+      'duel.p2_name': 'Malec (Magnus & Alec)',
+      'duel.p2_series': 'Shadowhunters',
+      'duel.round_category': 'Pop Culture & Queer Media',
+      'duel.round_status': 'Clash of Ships • Round 5/5',
+
+      // Safety
+      'safety.tag': 'Queer Safety & Privacy Assurance',
+      'safety.title': 'Your Privacy is a Human Right, Not an Option.',
+      'safety.desc': 'QueerIQ places user safety at the center of every architectural decision. Learn, compete, and connect without exposing your real-world identity.',
+      'safety.p1_title': 'Anonymous Profile Support',
+      'safety.p1_desc': 'No real names or personal phone numbers required. Present yourself solely through chosen pseudonyms and pronouns.',
+      'safety.p2_title': 'Zero Data Selling',
+      'safety.p2_desc': 'Your personal information is never sold or shared with third-party brokers, advertisers, or monetization networks.',
+      'safety.p3_title': 'Encrypted Architecture',
+      'safety.p3_desc': 'All credentials and tokens are secured with industry-standard encryption over Supabase infrastructure.',
+      'safety.p4_title': 'One-Click Account Deletion',
+      'safety.p4_desc': 'You can permanently purge your account and all associated historical records at any time with total autonomy.',
+
+      // Legal Section (Landing)
+      'legal.tag': 'Transparency & Standards',
+      'legal.title': 'Terms of Service & Privacy Policy',
+      'legal.desc': 'Read our complete community agreement and data protection guidelines.',
+      'legal.terms_title': 'Terms of Service',
+      'legal.terms_excerpt': 'Community safety guidelines, zero hate speech policy, intellectual property rights, and user responsibilities.',
+      'legal.privacy_title': 'Privacy Policy',
+      'legal.privacy_excerpt': 'End-to-end data security, data minimization commitment, no tracking cookies, and GDPR/CCPA right to erasure.',
+      'legal.read_more': 'Read Full Document',
+
+      // Dedicated Legal Pages Commons & Previews
+      'legal.page_home': 'Home',
+      'legal.last_updated': 'Last updated: 2026',
+      'legal.version': 'Version 1.0',
+      'legal.switch_to_privacy': 'Privacy Policy',
+      'legal.switch_to_terms': 'Terms of Service',
+      'legal.btn_back_home': 'Home',
+      'legal.terms_card_title': 'Community Standards & Terms',
+      'legal.privacy_card_title': 'Data Security & Privacy',
+
+      // Dedicated Terms Page
+      'terms.title': 'Terms of Use',
+      'terms.main_heading': 'QueerIQ: Trivia for LGBTQIA+ – Terms of Use',
+      'terms.last_updated': 'Effective and last updated: November 28, 2026',
+      'terms.version': 'Version 1.1',
+      'terms.s1_title': '1. Service Provider and General Information',
+      'terms.s1_p1': 'App / Platform: QueerIQ: Trivia for LGBTQIA+',
+      'terms.s1_p2': 'URL of These Terms: https://queer-iq.enesefetokta.com/terms.html',
+      'terms.s1_p3': 'Service Provider: Enes Efe Tokta (individual developer), Turkey',
+      'terms.s1_p4': 'Contact: queer-iq@enesefetokta.com or enesefetokta009@gmail.com',
+      'terms.s1_p5': 'By downloading, creating an account in, or using QueerIQ, you agree to these Terms. How your personal data is processed is explained in our Privacy Policy at https://queer-iq.enesefetokta.com/privacy.html, which forms an integral part of these Terms. If you do not agree to these Terms, do not use the app.',
+      'terms.s2_title': '2. Age Limit and User Eligibility (18+)',
+      'terms.s2_p1': 'QueerIQ is strictly for adults aged 18 and older. Anyone registering for or using the app represents that they are at least 18 years old and agree to be bound by these Terms. Age is not separately verified by the developer; if a user is found to be under 18, their account and data may be deleted.',
+      'terms.s3_title': '3. Health and Educational Content Disclaimer',
+      'terms.s3_p1': 'Content Scope: Information on sexual health, protection methods (such as condoms and PrEP), and reproductive health included in Queer Academy and trivia questions is for general awareness and educational purposes only.',
+      'terms.s3_callout': 'Not Medical Advice: Nothing in the app replaces professional medical advice, clinical diagnosis, or treatment. Always consult a qualified healthcare professional before making decisions about your health. In a medical emergency, call your local emergency number (112 in Turkey).',
+      'terms.s3_p2': 'Accuracy: We strive to keep content accurate and up to date; however, medical information may change over time and may not apply the same way in every country. If you notice an error, please report it to queer-iq@enesefetokta.com.',
+      'terms.s4_title': '4. User Accounts and Acceptable Use',
+      'terms.s4_p1': 'Account Security: You are responsible for keeping your account credentials (email account, password, and verification codes) secure. Your account is personal and may not be transferred or shared.',
+      'terms.s4_p2': 'Username and Avatar: Your chosen username must not impersonate anyone else and must be free of hate speech, harassment, or obscene language. You can report inappropriate usernames to queer-iq@enesefetokta.com; we reserve the right to change or remove such names.',
+      'terms.s4_p3': 'Prohibited Conduct: Attempting to gain unauthorized access to the app\'s server infrastructure, APIs, or database; using bots, automation, or similar methods to earn unfair XP or manipulate Ship Battles votes; reverse-engineering the app to copy it or harming its infrastructure (except where permitted by law); using the platform for hate speech, harassment, threats, or illegal purposes; attempting to access other users\' accounts or collecting their personal information without permission.',
+      'terms.s4_p4': 'Account Suspension / Deletion: If we detect any violation of these rules, we reserve the right to temporarily suspend or permanently close your account, with or without prior notice. To appeal an account closure, you may write to our contact email. You may also permanently delete your account at any time inside the app (Profile → Delete Account) or through the other methods described in the Privacy Policy.',
+      'terms.s4_callout': 'Important: Deleting your account does not automatically cancel subscriptions you started through Google Play. If you do not want to be charged further, you must cancel your subscription separately on Google Play before deleting your account.',
+      'terms.s5_title': '5. Advertising',
+      'terms.s5_p1': 'The free version of the app displays ads through third-party ad networks (Google AdMob, Meta, and Unity Ads). The respective advertisers are responsible for the content of their ads. Details about your ad personalization preferences can be found in the Privacy Policy.',
+      'terms.s6_title': '6. Intellectual Property Rights',
+      'terms.s6_p1': 'App Assets: The QueerIQ name, logo, custom interface designs, badge illustrations, question database, and software code belong to developer Enes Efe Tokta. They may not be copied, reproduced, or commercially distributed without written permission. You are granted a limited, non-exclusive, non-transferable right to use the app for personal, non-commercial purposes.',
+      'terms.s6_p2': 'Third-Party References: Names of TV shows, films, books, or fictional characters mentioned in trivia questions and the Ship Battles section belong to their respective rights holders. These names are referenced for educational, critical, and cultural trivia purposes within the scope permitted by applicable law (including quotation provisions under Turkish Law No. 5846 on Intellectual and Artistic Works and similar exceptions in other jurisdictions). QueerIQ is not endorsed by or affiliated with the mentioned works or rights holders.',
+      'terms.s6_p3': 'Copyright Infringement Notice: If you believe any content infringes your rights, you can send a notice specifying the content and your ownership to queer-iq@enesefetokta.com; we will review the notice and edit or remove the content if necessary.',
+      'terms.s7_title': '7. Scoring and Reward System',
+      'terms.s7_p1': 'In QueerIQ, XP (experience points), levels, Pride Badges, and success rates are used solely to show your in-app progress and make the game enjoyable. They have no real-world monetary value, cannot be converted into cash, products, or other rewards, and cannot be transferred.',
+      'terms.s7_p2': '7.1 XP Earning Rules — a) Trivia rounds: You have 15 seconds for each question. The XP you earn in a round depends on your success rate in that round. Speed bonus: If you answer a question correctly within the first 5 seconds, you earn +5 XP. The speed bonus is part of the round\'s XP: if your round success rate is below 50%, no XP is awarded, including the bonus.',
+      'terms.s7_p3': 'b) Queer Academy content: You earn 20 XP the first time you complete an academy item. Repeating the same item does not award additional XP. c) Ship Battles: You earn 30 XP for each vote you cast in Ship Battles.',
+      'terms.s7_p4': '7.2 Success Rate: Success rate is independent of XP and is calculated individually for each question. All questions presented to you since installing the app are counted; wrong answers and unanswered questions (where time runs out) are treated the same. Success rate is calculated by dividing the number of correct answers by the total number of questions. Example: If you answer 60 out of 100 questions correctly, 30 incorrectly, and leave 10 unanswered, your success rate is 60%. Success rate ranges from 0% to 100%. Currently, success rate is calculated only on a per-question basis; additional metrics may be added in the future.',
+      'terms.s7_p5': '7.3 General Rules: When your account is deleted, your XP, level, badge, and success rate data are also deleted. We reserve the right to adjust or reset XP, badges, and rates found to have been obtained unfairly through bots, automation, or bugs/exploits (see Section 4). We may correct XP or rates miscalculated due to a technical error. We may update these rules and XP amounts; significant changes will be announced as described in Section 11.',
+      'terms.s8_title': '8. Monetization and In-App Features',
+      'terms.s8_p1': 'Payment Infrastructure: In-app subscriptions (QueerIQ+) and one-time digital items (extra lives, lifeline packs, special trivia packs) are purchased exclusively through Google Play Billing. The developer does not see or store your credit card or bank details.',
+      'terms.s8_p2': 'Pricing and Billing Period: The current price of each subscription, billing period (monthly or annual), and any free trial or discount terms are clearly displayed on the purchase screen before you buy. The information shown on the purchase screen is binding.',
+      'terms.s8_p3': 'Auto-Renewal: QueerIQ+ subscriptions automatically renew according to the selected period (monthly or annual). Unless canceled at least 24 hours before the end of the current period, the next period\'s fee will be charged to your Google Play account.',
+      'terms.s8_p4': 'Cancellation and Management: You can manage or cancel your subscription at any time from Google Play Store → Payments & subscriptions → Subscriptions. Cancellation takes effect at the end of the current billing period; your premium benefits (such as 5-minute life regeneration, offline mode, etc.) continue for the remainder of that period.',
+      'terms.s8_p5': 'Refunds and Right of Withdrawal: Refund requests are handled through Google Play under Google Play\'s refund policy. For digital content and services, your statutory right of withdrawal may end once performance begins with your consent. However, mandatory consumer rights in your country (for example, if the service cannot be provided due to a technical failure, or statutory withdrawal rights in the EU/UK) are reserved and are not limited by these Terms.',
+      'terms.s8_p6': 'Virtual Items: Fast life regeneration, lifelines, trivia packs, and XP points only grant a right to use them within the app; they have no real-world monetary value, cannot be cashed out, and cannot be transferred. Unused virtual items become void if your account is deleted or closed.',
+      'terms.s8_p7': 'Price Changes: We reserve the right to update subscription prices. Price increases will be notified to you via Google Play before taking effect, and your consent will be requested where required. If you do not agree, your subscription will not renew at the new price.',
+      'terms.s9_title': '9. Service Interruptions and Changes',
+      'terms.s9_p1': 'We aim to provide the app without interruption or errors; however, temporary access issues may occur due to server maintenance, third-party service outages, or extraordinary circumstances. We may modify or remove features and content from time to time. If a paid feature cannot be provided, your statutory rights (including a refund) remain reserved.',
+      'terms.s10_title': '10. Limitation of Liability',
+      'terms.s10_p1': 'To the extent permitted by law, the app is provided "as is" and "as available." To the maximum extent permitted by law, the developer cannot be held liable for indirect damages arising from the use of or inability to use the app. This limitation does not apply to liability arising from intent or gross negligence, death or personal injury, or other liabilities that cannot be limited by law.',
+      'terms.s11_title': '11. Changes to These Terms',
+      'terms.s11_p1': 'We may update these Terms from time to time. We will announce significant changes in the app or on our website before they take effect. Continuing to use the app after changes take effect means you accept the updated Terms. If you do not agree, you may delete your account.',
+      'terms.s12_title': '12. Governing Law and Disputes',
+      'terms.s12_p1': 'These Terms are governed by the laws of the Republic of Turkey. Turkish courts and enforcement offices have jurisdiction over disputes. However, as a consumer, mandatory consumer protection laws of your country of residence and your right to apply to courts or consumer arbitration bodies in that country remain reserved. In Turkey, you may apply to the relevant Consumer Arbitration Committee or Consumer Court for consumer complaints.',
+      'terms.s13_title': '13. Severability and Contact',
+      'terms.s13_p1': 'If any provision of these Terms is held to be invalid, the remaining provisions remain in full force and effect. For questions, complaints, and requests, contact: queer-iq@enesefetokta.com or enesefetokta009@gmail.com',
+
+      // Dedicated Privacy Page
+      'privacy.title': 'Privacy Policy',
+      'privacy.main_heading': 'QueerIQ: Trivia for LGBTQIA+ – Privacy Policy and Data Protection Notice',
+      'privacy.last_updated': 'Last updated: November 19, 2026',
+      'privacy.gdpr_label': 'KVKK, GDPR & CCPA/CPRA Compliant',
+      'privacy.s1_title': '1. Data Controller',
+      'privacy.s1_p1': 'Enes Efe Tokta (Individual Developer), Turkey',
+      'privacy.s1_p2': 'Contact: queer-iq@enesefetokta.com or enesefetokta009@gmail.com',
+      'privacy.s1_p3': 'Website: https://queer-iq.enesefetokta.com',
+      'privacy.s1_p4': 'This policy applies to the QueerIQ mobile app and website. It has been prepared in accordance with KVKK (Turkish Personal Data Protection Law), GDPR, and CCPA/CPRA principles.',
+      'privacy.s2_title': '2. Data We Collect',
+      'privacy.s2_p1': 'Account Information: Email address, username/display name, avatar chosen in the app, and unique user ID (UUID). If you sign in with Google or Facebook, we only receive the basic information required to sign you in (email address and name).',
+      'privacy.s2_p2': 'In-App Activity: Trivia scores, XP, level, lives/hearts count, completed Queer Academy cards, Pride Badges, and Ship Battles votes.',
+      'privacy.s2_p3': 'Technical Data: IP address (temporarily processed in server logs for security and spam prevention), device model, operating system and app version, crash and error logs, advertising ID, and app usage statistics.',
+      'privacy.s2_callout': 'Data We Do Not Collect: GPS/precise location, contacts, SMS, call logs, camera, microphone, biometric data, health data, or bank/card details. Note: Approximate location (city/country level) may be derived from your IP address by advertising and security services.',
+      'privacy.s3_title': '3. About Sexual Orientation and Gender Identity',
+      'privacy.s3_p1': 'QueerIQ is a trivia game about LGBTQIA+ history and culture. You are not asked to state your sexual orientation or gender identity to create an account or use the app, and we do not record this information. We do not infer this information from your use of the app, build profiles for this purpose, or use this context for ad targeting. Your email address and usage data are not analyzed for this purpose.',
+      'privacy.s4_title': '4. Why and on What Legal Basis We Process Data',
+      'privacy.s4_p1': 'Performance of a Contract: Creating your account, saving your progress, running the app, and authenticating you via social sign-in.',
+      'privacy.s4_p2': 'Legitimate Interest: Security, abuse and spam prevention, debugging, and maintaining app stability.',
+      'privacy.s4_p3': 'Explicit Consent: Personalized ads, use of the advertising ID, optional analytics, and notifications. You can withdraw your consent at any time in the app or device settings.',
+      'privacy.s4_p4': 'Legal Obligation: Fulfilling valid requests from authorized public authorities.',
+      'privacy.s5_title': '5. Service Providers and Sub-processors',
+      'privacy.s5_p1': 'Supabase Inc.: Database, authentication, and server functions.',
+      'privacy.s5_p2': 'Resend: Verification code (OTP), password reset, and account deletion emails.',
+      'privacy.s5_p3': 'Cloudflare, Inc.: DNS, DDoS protection, and SSL/TLS.',
+      'privacy.s5_p4': 'Google LLC (Firebase): Analytics and crash reporting.',
+      'privacy.s5_p5': 'Sign in with Google and Sign in with Meta (Facebook): Only if you choose to use them.',
+      'privacy.s5_p6': 'Ad Networks: Google AdMob, Meta Ads/Audience Network, and Unity Ads. To display ads, these providers may process data such as your advertising ID, IP address, and device information under their own privacy policies.',
+      'privacy.s5_p7': 'Google Play Billing: Payments are processed by Google; we do not see your card details.',
+      'privacy.s6_title': '6. Advertising',
+      'privacy.s6_p1': 'The app displays ads. You can manage your ad personalization preferences inside the app (via the consent screen shown at launch in the EU/UK). If you decline personalization, only non-personalized ads will be shown. You can also reset or disable your advertising ID in your device settings. We do not target ads—or request ad targeting—based on sensitive categories such as sexual orientation or gender identity.',
+      'privacy.s7_title': '7. Sale and Sharing of Data (CCPA/CPRA)',
+      'privacy.s7_p1': 'We do not sell your data for money. However, sharing data such as your advertising ID with ad networks may be considered "sharing" under California law. If you do not want this, you can turn off personalized ads in the app\'s ad preferences or opt out by writing to queer-iq@enesefetokta.com. You will not face discrimination for exercising this right.',
+      'privacy.s8_title': '8. International Data Transfers',
+      'privacy.s8_p1': 'Your data may be processed outside Turkey (such as in the US or EU) on the infrastructure of Supabase, Resend, Cloudflare, Google, and ad networks. These transfers are carried out in compliance with Article 9 of KVKK, appropriate safeguards under GDPR (such as Standard Contractual Clauses), and applicable laws. Industry-standard safeguards, such as TLS encryption in transit and encryption at rest, are used.',
+      'privacy.s9_title': '9. Data Retention',
+      'privacy.s9_p1': 'Your data is kept for as long as your account remains active. OTP and security logs are automatically deleted once they expire. When you delete your account, your data is removed from active systems; it may remain in technical backups for up to 30 days before being permanently erased. Where required by law, relevant records may be retained for the legally required period.',
+      'privacy.s10_title': '10. Deleting Your Account and Data',
+      'privacy.s10_p1': 'In the App: Profile → Delete Account. Accounts created with email/password require your password and a 6-digit email code; accounts created with Google/Facebook require an email code or re-authentication.',
+      'privacy.s10_p2': 'On the Web: Requests submitted via https://queer-iq.enesefetokta.com/delete-account are processed within 5 business days at the latest.',
+      'privacy.s10_p3': 'By Email: Send a deletion request to queer-iq@enesefetokta.com or enesefetokta009@gmail.com. Your request will be processed within 5 business days at the latest.',
+      'privacy.s10_p4': 'If you signed in with Facebook, you can also remove app access from your Facebook settings and request data deletion using the methods above.',
+      'privacy.s11_title': '11. Age Limit',
+      'privacy.s11_p1': 'QueerIQ is for users aged 18 and older; it is not intended for children under 18. If we learn that data belonging to someone under 18 has been collected, we will delete the account and data, and manage ad requests in a non-child-directed manner.',
+      'privacy.s12_title': '12. Your Rights',
+      'privacy.s12_p1': 'KVKK Article 11 (Turkey): The right to learn whether your data is processed; to request information; to learn whether it is used for its intended purpose; to know third parties to whom it is transferred domestically or abroad; to request correction if incomplete or inaccurate; to request deletion or destruction; to request notification of these actions to third parties; to object to an adverse outcome resulting from automated analysis; and to claim compensation for damages caused by unlawful processing.',
+      'privacy.s12_p2': 'GDPR (EU/UK): The right of access, rectification, erasure, restriction of processing, data portability, objection, withdrawal of consent, and the right to lodge a complaint with a supervisory authority.',
+      'privacy.s12_p3': 'CCPA/CPRA (California): The right to know, delete, correct, opt out of sharing, and non-discrimination.',
+      'privacy.s12_callout': 'For Requests: Contact queer-iq@enesefetokta.com or enesefetokta009@gmail.com. We respond to requests within statutory timeframes (no later than 30 days under KVKK).',
+      'privacy.s13_title': '13. Security',
+      'privacy.s13_p1': 'We apply reasonable technical and administrative measures—such as encryption in transit (TLS), access controls, and authentication—to protect your data. However, no data transmission over the internet can be guaranteed to be 100% secure.',
+      'privacy.s14_title': '14. Changes to This Policy',
+      'privacy.s14_p1': 'We may update this policy from time to time. We will announce significant changes in the app or on our website. The latest version is always published on this page.',
+
+      // CTA
+      'cta.title': 'Keep Queer Memory Alive Together.',
+      'cta.subtitle': 'Begin learning with QueerIQ, build your streak, and grow with your community. Download and join us today.',
+      'cta.app_store_sub': 'Download on the',
+      'cta.app_store_title': 'Coming Soon',
+      'cta.google_play_sub': 'Get it on',
+      'cta.google_play_title': 'Coming Soon',
+
+      // Footer
+      'footer.brand_desc': 'A modern platform making queer culture, history, and solidarity safe, engaging, and accessible for everyone through micro-learning.',
+      'footer.col_product': 'Product',
+      'footer.col_safety': 'Safety & Values',
+      'footer.col_legal': 'Legal Documents',
+      'footer.link_terms': 'Terms of Service',
+      'footer.link_privacy': 'Privacy Policy',
+      'footer.link_guidelines': 'Community Guidelines',
+      'footer.link_contact': 'Contact & Support',
+      'footer.copy': '© 2026 QueerIQ. All rights reserved.',
+      'footer.pride_tag': 'Engineered with pride, equality, and diversity.',
+
+      // Support Fund
+      'nav.fund': 'Support Fund',
+      'fund.tag': 'Community Solidarity',
+      'fund.title': 'Support Fund for Our Queer Friends',
+      'fund.desc': '10% of net ad revenue generated in QueerIQ is allocated to the Support Fund for Our Queer Friends. Each month the fund exceeds its threshold, it is donated to predetermined LGBTQIA+ organizations.',
+      'fund.item1_title': '10% Automatic Revenue Share: ',
+      'fund.item1_text': '100% free for our users; one-tenth of net ad revenue is dedicated directly to the fund.',
+      'fund.item2_title': 'Monthly Threshold & Rollover: ',
+      'fund.item2_text': 'Donated once the monthly limit is met; if below, the balance never expires and rolls over to the next month.',
+      'fund.item3_title': 'Predetermined Organizations: ',
+      'fund.item3_text': 'Supports transparent LGBTQIA+ NGOs such as Kaos GL, SPoD, Lambdaistanbul, and ÜniKuir.',
+      'fund.cta_details': 'View Terms and Transparency Report',
+      'fund.card_header': 'Support Fund for Our Queer Friends',
+      'fund.card_badge': 'Transparent Model',
+      'fund.metric1_label': 'Net Ad Revenue',
+      'fund.metric2_label': 'Monthly Threshold',
+      'fund.metric3_label': 'Rollover Guarantee',
+      'fund.card_ngos_label': 'Predetermined Beneficiaries',
+      'fundpage.breadcrumb': 'Support Fund',
+      'fundpage.main_heading': 'QueerIQ Support Fund for Our Queer Friends — Terms & Transparency',
+      'fundpage.last_updated': 'Last updated: December 1, 2026',
+      'fundpage.badge_rate': '10% Net Ad Revenue',
+      'fundpage.sim_title': 'Interactive Fund Simulator',
+      'fundpage.sim_live': 'Live Calculation',
+      'fundpage.sim_desc': 'Slide the estimated monthly net ad revenue to preview the 10% fund allocation and monthly threshold mechanics.',
+      'fundpage.sim_rev_label': 'Estimated Monthly Net Ad Revenue:',
+      'fundpage.sim_limit_label': 'Monthly Minimum Limit',
+      'fundpage.sim_limit_sub': 'Transfer threshold',
+      'fundpage.sim_share_label': '10% Fund Share',
+      'fundpage.sim_share_sub': 'One-tenth of net revenue',
+      'fundpage.sim_status_label': 'Period Status',
+      'fundpage.sim_ready_title': 'Threshold Met: Donation Sent',
+      'fundpage.sim_ready_desc': 'Transferred to designated LGBTQIA+ NGOs and receipt published.',
+      'fundpage.sim_roll_title': 'Below Limit: Rolls Over',
+      'fundpage.sim_roll_desc': 'Safely preserved in the fund and carried forward to the next month.',
+      'fundpage.s1_title': '1. Mission and Definition',
+      'fundpage.s1_p1': 'The QueerIQ Support Fund for Our Queer Friends is a transparent social responsibility model designed to channel 10% of net advertising revenue from the QueerIQ mobile app directly into civil society solidarity and LGBTQIA+ advocacy.',
+      'fundpage.s1_callout': '100% Free for Users: The fund never requests extra donations or payments from users; it is funded solely by 10% of in-app ad revenue.',
+      'fundpage.s2_title': '2. Revenue Source & 10% Calculation',
+      'fundpage.s2_p1': 'After deducting ad network fees, app store commissions, and mandatory statutory taxes from gross ad revenue (Google AdMob) across iOS and Android, exactly 10% of net proceeds is allocated to the Support Fund.',
+      'fundpage.s3_title': '3. Monthly Threshold & Rollover Rule',
+      'fundpage.s3_p1': 'To optimize banking transfer fees and NGO receipt workflows, a monthly minimum threshold of 2,500 ₺ applies. Whenever the accumulated balance exceeds this threshold, it is transferred within 7 business days after the ad payout cycle.',
+      'fundpage.s3_callout': 'Rollover Guarantee: If the balance in a given month remains below the threshold, it is never forfeited or reclaimed; it automatically rolls over to the next month until the threshold is reached.',
+      'fundpage.s4_title': '4. Predetermined LGBTQIA+ Organizations',
+      'fundpage.s4_p1': 'Donations are distributed via rotation or equal split to predetermined, legally registered, and financially transparent LGBTQIA+ organizations:',
+      'fundpage.ngo1_desc': 'Media monitoring, human rights reporting, academic archives, and queer culture.',
+      'fundpage.ngo2_desc': 'Social Policy, Gender Identity and Sexual Orientation Studies; helpline and legal support.',
+      'fundpage.ngo3_desc': 'Solidarity association; queer community space, peer meetings, and crisis support networks.',
+      'fundpage.ngo4_desc': 'University and youth LGBTQIA+ equality advocacy, campus rights, and solidarity.',
+      'fundpage.s5_title': '5. Transparency Ledger & Receipts',
+      'fundpage.s5_p1': 'Bank transfer receipts and official NGO donation acknowledgments are published publicly in the Transparency Ledger below with sensitive banking details redacted.',
+      'fundpage.tbl_period': 'Period',
+      'fundpage.tbl_rate': 'Fund Rate',
+      'fundpage.tbl_status': 'Status',
+      'fundpage.tbl_ngo': 'Beneficiary',
+      'fundpage.tbl_receipt': 'Receipt',
+      'fundpage.tbl_launch_status': 'Launch Period',
+      'fundpage.tbl_launch_receipt': 'Published upon first payout',
+      'fundpage.s6_title': '6. User Privacy & Contact',
+      'fundpage.s6_p1': 'No user identity, profile, or usage data is ever shared with advertisers or beneficiary organizations. NGOs and communities wishing to connect may reach us at queer-iq@enesefetokta.com.',
+
+      // Account Deletion Page & Form
+      'nav.delete_account': 'Delete Account',
+      'delpage.breadcrumb': 'Delete Account',
+      'delpage.main_heading': 'QueerIQ: Trivia for LGBTQIA+ — Account & Data Deletion Request',
+      'delpage.last_updated': 'Last updated: December 1, 2026',
+      'delpage.developer_ref': 'Developer: Enes Efe Tokta',
+      'delpage.s1_title': '1. Web Account Deletion Request Form',
+      'delpage.s1_p1': 'You can fill out the form below to permanently delete your QueerIQ: Trivia for LGBTQIA+ account and all associated data. Verified requests are processed within 5 business days at the latest.',
+      'delpage.form_email_label': 'Registered Email Address *',
+      'delpage.form_user_label': 'Username / Nickname (Optional)',
+      'delpage.form_provider_label': 'Sign-In Method',
+      'delpage.opt_email': 'Email and Password',
+      'delpage.opt_google': 'Sign in with Google',
+      'delpage.opt_facebook': 'Sign in with Facebook',
+      'delpage.form_reason_label': 'Reason for Deletion (Optional)',
+      'delpage.reason_none': 'Prefer not to say',
+      'delpage.reason_unused': 'No longer using the app',
+      'delpage.reason_privacy': 'Privacy preference',
+      'delpage.reason_other': 'Other',
+      'delpage.form_note_label': 'Additional Note (Optional)',
+      'delpage.form_confirm': 'I confirm that my QueerIQ account, profile details, XP history, and all associated server data will be permanently and irreversibly deleted.',
+      'delpage.form_submit': 'Submit Deletion Request',
+      'delpage.form_success': 'Your request is ready! If your default mail app did not open, please email queer-iq@enesefetokta.com from your registered address with the subject "QueerIQ Account Deletion Request".',
+      'delpage.s2_title': '2. Account Deletion Steps (In-App & Email)',
+      'delpage.s2_p1': 'In-App: Open QueerIQ → Profile → Delete Account. Email/password accounts require your password and a 6-digit email code; Google/Facebook accounts require an email code or re-authentication.',
+      'delpage.s2_p2': 'Via Email: If you cannot access the app, email queer-iq@enesefetokta.com or enesefetokta009@gmail.com from your registered email with the subject "QueerIQ Account Deletion Request". Requests are processed within 5 business days.',
+      'delpage.s3_title': '3. Deleted vs. Retained Data Types & Retention Periods',
+      'delpage.s3_p1': 'The table below summarizes which data categories are permanently deleted and which are temporarily retained for technical or legal reasons:',
+      'delpage.tbl_type': 'Data Type',
+      'delpage.tbl_scope': 'Scope',
+      'delpage.tbl_action': 'Status',
+      'delpage.tbl_retention': 'Retention Period',
+      'delpage.badge_deleted': 'Permanently Deleted',
+      'delpage.badge_anon': 'Retained Anonymously',
+      'delpage.badge_isolated': 'Retained Isolated',
+      'delpage.badge_not_stored': 'Not Stored on Server',
+      'delpage.r1_type': 'Identity & Account',
+      'delpage.r1_scope': 'Email address, user ID (UID), session tokens',
+      'delpage.r1_ret': '0 Days (Immediate / Max 5 business days)',
+      'delpage.r2_type': 'Profile & Game Progress',
+      'delpage.r2_scope': 'Nickname, avatar, pronouns, XP, badges, streaks, and duel scores',
+      'delpage.r2_ret': '0 Days',
+      'delpage.r3_type': 'Anonymous Crash Logs',
+      'delpage.r3_scope': 'Unlinked crash and performance diagnostics (Firebase)',
+      'delpage.r3_ret': 'Up to 90 Days',
+      'delpage.r4_type': 'Security & Legal Logs',
+      'delpage.r4_scope': 'Abuse prevention and statutory compliance logs',
+      'delpage.r4_ret': 'Up to 30 Days',
+      'delpage.r5_type': 'Advertising ID (AdMob)',
+      'delpage.r5_scope': 'Device-level AAID / IDFA; not stored on QueerIQ servers',
+      'delpage.r5_ret': '0 Days',
+      'delpage.s4_title': '4. Data Controller & Contact',
+      'delpage.s4_p1': 'App: QueerIQ: Trivia for LGBTQIA+ • Developer / Data Controller: Enes Efe Tokta • Contact: queer-iq@enesefetokta.com / enesefetokta009@gmail.com'
+    },
+
+    fr: {
+      // Nav
+      'nav.features': 'Fonctionnalités',
+      'nav.duels': 'Duels & Savoir',
+      'nav.safety': 'Sécurité & Confidentialité',
+      'nav.community': 'Communauté',
+      'nav.legal': 'Mentions légales',
+      'nav.download': 'Découvrir l\'app',
+
+      // Hero
+      'hero.title_part1': 'Explorez la culture queer.',
+      'hero.title_part2': 'Testez vos savoirs.',
+      'hero.title_part3': 'Grandissez ensemble.',
+      'hero.subtitle': 'Découvrez l\'histoire, l\'art, les termes et la mémoire queer grâce à des quiz interactifs, des séries quotidiennes et des duels amicaux. Sûr, inclusif et anonyme.',
+      'hero.cta_start': 'Découvrir',
+      'hero.cta_features': 'Voir les fonctionnalités',
+
+      // Phone Simulator
+      'sim.streak': 'Série de 14 j',
+      'sim.category': 'Histoire queer',
+      'sim.difficulty': 'Intermédiaire',
+      'sim.question': 'Dans quelle ville ont eu lieu les émeutes de 1969 qui ont lancé le mouvement moderne pour les droits LGBTQIA+ ?',
+      'sim.opt_a': 'Berlin',
+      'sim.opt_b': 'New York (Stonewall)',
+      'sim.opt_c': 'Londres',
+      'sim.opt_d': 'Paris',
+      'sim.feedback_correct': 'Bravo ! Le soulèvement du Stonewall Inn à Greenwich Village (New York), le 28 juin 1969, est considéré comme le point de départ du mouvement moderne des fiertés.',
+      'sim.feedback_wrong': 'Essayez une autre réponse. Indice historique : Christopher Street et Greenwich Village.',
+      'sim.stat_val': '3/3 Terminé',
+      'sim.lives_val': '5/5 Vies',
+
+      // Features
+      'feat.tag': 'Pourquoi QueerIQ ?',
+      'feat.title': 'Conçu pour apprendre avec plaisir, sécurité et fierté',
+      'feat.desc': 'Une interface épurée, une archive riche et une communauté bienveillante.',
+      'feat.f1_title': 'Séries quotidiennes & micro-apprentissage',
+      'feat.f1_desc': 'En 5 minutes par jour, explorez les moments clés de l\'histoire queer, ses figures oubliées et les luttes actuelles pour les droits.',
+      'feat.f2_title': 'Liberté d\'identité & de pronoms',
+      'feat.f2_desc': 'Créez votre espace sans fournir votre vrai nom. Jouez sereinement sans avoir à déclarer votre orientation ou votre identité de genre.',
+      'feat.f3_title': 'Queer Academy & archives riches',
+      'feat.f3_desc': 'Histoire, Culture & Art, Science & Santé et Termes essentiels. Des centaines de contenus vérifiés par des sources expertes.',
+
+      // Duels
+      'duel.title': 'Rejoignez les duels avec vos couples favoris',
+      'duel.desc': 'Tarlos, Malec, Heartstopper et les duos emblématiques de la pop culture queer s\'affrontent dans l\'arène trivia.',
+      'duel.item1_title': 'Affrontements de ships cultes : ',
+      'duel.item1_text': 'Soutenez vos couples queer préférés en répondant à des questions d\'histoire et de pop culture.',
+      'duel.item2_title': 'Compétition en temps réel : ',
+      'duel.item2_text': 'Répondez aux mêmes questions simultanément pour offrir le meilleur score à votre équipe.',
+      'duel.item3_title': 'Classement hebdomadaire : ',
+      'duel.item3_text': 'Propulsez chaque semaine vos fandoms et couples favoris en tête du classement.',
+      'duel.card_header': 'Duel en direct',
+      'duel.status_live': 'En direct',
+      'duel.p1_name': 'Tarlos (TK & Carlos)',
+      'duel.p1_series': '9-1-1: Lone Star',
+      'duel.p2_name': 'Malec (Magnus & Alec)',
+      'duel.p2_series': 'Shadowhunters',
+      'duel.round_category': 'Pop culture & séries queer',
+      'duel.round_status': 'Match emblématique • Manche 5/5',
+
+      // Safety
+      'safety.tag': 'Sécurité & Confidentialité',
+      'safety.title': 'Votre vie privée n\'est pas une option. C\'est un droit fondamental.',
+      'safety.desc': 'QueerIQ place la sécurité physique et numérique de ses utilisateurs au cœur de chaque décision de conception.',
+      'safety.p1_title': 'Profil anonyme',
+      'safety.p1_desc': 'Vous n\'avez pas à fournir votre vrai nom ni votre numéro de téléphone. Aucune déclaration d\'orientation ou de genre n\'est demandée.',
+      'safety.p2_title': 'Aucune vente de données',
+      'safety.p2_desc': 'Vos données ne sont jamais vendues. Aucun ciblage publicitaire basé sur des catégories sensibles n\'est effectué.',
+      'safety.p3_title': 'Infrastructure chiffrée',
+      'safety.p3_desc': 'Vos données sont protégées par chiffrement TLS en transit et chiffrement au repos.',
+      'safety.p4_title': 'Suppression en un clic',
+      'safety.p4_desc': 'Supprimez définitivement votre compte et vos données à tout moment depuis l\'application ou le web.',
+
+      // Legal Commons
+      'legal.terms_title': 'Conditions d\'utilisation',
+      'legal.privacy_title': 'Politique de confidentialité',
+      'legal.page_home': 'Accueil',
+      'legal.switch_to_privacy': 'Politique de confidentialité',
+      'legal.switch_to_terms': 'Conditions d\'utilisation',
+      'legal.btn_back_home': 'Accueil',
+
+      // Terms Page
+      'terms.title': 'Conditions d\'utilisation',
+      'terms.main_heading': 'QueerIQ: Trivia for LGBTQIA+ – Conditions d\'utilisation',
+      'terms.last_updated': 'En vigueur et mise à jour : 28 novembre 2026',
+      'terms.version': 'Version 1.1',
+      'terms.s1_title': '1. Prestataire de services et informations générales',
+      'terms.s1_p1': 'Application / Plateforme : QueerIQ: Trivia for LGBTQIA+',
+      'terms.s1_p2': 'Adresse des conditions : https://queer-iq.enesefetokta.com/terms.html',
+      'terms.s1_p3': 'Prestataire : Enes Efe Tokta (développeur indépendant), Turquie',
+      'terms.s1_p4': 'Contact : queer-iq@enesefetokta.com ou enesefetokta009@gmail.com',
+      'terms.s1_p5': 'En téléchargeant, en créant un compte ou en utilisant QueerIQ, vous acceptez les présentes Conditions. Le traitement de vos données personnelles est décrit dans notre Politique de confidentialité à l\'adresse https://queer-iq.enesefetokta.com/privacy.html, qui fait partie intégrante des présentes Conditions. Si vous n\'acceptez pas ces Conditions, n\'utilisez pas l\'application.',
+      'terms.s2_title': '2. Limite d\'âge et éligibilité (18+)',
+      'terms.s2_p1': 'QueerIQ est strictement réservé aux adultes âgés de 18 ans et plus. Toute personne s\'inscrivant ou utilisant l\'application déclare avoir au moins 18 ans et accepter d\'être liée par ces Conditions. L\'âge n\'est pas vérifié séparément par le développeur ; si un utilisateur s\'avère avoir moins de 18 ans, son compte et ses données peuvent être supprimés.',
+      'terms.s3_title': '3. Avertissement sur les contenus de santé et éducatifs',
+      'terms.s3_p1': 'Portée du contenu : Les informations sur la santé sexuelle, les méthodes de protection (préservatifs, PrEP, etc.) et la santé reproductive dans Queer Academy et les questions de trivia sont fournies uniquement à des fins de sensibilisation et d\'éducation.',
+      'terms.s3_callout': 'Pas un avis médical : Rien dans l\'application ne remplace un avis médical professionnel, un diagnostic clinique ou un traitement. Consultez toujours un professionnel de santé qualifié avant de prendre des décisions concernant votre santé. En cas d\'urgence médicale, appelez votre numéro d\'urgence local (112 en Turquie/Europe).',
+      'terms.s3_p2': 'Exactitude : Nous veillons à maintenir les contenus exacts et à jour ; toutefois, les informations médicales peuvent évoluer et ne pas s\'appliquer de la même manière dans tous les pays. Si vous constatez une erreur, signalez-la à queer-iq@enesefetokta.com.',
+      'terms.s4_title': '4. Comptes utilisateurs et utilisation acceptable',
+      'terms.s4_p1': 'Sécurité du compte : Vous êtes responsable de la sécurité de vos identifiants (adresse e-mail, mot de passe et codes de vérification). Votre compte est personnel et ne peut être ni cédé ni partagé.',
+      'terms.s4_p2': 'Nom d\'utilisateur et avatar : Votre nom d\'utilisateur ne doit usurper l\'identité de personne et doit être exempt de discours de haine, de harcèlement ou de propos obscènes. Vous pouvez signaler tout nom inapproprié à queer-iq@enesefetokta.com ; nous nous réservons le droit de le modifier ou de le supprimer.',
+      'terms.s4_p3': 'Comportements interdits : Tenter d\'accéder sans autorisation à l\'infrastructure serveur, aux API ou à la base de données ; utiliser des bots ou l\'automatisation pour gagner des XP de manière déloyale ou manipuler les votes de Ship Battles ; pratiquer la rétro-ingénierie pour copier l\'application ou nuire à son infrastructure (sauf autorisation légale) ; utiliser la plateforme pour des discours de haine, du harcèlement, des menaces ou des activités illégales ; tenter d\'accéder aux comptes d\'autres utilisateurs ou collecter leurs données personnelles sans autorisation.',
+      'terms.s4_p4': 'Suspension / Suppression du compte : En cas de violation de ces règles, nous nous réservons le droit de suspendre temporairement ou de fermer définitivement votre compte, avec ou sans préavis. Pour contester une fermeture, écrivez à notre adresse de contact. Vous pouvez également supprimer définitivement votre compte à tout moment dans l\'application (Profil → Supprimer le compte) ou via les autres méthodes décrites dans la Politique de confidentialité.',
+      'terms.s4_callout': 'Important : La suppression de votre compte n\'annule pas automatiquement les abonnements souscrits via Google Play. Si vous ne souhaitez plus être facturé, vous devez annuler votre abonnement séparément sur Google Play avant de supprimer votre compte.',
+      'terms.s5_title': '5. Publicité',
+      'terms.s5_p1': 'La version gratuite de l\'application affiche des publicités via des réseaux publicitaires tiers (Google AdMob, Meta et Unity Ads). Les annonceurs concernés sont responsables du contenu de leurs publicités. Les détails sur vos préférences de personnalisation figurent dans la Politique de confidentialité.',
+      'terms.s6_title': '6. Droits de propriété intellectuelle',
+      'terms.s6_p1': 'Actifs de l\'application : Le nom QueerIQ, le logo, l\'interface, les illustrations de badges, la base de questions et le code logiciel appartiennent au développeur Enes Efe Tokta. Ils ne peuvent être copiés, reproduits ou distribués commercialement sans autorisation écrite. Vous bénéficiez d\'un droit d\'utilisation limité, non exclusif et non transférable à des fins personnelles et non commerciales.',
+      'terms.s6_p2': 'Références à des tiers : Les noms de séries, films, livres ou personnages mentionnés dans les quiz et dans Ship Battles appartiennent à leurs détenteurs de droits respectifs. Ils sont cités à des fins éducatives, critiques et culturelles dans les limites autorisées par la loi (notamment les dispositions de citation de la loi turque n° 5846 et exceptions similaires). QueerIQ n\'est ni approuvé ni affilié aux œuvres ou ayants droit mentionnés.',
+      'terms.s6_p3': 'Signalement de violation du droit d\'auteur : Si vous estimez qu\'un contenu porte atteinte à vos droits, envoyez une notification précisant le contenu et votre titularité à queer-iq@enesefetokta.com ; nous l\'examinerons et modifierons ou retirerons le contenu si nécessaire.',
+      'terms.s7_title': '7. Système de points et de récompenses',
+      'terms.s7_p1': 'Dans QueerIQ, les XP (points d\'expérience), niveaux, Badges Pride et taux de réussite servent uniquement à suivre votre progression et à rendre le jeu ludique. Ils n\'ont aucune valeur monétaire réelle et ne peuvent être échangés contre de l\'argent ou des biens ni transférés.',
+      'terms.s7_p2': '7.1 Règles de gain d\'XP — a) Manches de trivia : Vous disposez de 15 secondes par question. Les XP gagnés dépendent de votre taux de réussite sur la manche. Bonus de rapidité : Répondre correctement dans les 5 premières secondes rapporte +5 XP. Ce bonus fait partie des XP de la manche : si votre taux de réussite est inférieur à 50 %, aucun XP n\'est attribué, bonus compris.',
+      'terms.s7_p3': 'b) Contenus Queer Academy : Vous gagnez 20 XP la première fois que vous terminez un module. Répéter le même module ne rapporte pas d\'XP supplémentaire. c) Ship Battles : Vous gagnez 30 XP pour chaque vote effectué dans Ship Battles.',
+      'terms.s7_p4': '7.2 Taux de réussite : Indépendant des XP, il est calculé pour chaque question. Toutes les questions proposées depuis l\'installation sont comptées ; les mauvaises réponses et les questions sans réponse (temps écoulé) sont traitées de la même façon. Exemple : 60 bonnes réponses, 30 mauvaises et 10 sans réponse sur 100 donnent un taux de 60 % (de 0 % à 100 %).',
+      'terms.s7_p5': '7.3 Règles générales : La suppression du compte entraîne la suppression des XP, niveaux, badges et taux de réussite. Nous nous réservons le droit d\'ajuster ou de réinitialiser les XP, badges et taux obtenus de manière déloyale via des bots, l\'automatisation ou des failles (voir Section 4), ainsi que de corriger toute erreur technique. Ces règles peuvent être mises à jour selon la Section 11.',
+      'terms.s8_title': '8. Modèle économique et achats intégrés',
+      'terms.s8_p1': 'Infrastructure de paiement : Les abonnements intégrés (QueerIQ+) et les articles numériques ponctuels (vies supplémentaires, jokers, packs spéciaux) sont achetés exclusivement via Google Play Billing. Le développeur ne voit ni ne stocke vos coordonnées bancaires.',
+      'terms.s8_p2': 'Tarifs et durée : Le tarif actuel de chaque abonnement, la période de facturation (mensuelle ou annuelle) et les éventuels essais gratuits ou réductions sont clairement affichés sur l\'écran d\'achat avant validation.',
+      'terms.s8_p3': 'Renouvellement automatique : Les abonnements QueerIQ+ se renouvellent automatiquement selon la période choisie. Sauf annulation au moins 24 heures avant la fin de la période en cours, la période suivante est facturée sur votre compte Google Play.',
+      'terms.s8_p4': 'Annulation et gestion : Gérez ou annulez votre abonnement à tout moment dans Google Play Store → Paiements et abonnements → Abonnements. L\'annulation prend effet à la fin de la période en cours ; vos avantages premium (régénération de vie en 5 minutes, mode hors ligne, etc.) restent actifs jusqu\'à cette date.',
+      'terms.s8_p5': 'Remboursements et rétractation : Les demandes de remboursement sont traitées via Google Play selon sa politique. Pour les contenus numériques, le droit de rétractation peut prendre fin dès le début de l\'exécution avec votre accord. Vos droits impératifs de consommateur (panne technique ou droit légal dans l\'UE/Royaume-Uni) restent toutefois pleinement réservés.',
+      'terms.s8_p6': 'Éléments virtuels : La régénération rapide, les jokers, les packs de trivia et les XP n\'offrent qu\'un droit d\'usage dans l\'application sans valeur monétaire et deviennent caducs lors de la suppression ou fermeture du compte.',
+      'terms.s8_p7': 'Changements de prix : Nous pouvons modifier les tarifs d\'abonnement. Toute hausse vous est notifiée via Google Play avant son entrée en vigueur et soumise à votre accord lorsque la loi l\'exige.',
+      'terms.s9_title': '9. Interruptions de service et modifications',
+      'terms.s9_p1': 'Nous visons un service continu et sans erreur, mais des interruptions temporaires peuvent survenir (maintenance, pannes tierces, force majeure). Nous pouvons modifier ou retirer des fonctionnalités. Si une fonction payante ne peut être fournie, vos droits légaux (y compris au remboursement) restent réservés.',
+      'terms.s10_title': '10. Limitation de responsabilité',
+      'terms.s10_p1': 'Dans la mesure permise par la loi, l\'application est fournie « en l\'état » et « selon disponibilité ». Le développeur ne saurait être tenu responsable des dommages indirects liés à l\'utilisation ou à l\'impossibilité d\'utiliser l\'application, sauf en cas de faute intentionnelle, de négligence grave, de décès ou de dommage corporel, ou de toute responsabilité non limitable par la loi.',
+      'terms.s11_title': '11. Modification des Conditions',
+      'terms.s11_p1': 'Nous pouvons mettre à jour ces Conditions. Les changements importants seront annoncés dans l\'application ou sur notre site avant leur entrée en vigueur. Continuer à utiliser l\'application vaut acceptation ; sinon, vous pouvez supprimer votre compte.',
+      'terms.s12_title': '12. Droit applicable et litiges',
+      'terms.s12_p1': 'Les présentes Conditions sont régies par le droit de la République de Turquie. Les tribunaux turcs sont compétents, sans préjudice des règles impératives de protection des consommateurs de votre pays de résidence et de votre droit d\'y saisir les tribunaux ou organismes de médiation.',
+      'terms.s13_title': '13. Divisibilité et contact',
+      'terms.s13_p1': 'Si une clause est jugée invalide, les autres dispositions restent pleinement applicables. Contact : queer-iq@enesefetokta.com ou enesefetokta009@gmail.com',
+
+      // Privacy Page
+      'privacy.title': 'Politique de confidentialité',
+      'privacy.main_heading': 'QueerIQ: Trivia for LGBTQIA+ – Politique de confidentialité et protection des données',
+      'privacy.last_updated': 'Dernière mise à jour : 19 novembre 2026',
+      'privacy.gdpr_label': 'Conforme KVKK, RGPD & CCPA/CPRA',
+      'privacy.s1_title': '1. Responsable du traitement',
+      'privacy.s1_p1': 'Enes Efe Tokta (Développeur indépendant), Turquie',
+      'privacy.s1_p2': 'Contact : queer-iq@enesefetokta.com ou enesefetokta009@gmail.com',
+      'privacy.s1_p3': 'Site web : https://queer-iq.enesefetokta.com',
+      'privacy.s1_p4': 'Cette politique s\'applique à l\'application mobile et au site web QueerIQ. Elle est établie conformément aux principes de la loi KVKK, du RGPD et du CCPA/CPRA.',
+      'privacy.s2_title': '2. Données collectées',
+      'privacy.s2_p1': 'Informations de compte : Adresse e-mail, nom d\'utilisateur/pseudo, avatar choisi dans l\'app et identifiant unique (UUID). Si vous vous connectez via Google ou Facebook, nous ne recevons que les informations de base nécessaires (e-mail et nom).',
+      'privacy.s2_p2': 'Activité dans l\'app : Scores de trivia, XP, niveau, vies/cœurs, cartes Queer Academy complétées, Badges Pride et votes Ship Battles.',
+      'privacy.s2_p3': 'Données techniques : Adresse IP (traitée temporairement dans les journaux serveur pour la sécurité et l\'anti-spam), modèle d\'appareil, OS et version de l\'app, rapports de plantage, identifiant publicitaire et statistiques d\'utilisation.',
+      'privacy.s2_callout': 'Données non collectées : Localisation GPS précise, contacts, SMS, journaux d\'appels, caméra, micro, données biométriques, données de santé ou coordonnées bancaires. Note : Une localisation approximative (ville/pays) peut être déduite de votre IP par les services de sécurité et publicitaires.',
+      'privacy.s3_title': '3. Orientation sexuelle et identité de genre',
+      'privacy.s3_p1': 'QueerIQ est un jeu de culture générale sur l\'histoire et la culture LGBTQIA+. Vous n\'avez pas à déclarer votre orientation sexuelle ou votre identité de genre pour créer un compte ou utiliser l\'app, et nous n\'enregistrons pas ces informations. Nous n\'en déduisons rien à des fins de profilage ou de ciblage publicitaire.',
+      'privacy.s4_title': '4. Finalités et bases légales',
+      'privacy.s4_p1': 'Exécution du contrat : Création du compte, sauvegarde de la progression, fonctionnement de l\'app et authentification sociale.',
+      'privacy.s4_p2': 'Intérêt légitime : Sécurité, prévention des abus et du spam, débogage et stabilité de l\'app.',
+      'privacy.s4_p3': 'Consentement explicite : Publicités personnalisées, identifiant publicitaire, analyses optionnelles et notifications. Retirable à tout moment dans les paramètres.',
+      'privacy.s4_p4': 'Obligation légale : Réponse aux demandes valides des autorités compétentes.',
+      'privacy.s5_title': '5. Prestataires et sous-traitants',
+      'privacy.s5_p1': 'Supabase Inc. : Base de données, authentification et fonctions serveur.',
+      'privacy.s5_p2': 'Resend : E-mails de code OTP, réinitialisation de mot de passe et suppression de compte.',
+      'privacy.s5_p3': 'Cloudflare, Inc. : DNS, protection DDoS et SSL/TLS.',
+      'privacy.s5_p4': 'Google LLC (Firebase) : Analyses et rapports de plantage.',
+      'privacy.s5_p5': 'Connexion avec Google et Meta (Facebook) : Uniquement si vous choisissez ces options.',
+      'privacy.s5_p6': 'Réseaux publicitaires : Google AdMob, Meta Ads/Audience Network et Unity Ads. Ces prestataires peuvent traiter l\'identifiant publicitaire, l\'IP et les infos d\'appareil selon leurs propres politiques.',
+      'privacy.s5_p7': 'Google Play Billing : Les paiements sont traités par Google ; nous ne voyons pas vos données de carte.',
+      'privacy.s6_title': '6. Publicité',
+      'privacy.s6_p1': 'L\'app affiche des publicités. Vous pouvez gérer vos préférences de personnalisation dans l\'app (via l\'écran de consentement dans l\'UE/Royaume-Uni) ou réinitialiser votre identifiant publicitaire dans les réglages de l\'appareil. Aucun ciblage n\'est effectué sur des catégories sensibles.',
+      'privacy.s7_title': '7. Vente et partage de données (CCPA/CPRA)',
+      'privacy.s7_p1': 'Nous ne vendons pas vos données contre rémunération. Le partage d\'identifiants publicitaires avec des réseaux publicitaires peut être qualifié de « partage » en Californie : vous pouvez le désactiver dans les préférences publicitaires ou en écrivant à queer-iq@enesefetokta.com.',
+      'privacy.s8_title': '8. Transferts internationaux',
+      'privacy.s8_p1': 'Vos données peuvent être traitées hors de Turquie (États-Unis, UE, etc.) chez Supabase, Resend, Cloudflare, Google et les réseaux publicitaires, conformément à l\'article 9 de la KVKK et aux garanties du RGPD (clauses contractuelles types), avec chiffrement TLS et au repos.',
+      'privacy.s9_title': '9. Durée de conservation',
+      'privacy.s9_p1': 'Vos données sont conservées tant que votre compte est actif. Les codes OTP et journaux de sécurité expirent automatiquement. Lors de la suppression du compte, vos données sont effacées des systèmes actifs et disparaissent des sauvegardes techniques sous 30 jours maximum.',
+      'privacy.s10_title': '10. Suppression du compte et des données',
+      'privacy.s10_p1': 'Dans l\'app : Profil → Supprimer le compte (confirmation par mot de passe/code à 6 chiffres ou ré-authentification).',
+      'privacy.s10_p2': 'Sur le web : Demandes via https://queer-iq.enesefetokta.com/delete-account traitées sous 5 jours ouvrés maximum.',
+      'privacy.s10_p3': 'Par e-mail : Écrivez à queer-iq@enesefetokta.com ou enesefetokta009@gmail.com (traitement sous 5 jours ouvrés maximum).',
+      'privacy.s10_p4': 'Si vous utilisez Facebook Login, vous pouvez aussi retirer l\'accès depuis vos paramètres Facebook.',
+      'privacy.s11_title': '11. Limite d\'âge',
+      'privacy.s11_p1': 'QueerIQ est réservé aux personnes de 18 ans et plus et ne s\'adresse pas aux mineurs. Tout compte appartenant à une personne de moins de 18 ans sera supprimé.',
+      'privacy.s12_title': '12. Vos droits',
+      'privacy.s12_p1': 'KVKK Article 11 (Turquie) : Droit d\'accès, d\'information, de rectification, de suppression, d\'opposition aux décisions automatisées et de réparation.',
+      'privacy.s12_p2': 'RGPD (UE/Royaume-Uni) : Accès, rectification, effacement, limitation, portabilité, opposition, retrait du consentement et réclamation auprès d\'une autorité de contrôle.',
+      'privacy.s12_p3': 'CCPA/CPRA (Californie) : Droit de savoir, de suppression, de rectification, de refus de partage et de non-discrimination.',
+      'privacy.s12_callout': 'Pour toute demande : queer-iq@enesefetokta.com ou enesefetokta009@gmail.com. Réponse dans les délais légaux (30 jours maximum sous KVKK).',
+      'privacy.s13_title': '13. Sécurité',
+      'privacy.s13_p1': 'Nous appliquons des mesures techniques et organisationnelles raisonnables (TLS, contrôle d\'accès, authentification), bien qu\'aucune transmission sur Internet ne soit sûre à 100 %.',
+      'privacy.s14_title': '14. Modifications',
+      'privacy.s14_p1': 'Cette politique peut être mise à jour. Les changements importants sont annoncés dans l\'app ou sur le site web.',
+
+      // CTA & Footer
+      'cta.title': 'Faisons vivre ensemble la mémoire queer.',
+      'cta.subtitle': 'Commencez à apprendre avec QueerIQ, maintenez votre série et grandissez avec la communauté.',
+      'cta.app_store_sub': 'Télécharger sur',
+      'cta.app_store_title': 'Bientôt disponible',
+      'cta.google_play_sub': 'Disponible sur',
+      'cta.google_play_title': 'Bientôt disponible',
+      'footer.brand_desc': 'La plateforme moderne qui rend la culture, l\'histoire et la solidarité queer accessibles à travers le micro-apprentissage.',
+      'footer.col_product': 'Produit',
+      'footer.col_safety': 'Sécurité & Valeurs',
+      'footer.col_legal': 'Mentions légales',
+      'footer.link_terms': 'Conditions d\'utilisation',
+      'footer.link_privacy': 'Politique de confidentialité',
+      'footer.link_guidelines': 'Règles de la communauté',
+      'footer.link_contact': 'Contact & Support',
+      'footer.copy': '© 2026 QueerIQ. Tous droits réservés.',
+      'footer.pride_tag': 'Conçu avec fierté, égalité et diversité.',
+
+      // Support Fund
+      'nav.fund': 'Fonds de soutien',
+      'fund.tag': 'Solidarité communautaire',
+      'fund.title': 'Fonds de soutien à nos ami·e·s queer',
+      'fund.desc': '10 % des revenus publicitaires nets générés par QueerIQ sont reversés au Fonds de soutien. Chaque mois où le seuil est dépassé, les fonds sont versés à des associations LGBTQIA+ prédéfinies.',
+      'fund.item1_title': 'Partage automatique de 10 % : ',
+      'fund.item1_text': '100 % gratuit pour nos utilisateurs ; un dixième des revenus publicitaires nets est dédié au fonds.',
+      'fund.item2_title': 'Seuil mensuel et report garanti : ',
+      'fund.item2_text': 'Versé dès que le seuil est atteint ; sinon, le solde est reporté au mois suivant sans jamais être perdu.',
+      'fund.item3_title': 'Associations prédéfinies : ',
+      'fund.item3_text': 'Soutient des ONG LGBTQIA+ transparentes telles que Kaos GL, SPoD, Lambdaistanbul et ÜniKuir.',
+      'fund.cta_details': 'Consulter les conditions et la transparence',
+      'fund.card_header': 'Fonds de soutien à nos ami·e·s queer',
+      'fund.card_badge': 'Modèle transparent',
+      'fund.metric1_label': 'Revenus pub nets',
+      'fund.metric2_label': 'Seuil mensuel',
+      'fund.metric3_label': 'Report garanti',
+      'fund.card_ngos_label': 'Bénéficiaires prédéfinis',
+      'fundpage.breadcrumb': 'Fonds de soutien',
+      'fundpage.main_heading': 'Fonds de soutien QueerIQ — Conditions et transparence',
+      'fundpage.last_updated': 'Dernière mise à jour : 1 décembre 2026',
+      'fundpage.badge_rate': '10 % des revenus pub nets',
+      'fundpage.sim_title': 'Simulateur interactif du fonds',
+      'fundpage.sim_live': 'Calcul en direct',
+      'fundpage.sim_desc': 'Faites glisser le revenu publicitaire net mensuel estimé pour voir la part de 10 % et le mécanisme du seuil.',
+      'fundpage.sim_rev_label': 'Revenu publicitaire net mensuel estimé :',
+      'fundpage.sim_limit_label': 'Seuil mensuel minimum',
+      'fundpage.sim_limit_sub': 'Seuil de virement',
+      'fundpage.sim_share_label': 'Part du fonds (10 %)',
+      'fundpage.sim_share_sub': 'Un dixième du revenu net',
+      'fundpage.sim_status_label': 'Statut de la période',
+      'fundpage.sim_ready_title': 'Seuil atteint : Don effectué',
+      'fundpage.sim_ready_desc': 'Transféré aux ONG LGBTQIA+ désignées avec reçu publié.',
+      'fundpage.sim_roll_title': 'Sous le seuil : Reporté',
+      'fundpage.sim_roll_desc': 'Conservé dans le fonds et reporté au mois suivant.',
+      'fundpage.s1_title': '1. Mission et définition',
+      'fundpage.s1_p1': 'Le Fonds de soutien QueerIQ est un modèle de responsabilité sociale transparent visant à reverser 10 % des revenus publicitaires nets de l\'application aux associations LGBTQIA+.',
+      'fundpage.s1_callout': '100 % gratuit pour les utilisateurs : aucun don supplémentaire n\'est demandé aux utilisateurs.',
+      'fundpage.s2_title': '2. Source de revenus et calcul des 10 %',
+      'fundpage.s2_p1': 'Après déduction des frais réseau, commissions des boutiques et taxes légales sur les revenus Google AdMob, exactement 10 % du montant net est alloué au fonds.',
+      'fundpage.s3_title': '3. Seuil mensuel et règle de report',
+      'fundpage.s3_p1': 'Un seuil mensuel de 2 500 ₺ s\'applique. Dès qu\'il est dépassé, les fonds sont versés sous 7 jours ouvrés aux associations désignées.',
+      'fundpage.s3_callout': 'Garantie de report : si le solde reste sous le seuil, il n\'est jamais annulé et est reporté automatiquement au mois suivant.',
+      'fundpage.s4_title': '4. Associations LGBTQIA+ prédéfinies',
+      'fundpage.s4_p1': 'Les dons sont répartis par rotation ou à parts égales entre des associations reconnues et transparentes :',
+      'fundpage.ngo1_desc': 'Veille médiatique, rapports sur les droits humains et archives queer.',
+      'fundpage.ngo2_desc': 'Études de politique sociale, ligne d\'écoute et soutien juridique.',
+      'fundpage.ngo3_desc': 'Association de solidarité, espace communautaire et soutien de crise.',
+      'fundpage.ngo4_desc': 'Défense des droits des étudiant·e·s et jeunes LGBTQIA+.',
+      'fundpage.s5_title': '5. Registre de transparence et reçus',
+      'fundpage.s5_p1': 'Les justificatifs bancaires et reçus officiels sont publiés dans le registre ci-dessous avec masquage des données sensibles.',
+      'fundpage.tbl_period': 'Période',
+      'fundpage.tbl_rate': 'Taux',
+      'fundpage.tbl_status': 'Statut',
+      'fundpage.tbl_ngo': 'Bénéficiaire',
+      'fundpage.tbl_receipt': 'Reçu',
+      'fundpage.tbl_launch_status': 'Lancement',
+      'fundpage.tbl_launch_receipt': 'Publié au premier versement',
+      'fundpage.s6_title': '6. Confidentialité et contact',
+      'fundpage.s6_p1': 'Aucune donnée personnelle n\'est partagée avec les annonceurs ou les associations. Contact : queer-iq@enesefetokta.com.',
+
+      // Account Deletion Page & Form
+      'nav.delete_account': 'Supprimer le compte',
+      'delpage.breadcrumb': 'Supprimer le compte',
+      'delpage.main_heading': 'QueerIQ : Trivia for LGBTQIA+ — Suppression de compte et de données',
+      'delpage.last_updated': 'Dernière mise à jour : 1 décembre 2026',
+      'delpage.developer_ref': 'Développeur : Enes Efe Tokta',
+      'delpage.s1_title': '1. Formulaire de demande de suppression',
+      'delpage.s1_p1': 'Remplissez le formulaire ci-dessous pour supprimer définitivement votre compte QueerIQ et toutes vos données associées. Traitement sous 5 jours ouvrés maximum.',
+      'delpage.form_email_label': 'Adresse e-mail enregistrée *',
+      'delpage.form_user_label': 'Nom d\'utilisateur / Pseudo (Facultatif)',
+      'delpage.form_provider_label': 'Méthode de connexion',
+      'delpage.opt_email': 'E-mail et mot de passe',
+      'delpage.opt_google': 'Connexion avec Google',
+      'delpage.opt_facebook': 'Connexion avec Facebook',
+      'delpage.form_reason_label': 'Raison (Facultatif)',
+      'delpage.reason_none': 'Ne souhaite pas préciser',
+      'delpage.reason_unused': 'Je n\'utilise plus l\'application',
+      'delpage.reason_privacy': 'Préférence de confidentialité',
+      'delpage.reason_other': 'Autre',
+      'delpage.form_note_label': 'Note supplémentaire (Facultatif)',
+      'delpage.form_confirm': 'Je confirme la suppression définitive et irréversible de mon compte QueerIQ, de mon profil, de mon XP et de toutes mes données serveur.',
+      'delpage.form_submit': 'Envoyer la demande de suppression',
+      'delpage.form_success': 'Demande prête ! Si votre messagerie ne s\'est pas ouverte, écrivez à queer-iq@enesefetokta.com depuis votre adresse enregistrée.',
+      'delpage.s2_title': '2. Étapes de suppression (Application & E-mail)',
+      'delpage.s2_p1': 'Dans l\'application : Profil → Supprimer le compte (confirmation par mot de passe/code ou réauthentification).',
+      'delpage.s2_p2': 'Par e-mail : Écrivez à queer-iq@enesefetokta.com ou enesefetokta009@gmail.com. Traitement sous 5 jours ouvrés.',
+      'delpage.s3_title': '3. Données supprimées ou conservées et durées',
+      'delpage.s3_p1': 'Le tableau ci-dessous détaille les données supprimées et les durées de conservation :',
+      'delpage.tbl_type': 'Type de données',
+      'delpage.tbl_scope': 'Portée',
+      'delpage.tbl_action': 'Statut',
+      'delpage.tbl_retention': 'Durée de conservation',
+      'delpage.badge_deleted': 'Supprimé définitivement',
+      'delpage.badge_anon': 'Conservé anonymement',
+      'delpage.badge_isolated': 'Conservé isolé',
+      'delpage.badge_not_stored': 'Non stocké',
+      'delpage.r1_type': 'Identité et compte',
+      'delpage.r1_scope': 'E-mail, UID, jetons de session',
+      'delpage.r1_ret': '0 jour (max. 5 jours ouvrés)',
+      'delpage.r2_type': 'Profil et progression',
+      'delpage.r2_scope': 'Pseudo, avatar, pronoms, XP, badges, duels',
+      'delpage.r2_ret': '0 jour',
+      'delpage.r3_type': 'Journaux de plantage anonymes',
+      'delpage.r3_scope': 'Diagnostics techniques anonymes (Firebase)',
+      'delpage.r3_ret': 'Jusqu\'à 90 jours',
+      'delpage.r4_type': 'Journaux de sécurité',
+      'delpage.r4_scope': 'Prévention des abus et obligations légales',
+      'delpage.r4_ret': 'Jusqu\'à 30 jours',
+      'delpage.r5_type': 'Identifiant publicitaire (AdMob)',
+      'delpage.r5_scope': 'AAID / IDFA ; non conservé sur nos serveurs',
+      'delpage.r5_ret': '0 jour',
+      'delpage.s4_title': '4. Responsable du traitement et contact',
+      'delpage.s4_p1': 'App : QueerIQ: Trivia for LGBTQIA+ • Développeur : Enes Efe Tokta • Contact : queer-iq@enesefetokta.com'
+    },
+
+    de: {
+      // Nav
+      'nav.features': 'Funktionen',
+      'nav.duels': 'Duelle & Lernen',
+      'nav.safety': 'Sicherheit & Datenschutz',
+      'nav.community': 'Community',
+      'nav.legal': 'Rechtliches',
+      'nav.download': 'App entdecken',
+
+      // Hero
+      'hero.title_part1': 'Queere Kultur entdecken.',
+      'hero.title_part2': 'Wissen testen.',
+      'hero.title_part3': 'Gemeinsam wachsen.',
+      'hero.subtitle': 'Erlebe Geschichte, Kunst, Begriffe und queeres Gedächtnis mit interaktiven Quizzen, täglichen Serien und freundschaftlichen Duellen. Sicher, inklusiv und anonym.',
+      'hero.cta_start': 'Jetzt entdecken',
+      'hero.cta_features': 'Funktionen ansehen',
+
+      // Phone Simulator
+      'sim.streak': '14-Tage-Serie',
+      'sim.category': 'Queere Geschichte',
+      'sim.difficulty': 'Mittel',
+      'sim.question': 'In welcher Stadt fanden 1969 die Aufstände statt, die die moderne LGBTQIA+-Rechtsbewegung auslösten?',
+      'sim.opt_a': 'Berlin',
+      'sim.opt_b': 'New York (Stonewall)',
+      'sim.opt_c': 'London',
+      'sim.opt_d': 'Paris',
+      'sim.feedback_correct': 'Richtig! Der Stonewall-Aufstand am 28. Juni 1969 im New Yorker Greenwich Village gilt als Geburtsstunde der modernen Pride-Bewegung.',
+      'sim.feedback_wrong': 'Versuche eine andere Antwort. Historischer Hinweis: Christopher Street und Greenwich Village.',
+      'sim.stat_val': '3/3 Erledigt',
+      'sim.lives_val': '5/5 Leben',
+
+      // Features
+      'feat.tag': 'Warum QueerIQ?',
+      'feat.title': 'Entwickelt für freudiges, sicheres und stärkendes Lernen',
+      'feat.desc': 'Eine klare Oberfläche, ein reiches Archiv und eine respektvolle Community.',
+      'feat.f1_title': 'Tägliche Serien & Micro-Learning',
+      'feat.f1_desc': 'Entdecke in nur 5 Minuten am Tag Meilensteine queerer Geschichte, vergessene Vorbilder und aktuelle Rechtskämpfe.',
+      'feat.f2_title': 'Freiheit bei Identität & Pronomen',
+      'feat.f2_desc': 'Erstelle deinen Bereich ohne Angabe deines Klarnamens. Spiele sicher, ohne sexuelle Orientierung oder Geschlechtsidentität anzugeben.',
+      'feat.f3_title': 'Queer Academy & Reiches Archiv',
+      'feat.f3_desc': 'Geschichte, Kultur & Kunst, Wissenschaft & Gesundheit sowie Grundbegriffe – hunderte geprüfte Inhalte.',
+
+      // Duels
+      'duel.title': 'Tritt mit deinen Lieblingspaaren im Duell an',
+      'duel.desc': 'Tarlos, Malec, Heartstopper und ikonische Paare der queeren Popkultur treffen in der Trivia-Arena aufeinander.',
+      'duel.item1_title': 'Ikonische Ship-Duelle: ',
+      'duel.item1_text': 'Unterstütze deine queeren Lieblingspaare bei Fragen zu Popkultur und Geschichte.',
+      'duel.item2_title': 'Echtzeit-Wettbewerb: ',
+      'duel.item2_text': 'Beantworte gleichzeitig dieselben Fragen und sichere deinem Team die höchste Punktzahl.',
+      'duel.item3_title': 'Wöchentliche Rangliste: ',
+      'duel.item3_text': 'Bringe deine liebsten Fandoms und Paare jede Woche an die Spitze der Bestenliste.',
+      'duel.card_header': 'Live-Paar-Duell',
+      'duel.status_live': 'Live',
+      'duel.p1_name': 'Tarlos (TK & Carlos)',
+      'duel.p1_series': '9-1-1: Lone Star',
+      'duel.p2_name': 'Malec (Magnus & Alec)',
+      'duel.p2_series': 'Shadowhunters',
+      'duel.round_category': 'Popkultur & Queere Serien',
+      'duel.round_status': 'Ikonisches Match • Runde 5/5',
+
+      // Safety
+      'safety.tag': 'Sicherheit & Datenschutz',
+      'safety.title': 'Datenschutz ist keine Option. Sondern ein Grundrecht.',
+      'safety.desc': 'QueerIQ stellt die physische und digitale Sicherheit seiner Nutzer in den Mittelpunkt jeder Designentscheidung.',
+      'safety.p1_title': 'Anonyme Profile',
+      'safety.p1_desc': 'Du musst weder deinen echten Namen noch deine Telefonnummer angeben. Orientierung oder Geschlechtsidentität werden nicht abgefragt.',
+      'safety.p2_title': 'Kein Datenverkauf',
+      'safety.p2_desc': 'Deine Daten werden niemals verkauft. Es erfolgt kein Werbe-Targeting auf Basis sensibler Kategorien.',
+      'safety.p3_title': 'Verschlüsselte Infrastruktur',
+      'safety.p3_desc': 'Deine Daten sind während der Übertragung per TLS und im Ruhezustand verschlüsselt geschützt.',
+      'safety.p4_title': 'Löschung mit einem Klick',
+      'safety.p4_desc': 'Du kannst dein Konto und deine Daten jederzeit dauerhaft in der App oder über das Web löschen.',
+
+      // Legal Commons
+      'legal.terms_title': 'Nutzungsbedingungen',
+      'legal.privacy_title': 'Datenschutzerklärung',
+      'legal.page_home': 'Startseite',
+      'legal.switch_to_privacy': 'Datenschutzerklärung',
+      'legal.switch_to_terms': 'Nutzungsbedingungen',
+      'legal.btn_back_home': 'Startseite',
+
+      // Terms Page
+      'terms.title': 'Nutzungsbedingungen',
+      'terms.main_heading': 'QueerIQ: Trivia for LGBTQIA+ – Nutzungsbedingungen',
+      'terms.last_updated': 'Gültig und zuletzt aktualisiert: 28. November 2026',
+      'terms.version': 'Version 1.1',
+      'terms.s1_title': '1. Diensteanbieter und allgemeine Informationen',
+      'terms.s1_p1': 'App / Plattform: QueerIQ: Trivia for LGBTQIA+',
+      'terms.s1_p2': 'Adresse dieser Bedingungen: https://queer-iq.enesefetokta.com/terms.html',
+      'terms.s1_p3': 'Diensteanbieter: Enes Efe Tokta (Einzelentwickler), Türkei',
+      'terms.s1_p4': 'Kontakt: queer-iq@enesefetokta.com oder enesefetokta009@gmail.com',
+      'terms.s1_p5': 'Durch das Herunterladen, Registrieren oder Nutzen von QueerIQ akzeptierst du diese Bedingungen. Wie deine personenbezogenen Daten verarbeitet werden, erläutert unsere Datenschutzerklärung unter https://queer-iq.enesefetokta.com/privacy.html, die Bestandteil dieser Bedingungen ist. Wenn du nicht zustimmst, nutze die App nicht.',
+      'terms.s2_title': '2. Altersgrenze und Nutzungsberechtigung (18+)',
+      'terms.s2_p1': 'QueerIQ richtet sich ausschließlich an Erwachsene ab 18 Jahren. Jede Person, die sich registriert oder die App nutzt, erklärt, mindestens 18 Jahre alt zu sein und diese Bedingungen verbindlich anzuerkennen. Das Alter wird vom Entwickler nicht gesondert überprüft; bei Bekanntwerden eines Alters unter 18 Jahren können Konto und Daten gelöscht werden.',
+      'terms.s3_title': '3. Haftungsausschluss für Gesundheits- und Bildungsinhalte',
+      'terms.s3_p1': 'Inhaltsumfang: Informationen zu sexueller Gesundheit, Schutzmethoden (z. B. Kondome, PrEP) und reproduktiver Gesundheit in der Queer Academy und in Quizfragen dienen ausschließlich der allgemeinen Aufklärung und Bildung.',
+      'terms.s3_callout': 'Keine medizinische Beratung: Inhalte in der App ersetzen keine professionelle medizinische Beratung, klinische Diagnose oder Behandlung. Wende dich bei gesundheitlichen Fragen immer an qualifiziertes medizinisches Fachpersonal. Wähle im Notfall deinen örtlichen Notruf (112 in der Türkei/EU).',
+      'terms.s3_p2': 'Richtigkeit: Wir bemühen uns um aktuelle und korrekte Inhalte; medizinische Erkenntnisse können sich jedoch ändern und nicht überall gleichermaßen gelten. Fehler kannst du an queer-iq@enesefetokta.com melden.',
+      'terms.s4_title': '4. Benutzerkonten und zulässige Nutzung',
+      'terms.s4_p1': 'Kontosicherheit: Du bist für die Sicherheit deiner Zugangsdaten (E-Mail, Passwort, Bestätigungscodes) selbst verantwortlich. Dein Konto ist persönlich und nicht übertragbar.',
+      'terms.s4_p2': 'Benutzername und Avatar: Dein Benutzername darf niemanden nachahmen und keine Hassrede, Belästigung oder Obszönitäten enthalten. Unangemessene Namen können an queer-iq@enesefetokta.com gemeldet werden; wir behalten uns deren Änderung oder Entfernung vor.',
+      'terms.s4_p3': 'Verbotene Handlungen: Unbefugter Zugriff auf Server, APIs oder Datenbanken; Einsatz von Bots oder Automatisierung für unfaire XP oder Manipulation von Ship Battles-Abstimmungen; Reverse Engineering zum Kopieren der App oder Schädigung der Infrastruktur (soweit gesetzlich nicht erlaubt); Nutzung für Hassrede, Belästigung, Drohungen oder illegale Zwecke; unbefugter Zugriff auf fremde Konten oder Datenerhebung.',
+      'terms.s4_p4': 'Kontosperrung / Löschung: Bei Verstößen behalten wir uns vor, Konten mit oder ohne Vorankündigung vorübergehend zu sperren oder dauerhaft zu schließen. Einspruch ist per E-Mail möglich. Du kannst dein Konto jederzeit in der App (Profil → Konto löschen) oder gemäß Datenschutzerklärung dauerhaft löschen.',
+      'terms.s4_callout': 'Wichtig: Durch das Löschen deines Kontos werden über Google Play abgeschlossene Abonnements nicht automatisch gekündigt. Kündige dein Abonnement vor der Kontolöschung separat bei Google Play, um weitere Abbuchungen zu vermeiden.',
+      'terms.s5_title': '5. Werbung',
+      'terms.s5_p1': 'In der kostenlosen Version werden Anzeigen über Drittanbieter (Google AdMob, Meta und Unity Ads) geschaltet. Für die Inhalte sind die jeweiligen Werbetreibenden verantwortlich. Details zur Personalisierung findest du in der Datenschutzerklärung.',
+      'terms.s6_title': '6. Geistiges Eigentum',
+      'terms.s6_p1': 'App-Inhalte: Name, Logo, Oberflächendesigns, Abzeichen-Illustrationen, Fragendatenbank und Softwarecode von QueerIQ gehören Enes Efe Tokta und dürfen ohne schriftliche Genehmigung nicht kopiert oder kommerziell verbreitet werden. Du erhältst ein begrenztes, nicht übertragbares Nutzungsrecht für private, nicht-kommerzielle Zwecke.',
+      'terms.s6_p2': 'Drittanbieter-Referenzen: Namen von Serien, Filmen, Büchern oder fiktiven Figuren in Quizfragen und Ship Battles gehören den jeweiligen Rechteinhabern und werden zu Bildungs-, Kritik- und Kulturzwecken im gesetzlich zulässigen Rahmen (u. a. Zitatrecht nach türkischem Gesetz Nr. 5846 FSEK) genannt. Es besteht keine Verbindung oder Billigung.',
+      'terms.s6_p3': 'Urheberrechtsbeschwerden: Bei mutmaßlichen Rechtsverletzungen schreibe bitte mit Angabe des Inhalts und deines Rechtsanspruchs an queer-iq@enesefetokta.com.',
+      'terms.s7_title': '7. Punkte- und Belohnungssystem',
+      'terms.s7_p1': 'XP (Erfahrungspunkte), Level, Pride Badges und Erfolgsquoten dienen ausschließlich der Anzeige deines Fortschritts und dem Spielspaß. Sie besitzen keinen Geldwert und können nicht ausgezahlt oder übertragen werden.',
+      'terms.s7_p2': '7.1 XP-Regeln — a) Trivia-Runden: Pro Frage stehen 15 Sekunden zur Verfügung. Die verdienten XP hängen von der Erfolgsquote der Runde ab. Geschwindigkeitsbonus: Eine richtige Antwort innerhalb der ersten 5 Sekunden bringt +5 XP. Liegt die Erfolgsquote der Runde unter 50 %, werden keine XP (einschließlich Bonus) vergeben.',
+      'terms.s7_p3': 'b) Queer Academy: Beim erstmaligen Abschluss eines Moduls erhältst du 20 XP; Wiederholungen bringen keine weiteren XP. c) Ship Battles: Für jede abgegebene Stimme erhältst du 30 XP.',
+      'terms.s7_p4': '7.2 Erfolgsquote: Sie ist unabhängig von XP und wird pro Frage berechnet. Alle seit Installation gestellten Fragen zählen; falsche und unbeantwortete Fragen (Zeitablauf) werden gleich gewertet. Beispiel: 60 richtige, 30 falsche und 10 unbeantwortete Fragen von 100 ergeben 60 % (Bereich 0 % bis 100 %).',
+      'terms.s7_p5': '7.3 Allgemeine Regeln: Bei Kontolöschung werden XP, Level, Abzeichen und Erfolgsquoten gelöscht. Unfair durch Bots oder Bugs erlangte Werte können korrigiert oder zurückgesetzt werden (siehe Abschnitt 4); technische Rechenfehler können wir korrigieren. Änderungen werden gemäß Abschnitt 11 angekündigt.',
+      'terms.s8_title': '8. Monetarisierung und In-App-Käufe',
+      'terms.s8_p1': 'Zahlungsinfrastruktur: Abonnements (QueerIQ+) und digitale Einmalkäufe (Extra-Leben, Joker-Pakete, spezielle Trivia-Pakete) erfolgen ausschließlich über Google Play Billing. Der Entwickler sieht oder speichert keine Kartendaten.',
+      'terms.s8_p2': 'Preise und Laufzeit: Aktuelle Preise, Abrechnungszeitraum (monatlich oder jährlich) sowie etwaige Testzeiträume oder Rabatte werden vor dem Kauf klar auf dem Kaufbildschirm angezeigt.',
+      'terms.s8_p3': 'Automatische Verlängerung: QueerIQ+-Abonnements verlängern sich automatisch, sofern sie nicht mindestens 24 Stunden vor Ablauf des aktuellen Zeitraums gekündigt werden.',
+      'terms.s8_p4': 'Kündigung und Verwaltung: Du kannst dein Abonnement jederzeit im Google Play Store → Zahlungen & Abos → Abos verwalten oder kündigen. Die Kündigung wirkt zum Ende des laufenden Zeitraums; Premium-Vorteile (z. B. 5-Minuten-Lebensregeneration, Offline-Modus) bleiben bis dahin erhalten.',
+      'terms.s8_p5': 'Erstattungen und Widerruf: Erstattungsanfragen werden über Google Play gemäß dessen Richtlinien bearbeitet. Bei digitalen Inhalten kann das gesetzliche Widerrufsrecht mit Beginn der Ausführung nach deiner Zustimmung erlöschen; zwingende Verbraucherrechte deines Wohnsitzlandes (z. B. in der EU/UK oder bei technischen Störungen) bleiben unberührt.',
+      'terms.s8_p6': 'Virtuelle Güter: Schnelle Lebensregeneration, Joker, Trivia-Pakete und XP haben keinen Geldwert und verfallen bei Kontolöschung.',
+      'terms.s8_p7': 'Preisänderungen: Preisänderungen bei Abonnements werden vorab über Google Play mitgeteilt; ohne deine erforderliche Zustimmung erfolgt keine Verlängerung zum neuen Preis.',
+      'terms.s9_title': '9. Dienstunterbrechungen und Änderungen',
+      'terms.s9_p1': 'Wir streben einen unterbrechungsfreien Betrieb an, jedoch können Wartungen, Ausfälle Dritter oder höhere Gewalt zu temporären Störungen führen. Funktionen können angepasst werden; bei Ausfall bezahlter Funktionen bleiben gesetzliche Ansprüche (inkl. Erstattung) gewahrt.',
+      'terms.s10_title': '10. Haftungsbeschränkung',
+      'terms.s10_p1': 'Soweit gesetzlich zulässig, wird die App „wie besehen“ bereitgestellt. Eine Haftung für mittelbare Schäden ist ausgeschlossen, außer bei Vorsatz, grober Fahrlässigkeit, Verletzung von Leben, Körper oder Gesundheit sowie zwingender gesetzlicher Haftung.',
+      'terms.s11_title': '11. Änderungen dieser Bedingungen',
+      'terms.s11_p1': 'Wesentliche Änderungen dieser Bedingungen werden vor Inkrafttreten in der App oder auf der Website angekündigt. Die weitere Nutzung gilt als Zustimmung; andernfalls kannst du dein Konto löschen.',
+      'terms.s12_title': '12. Anwendbares Recht und Streitigkeiten',
+      'terms.s12_p1': 'Es gilt das Recht der Republik Türkei; Gerichtsstand ist die Türkei. Zwingende Verbraucherschutzvorschriften deines Wohnsitzlandes sowie dein Recht auf Anrufung dortiger Gerichte oder Schlichtungsstellen bleiben unberührt.',
+      'terms.s13_title': '13. Salvatorische Klausel und Kontakt',
+      'terms.s13_p1': 'Sollte eine Bestimmung unwirksam sein, bleiben die übrigen wirksam. Kontakt: queer-iq@enesefetokta.com oder enesefetokta009@gmail.com',
+
+      // Privacy Page
+      'privacy.title': 'Datenschutzerklärung',
+      'privacy.main_heading': 'QueerIQ: Trivia for LGBTQIA+ – Datenschutzerklärung & Hinweise',
+      'privacy.last_updated': 'Zuletzt aktualisiert: 19. November 2026',
+      'privacy.gdpr_label': 'KVKK-, DSGVO- & CCPA/CPRA-konform',
+      'privacy.s1_title': '1. Verantwortlicher',
+      'privacy.s1_p1': 'Enes Efe Tokta (Einzelentwickler), Türkei',
+      'privacy.s1_p2': 'Kontakt: queer-iq@enesefetokta.com oder enesefetokta009@gmail.com',
+      'privacy.s1_p3': 'Website: https://queer-iq.enesefetokta.com',
+      'privacy.s1_p4': 'Diese Richtlinie gilt für die mobile App und Website von QueerIQ und entspricht den Grundsätzen von KVKK, DSGVO und CCPA/CPRA.',
+      'privacy.s2_title': '2. Erhobene Daten',
+      'privacy.s2_p1': 'Kontodaten: E-Mail-Adresse, Benutzername/Anzeigename, gewählter Avatar und eindeutige Nutzer-ID (UUID). Bei Anmeldung über Google oder Facebook erhalten wir nur die erforderlichen Basisdaten (E-Mail, Name).',
+      'privacy.s2_p2': 'In-App-Aktivität: Trivia-Punkte, XP, Level, Leben/Herzen, abgeschlossene Queer-Academy-Karten, Pride Badges und Ship-Battles-Stimmen.',
+      'privacy.s2_p3': 'Technische Daten: IP-Adresse (temporär in Server-Logs zur Sicherheit und Spam-Abwehr), Gerätemodell, Betriebssystem- und App-Version, Absturzberichte, Werbe-ID und Nutzungsstatistiken.',
+      'privacy.s2_callout': 'Nicht erhobene Daten: Präziser GPS-Standort, Kontakte, SMS, Anruflisten, Kamera, Mikrofon, biometrische Daten, Gesundheitsdaten oder Bank-/Kartendaten. Hinweis: Ein grober Standort (Stadt/Land) kann durch Sicherheits- und Werbedienste aus der IP abgeleitet werden.',
+      'privacy.s3_title': '3. Sexuelle Orientierung und Geschlechtsidentität',
+      'privacy.s3_p1': 'QueerIQ ist ein Quiz über LGBTQIA+-Geschichte und -Kultur. Du wirst weder nach deiner sexuellen Orientierung noch nach deiner Geschlechtsidentität gefragt, noch speichern wir solche Angaben oder nutzen sie für Profiling oder Werbe-Targeting.',
+      'privacy.s4_title': '4. Zwecke und Rechtsgrundlagen',
+      'privacy.s4_p1': 'Vertragserfüllung: Kontoerstellung, Speicherung des Spielfortschritts, App-Betrieb und Social-Login-Authentifizierung.',
+      'privacy.s4_p2': 'Berechtigtes Interesse: Sicherheit, Missbrauchs- und Spam-Prävention, Fehlerbehebung und App-Stabilität.',
+      'privacy.s4_p3': 'Einwilligung: Personalisierte Werbung, Werbe-ID, optionale Analysen und Benachrichtigungen (jederzeit widerrufbar).',
+      'privacy.s4_p4': 'Rechtliche Verpflichtung: Erfüllung gültiger behördlicher Anfragen.',
+      'privacy.s5_title': '5. Dienstleister und Auftragsverarbeiter',
+      'privacy.s5_p1': 'Supabase Inc.: Datenbank, Authentifizierung und Serverfunktionen.',
+      'privacy.s5_p2': 'Resend: E-Mails für Bestätigungscodes (OTP), Passwort-Reset und Kontolöschung.',
+      'privacy.s5_p3': 'Cloudflare, Inc.: DNS, DDoS-Schutz und SSL/TLS.',
+      'privacy.s5_p4': 'Google LLC (Firebase): Analysen und Absturzberichte.',
+      'privacy.s5_p5': 'Anmeldung mit Google und Meta (Facebook): Nur wenn du diese wählst.',
+      'privacy.s5_p6': 'Werbenetzwerke: Google AdMob, Meta Ads/Audience Network und Unity Ads (Verarbeitung von Werbe-ID, IP und Gerätedaten gemäß deren Datenschutzrichtlinien).',
+      'privacy.s5_p7': 'Google Play Billing: Zahlungen werden von Google abgewickelt; wir sehen keine Kartendaten.',
+      'privacy.s6_title': '6. Werbung',
+      'privacy.s6_p1': 'Die App zeigt Werbung an. Deine Einwilligung kannst du in der App (im EU/UK-Einwilligungsdialog) oder über die Geräte-Einstellungen verwalten. Es findet kein Targeting nach sensiblen Kategorien statt.',
+      'privacy.s7_title': '7. Datenverkauf und -weitergabe (CCPA/CPRA)',
+      'privacy.s7_p1': 'Wir verkaufen deine Daten nicht gegen Geld. Die Weitergabe von Werbe-IDs kann in Kalifornien als „Sharing“ gelten; du kannst dies in den App-Einstellungen deaktivieren oder per E-Mail an queer-iq@enesefetokta.com widersprechen.',
+      'privacy.s8_title': '8. Internationale Datenübermittlung',
+      'privacy.s8_p1': 'Daten können außerhalb der Türkei (z. B. USA, EU) bei Supabase, Resend, Cloudflare, Google und Werbenetzwerken verarbeitet werden – gemäß KVKK Art. 9 und DSGVO-Garantien (Standardvertragsklauseln) mit TLS- und Ruheverschlüsselung.',
+      'privacy.s9_title': '9. Speicherdauer',
+      'privacy.s9_p1': 'Daten bleiben gespeichert, solange dein Konto aktiv ist. OTP- und Sicherheitslogs verfallen automatisch. Nach Kontolöschung werden aktive Daten entfernt und technische Backups binnen maximal 30 Tagen gelöscht.',
+      'privacy.s10_title': '10. Konto und Daten löschen',
+      'privacy.s10_p1': 'In der App: Profil → Konto löschen (Bestätigung per Passwort/6-stelligem Code oder erneuter Anmeldung).',
+      'privacy.s10_p2': 'Im Web: Anfragen über https://queer-iq.enesefetokta.com/delete-account werden innerhalb von maximal 5 Werktagen bearbeitet.',
+      'privacy.s10_p3': 'Per E-Mail: Sende eine Löschanfrage an queer-iq@enesefetokta.com oder enesefetokta009@gmail.com (Bearbeitung innerhalb von maximal 5 Werktagen).',
+      'privacy.s10_p4': 'Bei Facebook-Login kannst du den App-Zugriff zudem in deinen Facebook-Einstellungen entfernen.',
+      'privacy.s11_title': '11. Altersgrenze',
+      'privacy.s11_p1': 'QueerIQ ist für Nutzer ab 18 Jahren bestimmt. Daten von Personen unter 18 Jahren werden gelöscht.',
+      'privacy.s12_title': '12. Deine Rechte',
+      'privacy.s12_p1': 'KVKK Artikel 11 (Türkei): Auskunft, Information, Berichtigung, Löschung, Widerspruch gegen automatisierte Entscheidungen und Schadensersatz.',
+      'privacy.s12_p2': 'DSGVO (EU/UK): Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit, Widerspruch, Widerruf der Einwilligung und Beschwerde bei einer Aufsichtsbehörde.',
+      'privacy.s12_p3': 'CCPA/CPRA (Kalifornien): Auskunft, Löschung, Berichtigung, Opt-out und Nichtdiskriminierung.',
+      'privacy.s12_callout': 'Für Anfragen: queer-iq@enesefetokta.com oder enesefetokta009@gmail.com. Antwort innerhalb gesetzlicher Fristen (unter KVKK max. 30 Tage).',
+      'privacy.s13_title': '13. Sicherheit',
+      'privacy.s13_p1': 'Wir schützen deine Daten durch TLS-Verschlüsselung, Zugriffskontrollen und Authentifizierung; eine 100%ige Sicherheit im Internet kann jedoch niemand garantieren.',
+      'privacy.s14_title': '14. Änderungen',
+      'privacy.s14_p1': 'Wesentliche Änderungen dieser Richtlinie werden in der App oder auf der Website bekannt gegeben.',
+
+      // CTA & Footer
+      'cta.title': 'Halten wir das queere Gedächtnis lebendig.',
+      'cta.subtitle': 'Lerne mit QueerIQ, baue deine Serie aus und wachse mit der Community.',
+      'cta.app_store_sub': 'Laden im',
+      'cta.app_store_title': 'Demnächst',
+      'cta.google_play_sub': 'Jetzt bei',
+      'cta.google_play_title': 'Demnächst',
+      'footer.brand_desc': 'Die moderne Plattform, die queere Kultur, Geschichte und Solidarität durch Micro-Learning sicher erlebbar macht.',
+      'footer.col_product': 'Produkt',
+      'footer.col_safety': 'Sicherheit & Werte',
+      'footer.col_legal': 'Rechtliches',
+      'footer.link_terms': 'Nutzungsbedingungen',
+      'footer.link_privacy': 'Datenschutzerklärung',
+      'footer.link_guidelines': 'Community-Richtlinien',
+      'footer.link_contact': 'Kontakt & Support',
+      'footer.copy': '© 2026 QueerIQ. Alle Rechte vorbehalten.',
+      'footer.pride_tag': 'Entwickelt mit Stolz, Gleichberechtigung und Vielfalt.',
+
+      // Support Fund
+      'nav.fund': 'Unterstützungsfonds',
+      'fund.tag': 'Gesellschaftliche Solidarität',
+      'fund.title': 'Unterstützungsfonds für unsere queeren Freund*innen',
+      'fund.desc': '10 % der Netto-Werbeeinnahmen von QueerIQ fließen in den Unterstützungsfonds. Übersteigt der Fonds monatlich das festgelegte Limit, wird er an vorab bestimmte LGBTI+-Vereine gespendet.',
+      'fund.item1_title': '10 % Automatische Beteiligung: ',
+      'fund.item1_text': 'Für Nutzer*innen völlig kostenlos; ein Zehntel der Netto-Werbeeinnahmen geht direkt in den Fonds.',
+      'fund.item2_title': 'Monatslimit & Übertragsgarantie: ',
+      'fund.item2_text': 'Bei Überschreitung wird gespendet; darunter verfällt nichts und wird in den nächsten Monat übertragen.',
+      'fund.item3_title': 'Vorab bestimmte Vereine: ',
+      'fund.item3_text': 'Unterstützt transparente LGBTI+-Organisationen wie Kaos GL, SPoD, Lambdaistanbul und ÜniKuir.',
+      'fund.cta_details': 'Bedingungen & Transparenzbericht ansehen',
+      'fund.card_header': 'Unterstützungsfonds',
+      'fund.card_badge': 'Transparentes Modell',
+      'fund.metric1_label': 'Netto-Werbeeinnahmen',
+      'fund.metric2_label': 'Monatslimit',
+      'fund.metric3_label': 'Übertragsgarantie',
+      'fund.card_ngos_label': 'Begünstigte Organisationen',
+      'fundpage.breadcrumb': 'Unterstützungsfonds',
+      'fundpage.main_heading': 'QueerIQ Unterstützungsfonds — Bedingungen & Transparenz',
+      'fundpage.last_updated': 'Stand: 1. Dezember 2026',
+      'fundpage.badge_rate': '10 % Netto-Werbeeinnahmen',
+      'fundpage.sim_title': 'Interaktiver Fonds-Simulator',
+      'fundpage.sim_live': 'Live-Berechnung',
+      'fundpage.sim_desc': 'Verschieben Sie die geschätzten monatlichen Netto-Werbeeinnahmen, um den 10-%-Anteil und die Schwellenwert-Regel zu testen.',
+      'fundpage.sim_rev_label': 'Geschätzte monatliche Netto-Werbeeinnahmen:',
+      'fundpage.sim_limit_label': 'Monatliches Mindestlimit',
+      'fundpage.sim_limit_sub': 'Auszahlungsschwelle',
+      'fundpage.sim_share_label': '10 % Fondsanteil',
+      'fundpage.sim_share_sub': 'Ein Zehntel der Nettoeinnahmen',
+      'fundpage.sim_status_label': 'Periodenstatus',
+      'fundpage.sim_ready_title': 'Limit erreicht: Spende erfolgt',
+      'fundpage.sim_ready_desc': 'Wird an benannte LGBTI+-Vereine überwiesen und belegt.',
+      'fundpage.sim_roll_title': 'Unter Limit: Übertrag',
+      'fundpage.sim_roll_desc': 'Bleibt im Fonds erhalten und wird in den Folgemonat übertragen.',
+      'fundpage.s1_title': '1. Mission und Definition',
+      'fundpage.s1_p1': 'Der QueerIQ-Unterstützungsfonds leitet 10 % der Netto-Werbeeinnahmen der App direkt an zivilgesellschaftliche LGBTI+-Organisationen weiter.',
+      'fundpage.s1_callout': '100 % kostenlos für Nutzer*innen: Es werden keine zusätzlichen Spenden oder Zahlungen verlangt.',
+      'fundpage.s2_title': '2. Einnahmequelle & 10-%-Berechnung',
+      'fundpage.s2_p1': 'Nach Abzug von Netzwerkgebühren, Store-Provisionen und Steuern auf Google-AdMob-Einnahmen fließen exakt 10 % des Nettobetrags in den Fonds.',
+      'fundpage.s3_title': '3. Monatslimit & Übertragsregel',
+      'fundpage.s3_p1': 'Das monatliche Mindestlimit beträgt 2.500 ₺. Bei Überschreitung erfolgt die Überweisung innerhalb von 7 Werktagen.',
+      'fundpage.s3_callout': 'Übertragsgarantie: Liegt der Betrag unter dem Limit, verfällt er nie, sondern wird automatisch in den nächsten Monat übertragen.',
+      'fundpage.s4_title': '4. Begünstigte LGBTI+-Vereine',
+      'fundpage.s4_p1': 'Spenden gehen im Rotations- oder Gleichverteilungsprinzip an vorab festgelegte, transparente Vereine:',
+      'fundpage.ngo1_desc': 'Medienbeobachtung, Menschenrechtsberichte und queeres Archiv.',
+      'fundpage.ngo2_desc': 'Sozialpolitik, Beratungsstelle und rechtliche Unterstützung.',
+      'fundpage.ngo3_desc': 'Solidaritätsverein, Community-Raum und Krisenhilfe.',
+      'fundpage.ngo4_desc': 'Hochschul- und Jugend-LGBTI+-Arbeit und Campusrechte.',
+      'fundpage.s5_title': '5. Transparenzbuch & Belege',
+      'fundpage.s5_p1': 'Überweisungsbelege und Spendenquittungen werden im Transparenzbuch unten mit geschwärzten sensiblen Bankdaten veröffentlicht.',
+      'fundpage.tbl_period': 'Zeitraum',
+      'fundpage.tbl_rate': 'Anteil',
+      'fundpage.tbl_status': 'Status',
+      'fundpage.tbl_ngo': 'Empfänger',
+      'fundpage.tbl_receipt': 'Beleg',
+      'fundpage.tbl_launch_status': 'Startphase',
+      'fundpage.tbl_launch_receipt': 'Folgt bei erster Auszahlung',
+      'fundpage.s6_title': '6. Datenschutz & Kontakt',
+      'fundpage.s6_p1': 'Es werden keine Nutzerdaten an Werbetreibende oder Vereine weitergegeben. Kontakt: queer-iq@enesefetokta.com.',
+
+      // Account Deletion Page & Form
+      'nav.delete_account': 'Konto löschen',
+      'delpage.breadcrumb': 'Konto löschen',
+      'delpage.main_heading': 'QueerIQ: Trivia for LGBTQIA+ — Konto- & Datenlöschung',
+      'delpage.last_updated': 'Stand: 1. Dezember 2026',
+      'delpage.developer_ref': 'Entwickler: Enes Efe Tokta',
+      'delpage.s1_title': '1. Web-Formular zur Kontolöschung',
+      'delpage.s1_p1': 'Füllen Sie das Formular unten aus, um Ihr QueerIQ-Konto und alle zugehörigen Daten dauerhaft zu löschen. Bearbeitung innerhalb von maximal 5 Werktagen.',
+      'delpage.form_email_label': 'Registrierte E-Mail-Adresse *',
+      'delpage.form_user_label': 'Benutzername / Spitzname (Optional)',
+      'delpage.form_provider_label': 'Anmeldemethode',
+      'delpage.opt_email': 'E-Mail und Passwort',
+      'delpage.opt_google': 'Anmeldung mit Google',
+      'delpage.opt_facebook': 'Anmeldung mit Facebook',
+      'delpage.form_reason_label': 'Grund (Optional)',
+      'delpage.reason_none': 'Keine Angabe',
+      'delpage.reason_unused': 'Nutze die App nicht mehr',
+      'delpage.reason_privacy': 'Datenschutzgründe',
+      'delpage.reason_other': 'Sonstiges',
+      'delpage.form_note_label': 'Zusätzliche Notiz (Optional)',
+      'delpage.form_confirm': 'Ich bestätige, dass mein QueerIQ-Konto, mein Profil, mein XP-Verlauf und alle Serverdaten unwiderruflich gelöscht werden.',
+      'delpage.form_submit': 'Löschantrag erstellen',
+      'delpage.form_success': 'Antrag vorbereitet! Falls sich Ihr E-Mail-Programm nicht geöffnet hat, schreiben Sie bitte an queer-iq@enesefetokta.com.',
+      'delpage.s2_title': '2. Schritte zur Kontolöschung (App & E-Mail)',
+      'delpage.s2_p1': 'In der App: Profil → Konto löschen (Bestätigung per Passwort/Code oder erneuter Anmeldung).',
+      'delpage.s2_p2': 'Per E-Mail: Schreiben Sie an queer-iq@enesefetokta.com oder enesefetokta009@gmail.com. Bearbeitung innerhalb von 5 Werktagen.',
+      'delpage.s3_title': '3. Gelöschte & gespeicherte Daten und Fristen',
+      'delpage.s3_p1': 'Übersicht der gelöschten Datenarten und etwaiger Aufbewahrungsfristen:',
+      'delpage.tbl_type': 'Datentyp',
+      'delpage.tbl_scope': 'Umfang',
+      'delpage.tbl_action': 'Status',
+      'delpage.tbl_retention': 'Aufbewahrungsfrist',
+      'delpage.badge_deleted': 'Dauerhaft gelöscht',
+      'delpage.badge_anon': 'Anonym gespeichert',
+      'delpage.badge_isolated': 'Isoliert gespeichert',
+      'delpage.badge_not_stored': 'Nicht gespeichert',
+      'delpage.r1_type': 'Identität & Konto',
+      'delpage.r1_scope': 'E-Mail, UID, Sitzungstoken',
+      'delpage.r1_ret': '0 Tage (max. 5 Werktage)',
+      'delpage.r2_type': 'Profil & Spielfortschritt',
+      'delpage.r2_scope': 'Spitzname, Avatar, Pronomen, XP, Abzeichen, Duelle',
+      'delpage.r2_ret': '0 Tage',
+      'delpage.r3_type': 'Anonyme Absturzberichte',
+      'delpage.r3_scope': 'Nicht zuordenbare Diagnose-Logs (Firebase)',
+      'delpage.r3_ret': 'Bis zu 90 Tage',
+      'delpage.r4_type': 'Sicherheitsprotokolle',
+      'delpage.r4_scope': 'Missbrauchsschutz und gesetzliche Pflichten',
+      'delpage.r4_ret': 'Bis zu 30 Tage',
+      'delpage.r5_type': 'Werbe-ID (AdMob)',
+      'delpage.r5_scope': 'Geräte-AAID / IDFA; nicht auf unseren Servern',
+      'delpage.r5_ret': '0 Tage',
+      'delpage.s4_title': '4. Verantwortlicher & Kontakt',
+      'delpage.s4_p1': 'App: QueerIQ: Trivia for LGBTQIA+ • Entwickler: Enes Efe Tokta • Kontakt: queer-iq@enesefetokta.com'
+    },
+
+    es: {
+      // Nav
+      'nav.features': 'Funciones',
+      'nav.duels': 'Duelos y Saber',
+      'nav.safety': 'Seguridad y Privacidad',
+      'nav.community': 'Comunidad',
+      'nav.legal': 'Legal',
+      'nav.download': 'Explorar la app',
+
+      // Hero
+      'hero.title_part1': 'Explora la cultura queer.',
+      'hero.title_part2': 'Pon a prueba tu saber.',
+      'hero.title_part3': 'Crece en comunidad.',
+      'hero.subtitle': 'Descubre historia, arte, términos y memoria queer con cuestionarios interactivos, rachas diarias y duelos amistosos. Seguro, inclusivo y anónimo.',
+      'hero.cta_start': 'Explorar ahora',
+      'hero.cta_features': 'Ver funciones',
+
+      // Phone Simulator
+      'sim.streak': 'Racha de 14 d',
+      'sim.category': 'Historia queer',
+      'sim.difficulty': 'Intermedio',
+      'sim.question': '¿En qué ciudad tuvieron lugar las revueltas de 1969 que impulsaron el movimiento moderno por los derechos LGBTQIA+?',
+      'sim.opt_a': 'Berlín',
+      'sim.opt_b': 'Nueva York (Stonewall)',
+      'sim.opt_c': 'Londres',
+      'sim.opt_d': 'París',
+      'sim.feedback_correct': '¡Correcto! La revuelta del Stonewall Inn en Greenwich Village (Nueva York), el 28 de junio de 1969, se considera el origen del movimiento moderno del Orgullo.',
+      'sim.feedback_wrong': 'Prueba otra opción. Pista histórica: Christopher Street y Greenwich Village.',
+      'sim.stat_val': '3/3 Completado',
+      'sim.lives_val': '5/5 Vidas',
+
+      // Features
+      'feat.tag': '¿Por qué QueerIQ?',
+      'feat.title': 'Diseñado para aprender con alegría, seguridad y orgullo',
+      'feat.desc': 'Una interfaz limpia, un archivo completo y una comunidad libre de toxicidad.',
+      'feat.f1_title': 'Rachas diarias y microaprendizaje',
+      'feat.f1_desc': 'En solo 5 minutos al día, explora hitos de la historia queer, figuras olvidadas y luchas actuales por los derechos.',
+      'feat.f2_title': 'Libertad de identidad y pronombres',
+      'feat.f2_desc': 'Crea tu espacio sin necesidad de tu nombre real. Juega con tranquilidad sin declarar orientación sexual ni identidad de género.',
+      'feat.f3_title': 'Queer Academy y archivo rico',
+      'feat.f3_desc': 'Historia, Cultura y Arte, Ciencia y Salud y Términos clave. Cientos de contenidos verificados con fuentes expertas.',
+
+      // Duels
+      'duel.title': 'Compite en duelos con tus parejas favoritas',
+      'duel.desc': 'Tarlos, Malec, Heartstopper y las parejas icónicas de la cultura pop queer se enfrentan en la arena trivia.',
+      'duel.item1_title': 'Duelos de ships icónicos: ',
+      'duel.item1_text': 'Apoya a tus parejas queer favoritas respondiendo preguntas de cultura pop e historia.',
+      'duel.item2_title': 'Competencia en tiempo real: ',
+      'duel.item2_text': 'Responde las mismas preguntas a la vez y suma la mayor puntuación para tu equipo.',
+      'duel.item3_title': 'Clasificación semanal: ',
+      'duel.item3_text': 'Lleva cada semana a tus fandoms y parejas favoritas a lo más alto de la tabla.',
+      'duel.card_header': 'Duelo en vivo',
+      'duel.status_live': 'En vivo',
+      'duel.p1_name': 'Tarlos (TK y Carlos)',
+      'duel.p1_series': '9-1-1: Lone Star',
+      'duel.p2_name': 'Malec (Magnus y Alec)',
+      'duel.p2_series': 'Shadowhunters',
+      'duel.round_category': 'Cultura pop y series queer',
+      'duel.round_status': 'Duelo icónico • Ronda 5/5',
+
+      // Safety
+      'safety.tag': 'Seguridad y Privacidad',
+      'safety.title': 'Tu privacidad no es opcional. Es un derecho fundamental.',
+      'safety.desc': 'QueerIQ pone la seguridad física y digital de sus usuarios en el centro de cada decisión de diseño.',
+      'safety.p1_title': 'Perfil anónimo',
+      'safety.p1_desc': 'No necesitas dar tu nombre real ni tu teléfono. Nunca pedimos declarar orientación ni identidad de género.',
+      'safety.p2_title': 'Sin venta de datos',
+      'safety.p2_desc': 'Nunca vendemos tus datos. No realizamos segmentación publicitaria basada en categorías sensibles.',
+      'safety.p3_title': 'Infraestructura cifrada',
+      'safety.p3_desc': 'Tus datos están protegidos con cifrado TLS en tránsito y cifrado en reposo.',
+      'safety.p4_title': 'Eliminación en un toque',
+      'safety.p4_desc': 'Puedes eliminar permanentemente tu cuenta y tus datos en cualquier momento desde la app o la web.',
+
+      // Legal Commons
+      'legal.terms_title': 'Términos de uso',
+      'legal.privacy_title': 'Política de privacidad',
+      'legal.page_home': 'Inicio',
+      'legal.switch_to_privacy': 'Política de privacidad',
+      'legal.switch_to_terms': 'Términos de uso',
+      'legal.btn_back_home': 'Inicio',
+
+      // Terms Page
+      'terms.title': 'Términos de uso',
+      'terms.main_heading': 'QueerIQ: Trivia for LGBTQIA+ – Términos de uso',
+      'terms.last_updated': 'Vigente y última actualización: 28 de noviembre de 2026',
+      'terms.version': 'Versión 1.1',
+      'terms.s1_title': '1. Proveedor del servicio e información general',
+      'terms.s1_p1': 'App / Plataforma: QueerIQ: Trivia for LGBTQIA+',
+      'terms.s1_p2': 'URL de estos Términos: https://queer-iq.enesefetokta.com/terms.html',
+      'terms.s1_p3': 'Proveedor: Enes Efe Tokta (desarrollador individual), Turquía',
+      'terms.s1_p4': 'Contacto: queer-iq@enesefetokta.com o enesefetokta009@gmail.com',
+      'terms.s1_p5': 'Al descargar, crear una cuenta o usar QueerIQ, aceptas estos Términos. El tratamiento de tus datos personales se explica en nuestra Política de privacidad en https://queer-iq.enesefetokta.com/privacy.html, que forma parte integral de estos Términos. Si no estás de acuerdo, no uses la app.',
+      'terms.s2_title': '2. Límite de edad y elegibilidad (18+)',
+      'terms.s2_p1': 'QueerIQ es estrictamente para adultos mayores de 18 años. Quien se registre o use la app declara tener al menos 18 años y aceptar estos Términos. El desarrollador no verifica la edad por separado; si se detecta a un menor de 18 años, su cuenta y datos podrán eliminarse.',
+      'terms.s3_title': '3. Aviso sobre contenido educativo y de salud',
+      'terms.s3_p1': 'Alcance del contenido: La información sobre salud sexual, métodos de protección (preservativos, PrEP, etc.) y salud reproductiva en Queer Academy y en preguntas de trivia tiene fines exclusivamente educativos y de concienciación.',
+      'terms.s3_callout': 'No es consejo médico: Nada en la app sustituye el consejo médico profesional, el diagnóstico clínico o el tratamiento. Consulta siempre a un profesional sanitario cualificado. En caso de emergencia médica, llama al número de emergencias local (112 en Turquía/Europa).',
+      'terms.s3_p2': 'Precisión: Nos esforzamos por mantener el contenido actualizado y exacto; sin embargo, la información médica cambia con el tiempo y puede variar según el país. Si detectas un error, escríbenos a queer-iq@enesefetokta.com.',
+      'terms.s4_title': '4. Cuentas de usuario y uso aceptable',
+      'terms.s4_p1': 'Seguridad de la cuenta: Eres responsable de proteger tus credenciales (correo, contraseña y códigos de verificación). Tu cuenta es personal e intransferible.',
+      'terms.s4_p2': 'Nombre de usuario y avatar: Tu nombre de usuario no debe suplantar a nadie ni contener odio, acoso ni lenguaje obsceno. Puedes reportar nombres inadecuados a queer-iq@enesefetokta.com; nos reservamos el derecho de cambiarlos o eliminarlos.',
+      'terms.s4_p3': 'Conductas prohibidas: Intentar acceder sin autorización a servidores, API o bases de datos; usar bots o automatización para ganar XP injustamente o manipular votos de Ship Battles; realizar ingeniería inversa para copiar la app o dañar su infraestructura (salvo lo permitido por ley); usar la plataforma para discursos de odio, acoso, amenazas o fines ilegales; intentar acceder a cuentas ajenas o recopilar datos personales sin permiso.',
+      'terms.s4_p4': 'Suspensión / Eliminación de cuenta: Ante infracciones, podemos suspender temporalmente o cerrar definitivamente tu cuenta, con o sin previo aviso. Puedes apelar escribiendo a nuestro correo. También puedes eliminar tu cuenta en cualquier momento desde la app (Perfil → Eliminar cuenta) o según la Política de privacidad.',
+      'terms.s4_callout': 'Importante: Eliminar tu cuenta no cancela automáticamente las suscripciones iniciadas en Google Play. Debes cancelar tu suscripción por separado en Google Play antes de eliminar tu cuenta.',
+      'terms.s5_title': '5. Publicidad',
+      'terms.s5_p1': 'La versión gratuita muestra anuncios mediante redes publicitarias de terceros (Google AdMob, Meta y Unity Ads). Los anunciantes son responsables del contenido de sus anuncios. Consulta tus preferencias en la Política de privacidad.',
+      'terms.s6_title': '6. Propiedad intelectual',
+      'terms.s6_p1': 'Activos de la app: El nombre QueerIQ, logotipo, diseños, ilustraciones de insignias, base de preguntas y código pertenecen a Enes Efe Tokta y no pueden copiarse ni distribuirse comercialmente sin permiso escrito. Se te concede una licencia limitada, no exclusiva e intransferible para uso personal y no comercial.',
+      'terms.s6_p2': 'Referencias de terceros: Los nombres de series, películas, libros o personajes citados en preguntas y en Ship Battles pertenecen a sus respectivos titulares y se mencionan con fines educativos, críticos y culturales conforme a la ley aplicable (incluidas las disposiciones de cita de la Ley turca n.º 5846 FSEK). QueerIQ no está afiliada ni respaldada por dichas obras.',
+      'terms.s6_p3': 'Infracción de derechos de autor: Si crees que algún contenido vulnera tus derechos, escribe a queer-iq@enesefetokta.com indicando el contenido y tu titularidad.',
+      'terms.s7_title': '7. Sistema de puntuación y recompensas',
+      'terms.s7_p1': 'Los XP (puntos de experiencia), niveles, Insignias Pride y tasas de acierto muestran tu progreso dentro de la app. No tienen valor monetario real ni pueden canjearse o transferirse.',
+      'terms.s7_p2': '7.1 Reglas de XP — a) Rondas de trivia: Tienes 15 segundos por pregunta. Los XP dependen de tu tasa de acierto en la ronda. Bono de rapidez: Responder bien en los primeros 5 segundos otorga +5 XP. Si tu acierto en la ronda es inferior al 50 %, no se otorgan XP, incluido el bono.',
+      'terms.s7_p3': 'b) Queer Academy: Ganas 20 XP la primera vez que completas un módulo; repetirlo no da XP extra. c) Ship Battles: Ganas 30 XP por cada voto emitido.',
+      'terms.s7_p4': '7.2 Tasa de acierto: Es independiente de los XP y se calcula por pregunta. Cuentan todas las preguntas desde la instalación; respuestas erróneas y sin responder (tiempo agotado) cuentan igual. Ejemplo: 60 aciertos, 30 errores y 10 sin responder de 100 dan un 60 % (rango de 0 % a 100 %).',
+      'terms.s7_p5': '7.3 Reglas generales: Al eliminar tu cuenta se borran tus XP, nivel, insignias y tasa de acierto. Podemos ajustar o restablecer valores obtenidos injustamente mediante bots o fallos (ver Sección 4) y corregir errores técnicos. Las actualizaciones se anunciarán según la Sección 11.',
+      'terms.s8_title': '8. Monetización y funciones integradas',
+      'terms.s8_p1': 'Infraestructura de pago: Las suscripciones (QueerIQ+) y compras únicas (vidas extra, comodines, paquetes especiales) se procesan exclusivamente mediante Google Play Billing. El desarrollador no ve ni almacena tus datos bancarios.',
+      'terms.s8_p2': 'Precios y periodo: El precio vigente, el ciclo de facturación (mensual o anual) y las pruebas gratuitas o descuentos se muestran claramente antes de comprar.',
+      'terms.s8_p3': 'Renovación automática: Las suscripciones QueerIQ+ se renuevan automáticamente salvo cancelación al menos 24 horas antes del final del periodo actual.',
+      'terms.s8_p4': 'Cancelación y gestión: Gestiona o cancela en Google Play Store → Pagos y suscripciones → Suscripciones. La cancelación aplica al final del periodo vigente; tus ventajas premium (regeneración de vida cada 5 minutos, modo sin conexión, etc.) continúan hasta entonces.',
+      'terms.s8_p5': 'Reembolsos y desistimiento: Los reembolsos se tramitan a través de Google Play según su política. En contenidos digitales, el derecho de desistimiento puede finalizar al iniciar la ejecución con tu consentimiento; no obstante, los derechos imperativos del consumidor en tu país (p. ej. UE/Reino Unido o fallo técnico) permanecen intactos.',
+      'terms.s8_p6': 'Artículos virtuales: La regeneración rápida, comodines, paquetes y XP no tienen valor monetario y caducan si se elimina o cierra la cuenta.',
+      'terms.s8_p7': 'Cambios de precio: Los aumentos de precio se notifican mediante Google Play antes de aplicarse y requieren tu consentimiento cuando la ley lo exija.',
+      'terms.s9_title': '9. Interrupciones del servicio y cambios',
+      'terms.s9_p1': 'Buscamos ofrecer un servicio continuo, aunque pueden darse interrupciones temporales por mantenimiento o fallos de terceros. Podemos modificar funciones; si una función de pago no está disponible, tus derechos legales (incluido el reembolso) quedan protegidos.',
+      'terms.s10_title': '10. Limitación de responsabilidad',
+      'terms.s10_p1': 'En la medida permitida por la ley, la app se ofrece "tal cual" y "según disponibilidad", excluyendo daños indirectos salvo dolo, culpa grave, muerte o lesiones personales u otras responsabilidades irrenunciables.',
+      'terms.s11_title': '11. Cambios en estos Términos',
+      'terms.s11_p1': 'Anunciaremos cambios relevantes en la app o en la web antes de su entrada en vigor. Seguir usando la app implica aceptación; si no estás de acuerdo, puedes eliminar tu cuenta.',
+      'terms.s12_title': '12. Ley aplicable y disputas',
+      'terms.s12_p1': 'Estos Términos se rigen por las leyes de la República de Turquía. Sin embargo, las leyes imperativas de protección al consumidor de tu país de residencia y tu derecho a acudir a sus tribunales o juntas arbitrales permanecen reservados.',
+      'terms.s13_title': '13. Divisibilidad y contacto',
+      'terms.s13_p1': 'Si una cláusula es inválida, las demás siguen vigentes. Contacto: queer-iq@enesefetokta.com o enesefetokta009@gmail.com',
+
+      // Privacy Page
+      'privacy.title': 'Política de privacidad',
+      'privacy.main_heading': 'QueerIQ: Trivia for LGBTQIA+ – Política de privacidad y protección de datos',
+      'privacy.last_updated': 'Última actualización: 19 de noviembre de 2026',
+      'privacy.gdpr_label': 'Cumple con KVKK, RGPD y CCPA/CPRA',
+      'privacy.s1_title': '1. Responsable del tratamiento',
+      'privacy.s1_p1': 'Enes Efe Tokta (Desarrollador individual), Turquía',
+      'privacy.s1_p2': 'Contacto: queer-iq@enesefetokta.com o enesefetokta009@gmail.com',
+      'privacy.s1_p3': 'Sitio web: https://queer-iq.enesefetokta.com',
+      'privacy.s1_p4': 'Esta política aplica a la app móvil y web de QueerIQ, redactada conforme a los principios de KVKK, RGPD y CCPA/CPRA.',
+      'privacy.s2_title': '2. Datos que recopilamos',
+      'privacy.s2_p1': 'Datos de cuenta: Correo electrónico, nombre de usuario, avatar elegido e ID único (UUID). Si inicias sesión con Google o Facebook, solo recibimos los datos básicos necesarios (correo y nombre).',
+      'privacy.s2_p2': 'Actividad en la app: Puntuaciones de trivia, XP, nivel, vidas/corazones, tarjetas completadas de Queer Academy, Insignias Pride y votos en Ship Battles.',
+      'privacy.s2_p3': 'Datos técnicos: Dirección IP (procesada temporalmente en registros de servidor por seguridad y anti-spam), modelo de dispositivo, sistema operativo y versión, registros de fallos, ID de publicidad y estadísticas de uso.',
+      'privacy.s2_callout': 'Datos que NO recopilamos: Ubicación GPS precisa, contactos, SMS, historial de llamadas, cámara, micrófono, datos biométricos, de salud ni datos bancarios. Nota: Los servicios de seguridad y publicidad pueden inferir una ubicación aproximada (ciudad/país) a partir de la IP.',
+      'privacy.s3_title': '3. Sobre orientación sexual e identidad de género',
+      'privacy.s3_p1': 'QueerIQ es un juego sobre historia y cultura LGBTQIA+. No te pedimos declarar tu orientación sexual ni identidad de género, no registramos esa información ni la inferimos para crear perfiles o segmentar anuncios.',
+      'privacy.s4_title': '4. Finalidades y base legal',
+      'privacy.s4_p1': 'Ejecución de contrato: Crear tu cuenta, guardar tu progreso, operar la app y autenticar el inicio de sesión social.',
+      'privacy.s4_p2': 'Interés legítimo: Seguridad, prevención de abusos y spam, depuración y estabilidad.',
+      'privacy.s4_p3': 'Consentimiento explícito: Anuncios personalizados, ID de publicidad, analíticas opcionales y notificaciones (revocable en cualquier momento).',
+      'privacy.s4_p4': 'Obligación legal: Atender solicitudes válidas de autoridades competentes.',
+      'privacy.s5_title': '5. Proveedores de servicios y subencargados',
+      'privacy.s5_p1': 'Supabase Inc.: Base de datos, autenticación y funciones de servidor.',
+      'privacy.s5_p2': 'Resend: Correos de código OTP, restablecimiento de contraseña y eliminación de cuenta.',
+      'privacy.s5_p3': 'Cloudflare, Inc.: DNS, protección DDoS y SSL/TLS.',
+      'privacy.s5_p4': 'Google LLC (Firebase): Analíticas e informes de fallos.',
+      'privacy.s5_p5': 'Inicio de sesión con Google y Meta (Facebook): Solo si eliges usarlos.',
+      'privacy.s5_p6': 'Redes publicitarias: Google AdMob, Meta Ads/Audience Network y Unity Ads (pueden procesar ID publicitario, IP y datos del dispositivo según sus propias políticas).',
+      'privacy.s5_p7': 'Google Play Billing: Google procesa los pagos; no vemos los datos de tu tarjeta.',
+      'privacy.s6_title': '6. Publicidad',
+      'privacy.s6_p1': 'La app muestra anuncios. Puedes gestionar tu consentimiento dentro de la app (pantalla inicial en UE/Reino Unido) o restablecer el ID publicitario en tu dispositivo. No segmentamos anuncios por categorías sensibles.',
+      'privacy.s7_title': '7. Venta y compartición de datos (CCPA/CPRA)',
+      'privacy.s7_p1': 'No vendemos tus datos por dinero. Compartir identificadores con redes publicitarias puede considerarse "compartición" en California; puedes desactivar los anuncios personalizados en la app o escribir a queer-iq@enesefetokta.com.',
+      'privacy.s8_title': '8. Transferencias internacionales',
+      'privacy.s8_p1': 'Tus datos pueden procesarse fuera de Turquía (EE. UU., UE, etc.) en la infraestructura de Supabase, Resend, Cloudflare, Google y redes publicitarias, conforme al art. 9 de KVKK y garantías del RGPD (cláusulas contractuales tipo), con cifrado TLS y en reposo.',
+      'privacy.s9_title': '9. Conservación de datos',
+      'privacy.s9_p1': 'Conservamos tus datos mientras tu cuenta esté activa. Los códigos OTP y registros de seguridad caducan automáticamente. Al eliminar tu cuenta, los datos activos se borran y las copias de seguridad técnicas se eliminan en un máximo de 30 días.',
+      'privacy.s10_title': '10. Cómo eliminar tu cuenta y datos',
+      'privacy.s10_p1': 'En la app: Perfil → Eliminar cuenta (confirmación con contraseña/código de 6 dígitos o reautenticación).',
+      'privacy.s10_p2': 'En la web: Solicitudes en https://queer-iq.enesefetokta.com/delete-account procesadas en un máximo de 5 días hábiles.',
+      'privacy.s10_p3': 'Por correo: Escribe a queer-iq@enesefetokta.com o enesefetokta009@gmail.com (máximo 5 días hábiles).',
+      'privacy.s10_p4': 'Si usaste Facebook Login, también puedes revocar el acceso desde la configuración de Facebook.',
+      'privacy.s11_title': '11. Límite de edad',
+      'privacy.s11_p1': 'QueerIQ es para mayores de 18 años. Si detectamos datos de menores de 18 años, eliminaremos la cuenta y los datos.',
+      'privacy.s12_title': '12. Tus derechos',
+      'privacy.s12_p1': 'KVKK Artículo 11 (Turquía): Derecho a saber, solicitar información, rectificar, suprimir, oponerse a decisiones automatizadas y reclamar indemnización.',
+      'privacy.s12_p2': 'RGPD (UE/Reino Unido): Acceso, rectificación, supresión, limitación, portabilidad, oposición, retirada del consentimiento y reclamación ante la autoridad de control.',
+      'privacy.s12_p3': 'CCPA/CPRA (California): Derecho a saber, eliminar, corregir, excluir la compartición y no discriminación.',
+      'privacy.s12_callout': 'Solicitudes: queer-iq@enesefetokta.com o enesefetokta009@gmail.com. Respondemos en los plazos legales (máximo 30 días bajo KVKK).',
+      'privacy.s13_title': '13. Seguridad',
+      'privacy.s13_p1': 'Aplicamos medidas técnicas y administrativas razonables (TLS, control de acceso, autenticación), aunque ninguna transmisión por Internet es 100 % segura.',
+      'privacy.s14_title': '14. Cambios en esta política',
+      'privacy.s14_p1': 'Los cambios relevantes se anunciarán en la app o en la web. La versión vigente siempre está publicada aquí.',
+
+      // CTA & Footer
+      'cta.title': 'Mantengamos viva la memoria queer.',
+      'cta.subtitle': 'Empieza a aprender con QueerIQ, mantén tu racha y crece con la comunidad.',
+      'cta.app_store_sub': 'Descárgalo en',
+      'cta.app_store_title': 'Próximamente',
+      'cta.google_play_sub': 'Disponible en',
+      'cta.google_play_title': 'Próximamente',
+      'footer.brand_desc': 'La plataforma moderna que hace accesible la cultura, la historia y la solidaridad queer mediante microaprendizaje.',
+      'footer.col_product': 'Producto',
+      'footer.col_safety': 'Seguridad y Valores',
+      'footer.col_legal': 'Legal',
+      'footer.link_terms': 'Términos de uso',
+      'footer.link_privacy': 'Política de privacidad',
+      'footer.link_guidelines': 'Normas de la comunidad',
+      'footer.link_contact': 'Contacto y Soporte',
+      'footer.copy': '© 2026 QueerIQ. Todos los derechos reservados.',
+      'footer.pride_tag': 'Creado con orgullo, igualdad y diversidad.',
+
+      // Support Fund
+      'nav.fund': 'Fondo de Apoyo',
+      'fund.tag': 'Solidaridad Comunitaria',
+      'fund.title': 'Fondo de Apoyo para Nuestrxs Amigxs Queer',
+      'fund.desc': 'El 10 % de los ingresos publicitarios netos de QueerIQ se destina al Fondo de Apoyo. Cada mes que supera el límite establecido, se dona a asociaciones LGBTI+ predeterminadas.',
+      'fund.item1_title': '10 % de Ingresos Automáticos: ',
+      'fund.item1_text': '100 % gratuito para las personas usuarias; una décima parte de los ingresos netos va al fondo.',
+      'fund.item2_title': 'Límite Mensual y Traspaso: ',
+      'fund.item2_text': 'Si supera el límite, se dona; si no, el saldo se acumula y pasa al mes siguiente.',
+      'fund.item3_title': 'Asociaciones Predeterminadas: ',
+      'fund.item3_text': 'Apoya a ONG LGBTI+ transparentes como Kaos GL, SPoD, Lambdaistanbul y ÜniKuir.',
+      'fund.cta_details': 'Ver condiciones e informe de transparencia',
+      'fund.card_header': 'Fondo de Apoyo Queer',
+      'fund.card_badge': 'Modelo Transparente',
+      'fund.metric1_label': 'Ingresos Pub. Netos',
+      'fund.metric2_label': 'Límite Mensual',
+      'fund.metric3_label': 'Traspaso Garantizado',
+      'fund.card_ngos_label': 'Beneficiarios Predeterminados',
+      'fundpage.breadcrumb': 'Fondo de Apoyo',
+      'fundpage.main_heading': 'Fondo de Apoyo QueerIQ — Condiciones y Transparencia',
+      'fundpage.last_updated': 'Última actualización: 1 de diciembre de 2026',
+      'fundpage.badge_rate': '10 % Ingresos Pub. Netos',
+      'fundpage.sim_title': 'Simulador Interactivo del Fondo',
+      'fundpage.sim_live': 'Cálculo en vivo',
+      'fundpage.sim_desc': 'Desliza el ingreso neto mensual estimado para probar la asignación del 10 % y el umbral mensual.',
+      'fundpage.sim_rev_label': 'Ingreso publicitario neto mensual estimado:',
+      'fundpage.sim_limit_label': 'Límite Mínimo Mensual',
+      'fundpage.sim_limit_sub': 'Umbral de transferencia',
+      'fundpage.sim_share_label': 'Parte del Fondo (10 %)',
+      'fundpage.sim_share_sub': 'Una décima parte del neto',
+      'fundpage.sim_status_label': 'Estado del Período',
+      'fundpage.sim_ready_title': 'Límite Superado: Donación Enviada',
+      'fundpage.sim_ready_desc': 'Se transfiere a las ONG LGBTI+ designadas y se publica el recibo.',
+      'fundpage.sim_roll_title': 'Bajo el Límite: Pasa al Siguiente Mes',
+      'fundpage.sim_roll_desc': 'Se conserva en el fondo y se acumula para el próximo mes.',
+      'fundpage.s1_title': '1. Misión y Definición',
+      'fundpage.s1_p1': 'El Fondo de Apoyo QueerIQ destina el 10 % de los ingresos publicitarios netos de la aplicación directamente a organizaciones LGBTI+.',
+      'fundpage.s1_callout': '100 % gratuito para los usuarios: no se solicitan donaciones ni pagos adicionales.',
+      'fundpage.s2_title': '2. Fuente de Ingresos y Cálculo del 10 %',
+      'fundpage.s2_p1': 'Tras deducir comisiones de red, tarifas de tienda e impuestos sobre los ingresos de Google AdMob, el 10 % exacto del neto se asigna al fondo.',
+      'fundpage.s3_title': '3. Límite Mensual y Regla de Traspaso',
+      'fundpage.s3_p1': 'El límite mínimo mensual es de 2.500 ₺. Al superarlo, la transferencia se realiza dentro de los 7 días hábiles siguientes.',
+      'fundpage.s3_callout': 'Garantía de traspaso: si el saldo queda por debajo del límite, nunca se pierde y pasa automáticamente al mes siguiente.',
+      'fundpage.s4_title': '4. Asociaciones LGBTI+ Predeterminadas',
+      'fundpage.s4_p1': 'Las donaciones se distribuyen por rotación o partes iguales entre organizaciones transparentes:',
+      'fundpage.ngo1_desc': 'Observatorio de medios, derechos humanos y archivo queer.',
+      'fundpage.ngo2_desc': 'Política social, línea de atención y apoyo legal.',
+      'fundpage.ngo3_desc': 'Asociación solidaria, espacio comunitario y apoyo en crisis.',
+      'fundpage.ngo4_desc': 'Derechos universitarios y solidaridad juvenil LGBTI+.',
+      'fundpage.s5_title': '5. Registro de Transparencia y Recibos',
+      'fundpage.s5_p1': 'Los comprobantes bancarios y recibos oficiales se publican en el registro inferior ocultando datos bancarios sensibles.',
+      'fundpage.tbl_period': 'Período',
+      'fundpage.tbl_rate': 'Tasa',
+      'fundpage.tbl_status': 'Estado',
+      'fundpage.tbl_ngo': 'Beneficiario',
+      'fundpage.tbl_receipt': 'Recibo',
+      'fundpage.tbl_launch_status': 'Lanzamiento',
+      'fundpage.tbl_launch_receipt': 'Disponible tras el primer pago',
+      'fundpage.s6_title': '6. Privacidad y Contacto',
+      'fundpage.s6_p1': 'No se comparten datos personales con anunciantes ni asociaciones. Contacto: queer-iq@enesefetokta.com.',
+
+      // Account Deletion Page & Form
+      'nav.delete_account': 'Eliminar cuenta',
+      'delpage.breadcrumb': 'Eliminar cuenta',
+      'delpage.main_heading': 'QueerIQ: Trivia for LGBTQIA+ — Solicitud de eliminación de cuenta y datos',
+      'delpage.last_updated': 'Última actualización: 1 de diciembre de 2026',
+      'delpage.developer_ref': 'Desarrollador: Enes Efe Tokta',
+      'delpage.s1_title': '1. Formulario web de eliminación de cuenta',
+      'delpage.s1_p1': 'Completa el formulario siguiente para eliminar permanentemente tu cuenta de QueerIQ y todos los datos asociados. Plazo máximo de 5 días hábiles.',
+      'delpage.form_email_label': 'Correo electrónico registrado *',
+      'delpage.form_user_label': 'Nombre de usuario / Apodo (Opcional)',
+      'delpage.form_provider_label': 'Método de acceso',
+      'delpage.opt_email': 'Correo y contraseña',
+      'delpage.opt_google': 'Iniciar sesión con Google',
+      'delpage.opt_facebook': 'Iniciar sesión con Facebook',
+      'delpage.form_reason_label': 'Motivo (Opcional)',
+      'delpage.reason_none': 'Prefiero no decirlo',
+      'delpage.reason_unused': 'Ya no uso la aplicación',
+      'delpage.reason_privacy': 'Preferencia de privacidad',
+      'delpage.reason_other': 'Otro',
+      'delpage.form_note_label': 'Nota adicional (Opcional)',
+      'delpage.form_confirm': 'Confirmo que mi cuenta de QueerIQ, mi perfil, mi historial de XP y todos los datos del servidor se eliminarán de forma irreversible.',
+      'delpage.form_submit': 'Enviar solicitud de eliminación',
+      'delpage.form_success': '¡Solicitud lista! Si no se abrió tu app de correo, escribe a queer-iq@enesefetokta.com desde tu correo registrado.',
+      'delpage.s2_title': '2. Pasos para eliminar la cuenta (App y Correo)',
+      'delpage.s2_p1': 'En la app: Perfil → Eliminar cuenta (verificación mediante contraseña/código o reautenticación).',
+      'delpage.s2_p2': 'Por correo: Escribe a queer-iq@enesefetokta.com o enesefetokta009@gmail.com. Procesado en un máximo de 5 días hábiles.',
+      'delpage.s3_title': '3. Datos eliminados o conservados y plazos',
+      'delpage.s3_p1': 'La tabla siguiente resume los tipos de datos eliminados y sus plazos de retención:',
+      'delpage.tbl_type': 'Tipo de datos',
+      'delpage.tbl_scope': 'Alcance',
+      'delpage.tbl_action': 'Estado',
+      'delpage.tbl_retention': 'Plazo de retención',
+      'delpage.badge_deleted': 'Eliminado permanentemente',
+      'delpage.badge_anon': 'Conservado anónimamente',
+      'delpage.badge_isolated': 'Conservado aislado',
+      'delpage.badge_not_stored': 'No almacenado',
+      'delpage.r1_type': 'Identidad y cuenta',
+      'delpage.r1_scope': 'Correo, UID, tokens de sesión',
+      'delpage.r1_ret': '0 días (máx. 5 días hábiles)',
+      'delpage.r2_type': 'Perfil y progreso',
+      'delpage.r2_scope': 'Apodo, avatar, pronombres, XP, insignias, duelos',
+      'delpage.r2_ret': '0 días',
+      'delpage.r3_type': 'Registros de fallos anónimos',
+      'delpage.r3_scope': 'Diagnósticos técnicos anónimos (Firebase)',
+      'delpage.r3_ret': 'Hasta 90 días',
+      'delpage.r4_type': 'Registros de seguridad',
+      'delpage.r4_scope': 'Prevención de abusos y obligaciones legales',
+      'delpage.r4_ret': 'Hasta 30 días',
+      'delpage.r5_type': 'ID de publicidad (AdMob)',
+      'delpage.r5_scope': 'AAID / IDFA del dispositivo; no guardado en servidores',
+      'delpage.r5_ret': '0 días',
+      'delpage.s4_title': '4. Responsable de datos y contacto',
+      'delpage.s4_p1': 'App: QueerIQ: Trivia for LGBTQIA+ • Desarrollador: Enes Efe Tokta • Contacto: queer-iq@enesefetokta.com'
+    },
+
+    pt: {
+      // Nav
+      'nav.features': 'Recursos',
+      'nav.duels': 'Duelos e Saber',
+      'nav.safety': 'Segurança e Privacidade',
+      'nav.community': 'Comunidade',
+      'nav.legal': 'Legal',
+      'nav.download': 'Explorar o app',
+
+      // Hero
+      'hero.title_part1': 'Explore a cultura queer.',
+      'hero.title_part2': 'Teste seus conhecimentos.',
+      'hero.title_part3': 'Cresça em comunidade.',
+      'hero.subtitle': 'Descubra história, arte, termos e memória queer com quizzes interativos, sequências diárias e duelos amigáveis. Seguro, inclusivo e anônimo.',
+      'hero.cta_start': 'Explorar agora',
+      'hero.cta_features': 'Ver recursos',
+
+      // Phone Simulator
+      'sim.streak': 'Sequência de 14 d',
+      'sim.category': 'História queer',
+      'sim.difficulty': 'Intermediário',
+      'sim.question': 'Em qual cidade ocorreram as revoltas de 1969 que deram início ao movimento moderno pelos direitos LGBTQIA+?',
+      'sim.opt_a': 'Berlim',
+      'sim.opt_b': 'Nova York (Stonewall)',
+      'sim.opt_c': 'Londres',
+      'sim.opt_d': 'Paris',
+      'sim.feedback_correct': 'Parabéns! A revolta do Stonewall Inn em Greenwich Village (Nova York), em 28 de junho de 1969, é considerada o marco do movimento moderno do Orgulho.',
+      'sim.feedback_wrong': 'Tente outra opção. Dica histórica: Christopher Street e Greenwich Village.',
+      'sim.stat_val': '3/3 Concluído',
+      'sim.lives_val': '5/5 Vidas',
+
+      // Features
+      'feat.tag': 'Por que QueerIQ?',
+      'feat.title': 'Feito para aprender com alegria, segurança e orgulho',
+      'feat.desc': 'Uma interface limpa, um acervo rico e uma comunidade livre de toxicidade.',
+      'feat.f1_title': 'Sequências diárias e microaprendizagem',
+      'feat.f1_desc': 'Em apenas 5 minutos por dia, explore marcos da história queer, figuras esquecidas e lutas atuais por direitos.',
+      'feat.f2_title': 'Liberdade de identidade e pronomes',
+      'feat.f2_desc': 'Crie seu espaço sem precisar informar seu nome real. Jogue com tranquilidade sem declarar orientação sexual ou identidade de gênero.',
+      'feat.f3_title': 'Queer Academy e acervo completo',
+      'feat.f3_desc': 'História, Cultura e Arte, Ciência e Saúde e Termos essenciais. Centenas de conteúdos verificados por especialistas.',
+
+      // Duels
+      'duel.title': 'Participe de duelos com seus casais favoritos',
+      'duel.desc': 'Tarlos, Malec, Heartstopper e os casais icônicos da cultura pop queer se enfrentam na arena de trivia.',
+      'duel.item1_title': 'Confrontos de ships icônicos: ',
+      'duel.item1_text': 'Apoie seus casais queer favoritos respondendo a perguntas de cultura pop e história.',
+      'duel.item2_title': 'Competição em tempo real: ',
+      'duel.item2_text': 'Responda às mesmas perguntas simultaneamente para somar a maior pontuação para sua equipe.',
+      'duel.item3_title': 'Ranking semanal de casais: ',
+      'duel.item3_text': 'Leve toda semana seus fandoms e casais favoritos ao topo do ranking.',
+      'duel.card_header': 'Duelo ao vivo',
+      'duel.status_live': 'Ao vivo',
+      'duel.p1_name': 'Tarlos (TK e Carlos)',
+      'duel.p1_series': '9-1-1: Lone Star',
+      'duel.p2_name': 'Malec (Magnus e Alec)',
+      'duel.p2_series': 'Shadowhunters',
+      'duel.round_category': 'Cultura pop e séries queer',
+      'duel.round_status': 'Confronto icônico • Rodada 5/5',
+
+      // Safety
+      'safety.tag': 'Segurança e Privacidade',
+      'safety.title': 'Privacidade não é opção. É um direito fundamental.',
+      'safety.desc': 'O QueerIQ coloca a segurança física e digital de seus usuários no centro de cada decisão de design.',
+      'safety.p1_title': 'Perfil anônimo',
+      'safety.p1_desc': 'Você não precisa informar nome real nem telefone. Nunca solicitamos declaração de orientação ou identidade de gênero.',
+      'safety.p2_title': 'Sem venda de dados',
+      'safety.p2_desc': 'Seus dados nunca são vendidos. Não fazemos segmentação de anúncios baseada em categorias sensíveis.',
+      'safety.p3_title': 'Infraestrutura criptografada',
+      'safety.p3_desc': 'Seus dados são protegidos com criptografia TLS em trânsito e criptografia em repouso.',
+      'safety.p4_title': 'Exclusão em um toque',
+      'safety.p4_desc': 'Exclua sua conta e seus dados permanentemente a qualquer momento pelo app ou pela web.',
+
+      // Legal Commons
+      'legal.terms_title': 'Termos de uso',
+      'legal.privacy_title': 'Política de privacidade',
+      'legal.page_home': 'Início',
+      'legal.switch_to_privacy': 'Política de privacidade',
+      'legal.switch_to_terms': 'Termos de uso',
+      'legal.btn_back_home': 'Início',
+
+      // Terms Page
+      'terms.title': 'Termos de uso',
+      'terms.main_heading': 'QueerIQ: Trivia for LGBTQIA+ – Termos de uso',
+      'terms.last_updated': 'Vigência e última atualização: 28 de novembro de 2026',
+      'terms.version': 'Versão 1.1',
+      'terms.s1_title': '1. Prestador de serviços e informações gerais',
+      'terms.s1_p1': 'App / Plataforma: QueerIQ: Trivia for LGBTQIA+',
+      'terms.s1_p2': 'URL destes Termos: https://queer-iq.enesefetokta.com/terms.html',
+      'terms.s1_p3': 'Prestador: Enes Efe Tokta (desenvolvedor individual), Turquia',
+      'terms.s1_p4': 'Contato: queer-iq@enesefetokta.com ou enesefetokta009@gmail.com',
+      'terms.s1_p5': 'Ao baixar, criar uma conta ou usar o QueerIQ, você concorda com estes Termos. O tratamento de dados pessoais é explicado na Política de Privacidade em https://queer-iq.enesefetokta.com/privacy.html, parte integrante destes Termos. Se não concordar, não use o app.',
+      'terms.s2_title': '2. Limite de idade e elegibilidade (18+)',
+      'terms.s2_p1': 'O QueerIQ é estritamente para adultos com 18 anos ou mais. Ao se cadastrar ou usar o app, você declara ter pelo menos 18 anos e aceitar estes Termos. A idade não é verificada separadamente pelo desenvolvedor; contas de menores de 18 anos podem ser excluídas.',
+      'terms.s3_title': '3. Aviso sobre conteúdo educacional e de saúde',
+      'terms.s3_p1': 'Escopo do conteúdo: Informações sobre saúde sexual, métodos de proteção (preservativos, PrEP etc.) e saúde reprodutiva na Queer Academy e nas perguntas são apenas para conscientização e educação.',
+      'terms.s3_callout': 'Não é aconselhamento médico: Nada no app substitui orientação médica profissional, diagnóstico clínico ou tratamento. Consulte sempre um profissional de saúde qualificado. Em caso de emergência, ligue para o serviço de emergência local (112 na Turquia/Europa).',
+      'terms.s3_p2': 'Precisão: Buscamos manter o conteúdo atualizado e preciso; porém, informações médicas mudam com o tempo e podem variar por país. Caso note um erro, informe em queer-iq@enesefetokta.com.',
+      'terms.s4_title': '4. Contas de usuário e uso aceitável',
+      'terms.s4_p1': 'Segurança da conta: Você é responsável pela segurança de suas credenciais (e-mail, senha e códigos de verificação). Sua conta é pessoal e intransferível.',
+      'terms.s4_p2': 'Nome de usuário e avatar: Seu nome de usuário não deve se passar por outra pessoa nem conter discurso de ódio, assédio ou obscenidades. Denuncie nomes inadequados para queer-iq@enesefetokta.com; reservamo-nos o direito de alterá-los ou removê-los.',
+      'terms.s4_p3': 'Condutas proibidas: Tentar acesso não autorizado a servidores, APIs ou bancos de dados; usar bots ou automação para ganhar XP injustamente ou manipular votos em Ship Battles; fazer engenharia reversa para copiar o app ou prejudicar a infraestrutura (salvo permissão legal); usar a plataforma para discurso de ódio, assédio, ameaças ou fins ilegais; tentar acessar contas de terceiros ou coletar dados sem permissão.',
+      'terms.s4_p4': 'Suspensão / Exclusão de conta: Em caso de violação, podemos suspender temporariamente ou encerrar permanentemente sua conta, com ou sem aviso prévio. Você pode recorrer por e-mail ou excluir sua conta a qualquer momento no app (Perfil → Excluir conta) ou conforme a Política de Privacidade.',
+      'terms.s4_callout': 'Importante: Excluir sua conta não cancela automaticamente assinaturas feitas pelo Google Play. Cancele sua assinatura separadamente no Google Play antes de excluir a conta.',
+      'terms.s5_title': '5. Publicidade',
+      'terms.s5_p1': 'A versão gratuita exibe anúncios por meio de redes de terceiros (Google AdMob, Meta e Unity Ads). Os anunciantes são responsáveis pelo conteúdo de seus anúncios. Detalhes sobre personalização estão na Política de Privacidade.',
+      'terms.s6_title': '6. Propriedade intelectual',
+      'terms.s6_p1': 'Ativos do app: Nome QueerIQ, logotipo, interfaces, ilustrações de emblemas, banco de questões e código pertencem a Enes Efe Tokta e não podem ser copiados ou distribuídos comercialmente sem autorização por escrito. Você recebe uma licença limitada, não exclusiva e intransferível para uso pessoal e não comercial.',
+      'terms.s6_p2': 'Referências de terceiros: Nomes de séries, filmes, livros ou personagens citados nas perguntas e em Ship Battles pertencem aos respectivos titulares e são referenciados para fins educacionais, críticos e culturais dentro dos limites legais (incluindo disposições de citação da Lei Turca n.º 5846 FSEK). O QueerIQ não é afiliado nem endossado por tais obras.',
+      'terms.s6_p3': 'Notificação de direitos autorais: Se algum conteúdo violar seus direitos, envie uma notificação para queer-iq@enesefetokta.com especificando o conteúdo e sua titularidade.',
+      'terms.s7_title': '7. Sistema de pontuação e recompensas',
+      'terms.s7_p1': 'XP (pontos de experiência), níveis, Emblemas Pride e taxa de acerto mostram apenas seu progresso no app. Não possuem valor monetário real nem podem ser convertidos em dinheiro ou transferidos.',
+      'terms.s7_p2': '7.1 Regras de XP — a) Rodadas de trivia: 15 segundos por pergunta. Os XP dependem da taxa de acerto da rodada. Bônus de velocidade: Acertar nos primeiros 5 segundos concede +5 XP. Se o acerto da rodada for inferior a 50%, nenhum XP é concedido, incluindo o bônus.',
+      'terms.s7_p3': 'b) Queer Academy: Você ganha 20 XP na primeira vez que conclui um módulo; repetições não dão XP extra. c) Ship Battles: Você ganha 30 XP por cada voto registrado.',
+      'terms.s7_p4': '7.2 Taxa de acerto: Independente dos XP, é calculada por pergunta. Todas as perguntas apresentadas desde a instalação contam; respostas erradas e não respondidas (tempo esgotado) têm o mesmo peso. Exemplo: 60 acertos, 30 erros e 10 sem resposta em 100 resultam em 60% (de 0% a 100%).',
+      'terms.s7_p5': '7.3 Regras gerais: Ao excluir sua conta, XP, níveis, emblemas e taxa de acerto são apagados. Podemos ajustar ou zerar valores obtidos de forma injusta por bots ou falhas (ver Seção 4) e corrigir erros técnicos. Atualizações seguem a Seção 11.',
+      'terms.s8_title': '8. Monetização e recursos no app',
+      'terms.s8_p1': 'Infraestrutura de pagamento: Assinaturas (QueerIQ+) e itens avulsos (vidas extras, pacotes de ajuda, pacotes especiais) são comprados exclusivamente via Google Play Billing. Não vemos nem armazenamos seus dados bancários.',
+      'terms.s8_p2': 'Preços e período: O valor vigente, o ciclo de cobrança (mensal ou anual) e eventuais testes gratuitos ou descontos são exibidos claramente antes da compra.',
+      'terms.s8_p3': 'Renovação automática: As assinaturas QueerIQ+ renovam-se automaticamente, salvo cancelamento com pelo menos 24 horas de antecedência ao fim do período atual.',
+      'terms.s8_p4': 'Cancelamento e gestão: Gerencie ou cancele na Google Play Store → Pagamentos e assinaturas → Assinaturas. O cancelamento vale ao fim do ciclo atual; seus benefícios premium (regeneração de vida a cada 5 minutos, modo offline etc.) continuam até lá.',
+      'terms.s8_p5': 'Reembolsos e arrependimento: Reembolsos seguem a política do Google Play. Em conteúdos digitais, o direito de arrependimento pode cessar após o início da execução com seu consentimento; direitos obrigatórios do consumidor em seu país (ex.: UE/Reino Unido ou falha técnica) permanecem garantidos.',
+      'terms.s8_p6': 'Itens virtuais: Regeneração rápida, ajudas, pacotes e XP não têm valor financeiro e expiram com a exclusão ou encerramento da conta.',
+      'terms.s8_p7': 'Alterações de preço: Aumentos são comunicados pelo Google Play antes da vigência e exigem seu consentimento quando aplicável.',
+      'terms.s9_title': '9. Interrupções e alterações do serviço',
+      'terms.s9_p1': 'Buscamos oferecer serviço contínuo, mas podem ocorrer interrupções temporárias por manutenção ou falhas de terceiros. Se um recurso pago não puder ser fornecido, seus direitos legais (incluindo reembolso) ficam preservados.',
+      'terms.s10_title': '10. Limitação de responsabilidade',
+      'terms.s10_p1': 'Na extensão permitida por lei, o app é fornecido "como está" e "conforme disponível", sem responsabilidade por danos indiretos, exceto dolo, culpa grave, morte ou lesão corporal e responsabilidades irrenunciáveis.',
+      'terms.s11_title': '11. Alterações destes Termos',
+      'terms.s11_p1': 'Alterações relevantes serão anunciadas no app ou no site antes de entrarem em vigor. O uso contínuo implica aceitação; caso discorde, você pode excluir sua conta.',
+      'terms.s12_title': '12. Lei aplicável e disputas',
+      'terms.s12_p1': 'Estes Termos são regidos pelas leis da República da Turquia. Contudo, as leis obrigatórias de defesa do consumidor do seu país de residência e seu direito de recorrer aos tribunais ou órgãos locais permanecem preservados.',
+      'terms.s13_title': '13. Independência das cláusulas e contato',
+      'terms.s13_p1': 'Se alguma cláusula for inválida, as demais permanecem válidas. Contato: queer-iq@enesefetokta.com ou enesefetokta009@gmail.com',
+
+      // Privacy Page
+      'privacy.title': 'Política de privacidade',
+      'privacy.main_heading': 'QueerIQ: Trivia for LGBTQIA+ – Política de privacidade e proteção de dados',
+      'privacy.last_updated': 'Última atualização: 19 de novembro de 2026',
+      'privacy.gdpr_label': 'Em conformidade com KVKK, GDPR e CCPA/CPRA',
+      'privacy.s1_title': '1. Controlador de dados',
+      'privacy.s1_p1': 'Enes Efe Tokta (Desenvolvedor individual), Turquia',
+      'privacy.s1_p2': 'Contato: queer-iq@enesefetokta.com ou enesefetokta009@gmail.com',
+      'privacy.s1_p3': 'Site: https://queer-iq.enesefetokta.com',
+      'privacy.s1_p4': 'Esta política aplica-se ao aplicativo móvel e ao site QueerIQ, elaborada segundo os princípios da KVKK, GDPR e CCPA/CPRA.',
+      'privacy.s2_title': '2. Dados que coletamos',
+      'privacy.s2_p1': 'Dados da conta: Endereço de e-mail, nome de usuário, avatar escolhido e ID único (UUID). Ao entrar com Google ou Facebook, recebemos apenas os dados básicos necessários (e-mail e nome).',
+      'privacy.s2_p2': 'Atividade no app: Pontuações de trivia, XP, nível, vidas/corações, cartões concluídos da Queer Academy, Emblemas Pride e votos em Ship Battles.',
+      'privacy.s2_p3': 'Dados técnicos: Endereço IP (processado temporariamente em logs de servidor para segurança e antispam), modelo do dispositivo, sistema operacional e versão do app, relatórios de erro, ID de publicidade e estatísticas de uso.',
+      'privacy.s2_callout': 'Dados que NÃO coletamos: Localização GPS precisa, contatos, SMS, registro de chamadas, câmera, microfone, biometria, dados de saúde ou dados bancários. Nota: Serviços de segurança e anúncios podem derivar localização aproximada (cidade/país) pelo IP.',
+      'privacy.s3_title': '3. Sobre orientação sexual e identidade de gênero',
+      'privacy.s3_p1': 'O QueerIQ é um jogo sobre história e cultura LGBTQIA+. Não pedimos que declare orientação sexual ou identidade de gênero, não armazenamos esses dados nem os inferimos para perfilamento ou segmentação de anúncios.',
+      'privacy.s4_title': '4. Finalidades e bases legais',
+      'privacy.s4_p1': 'Execução de contrato: Criar conta, salvar progresso, operar o app e autenticar login social.',
+      'privacy.s4_p2': 'Interesse legítimo: Segurança, prevenção a abusos e spam, depuração e estabilidade.',
+      'privacy.s4_p3': 'Consentimento explícito: Anúncios personalizados, ID de publicidade, análises opcionais e notificações (revogável a qualquer momento).',
+      'privacy.s4_p4': 'Obrigação legal: Atender a solicitações válidas de autoridades competentes.',
+      'privacy.s5_title': '5. Provedores de serviço e suboperadores',
+      'privacy.s5_p1': 'Supabase Inc.: Banco de dados, autenticação e funções de servidor.',
+      'privacy.s5_p2': 'Resend: E-mails de código OTP, redefinição de senha e exclusão de conta.',
+      'privacy.s5_p3': 'Cloudflare, Inc.: DNS, proteção DDoS e SSL/TLS.',
+      'privacy.s5_p4': 'Google LLC (Firebase): Análises e relatórios de falhas.',
+      'privacy.s5_p5': 'Login com Google e Meta (Facebook): Apenas se você optar por utilizá-los.',
+      'privacy.s5_p6': 'Redes de anúncios: Google AdMob, Meta Ads/Audience Network e Unity Ads (podem tratar ID de publicidade, IP e dados do dispositivo conforme suas políticas).',
+      'privacy.s5_p7': 'Google Play Billing: Os pagamentos são processados pelo Google; não vemos os dados do seu cartão.',
+      'privacy.s6_title': '6. Publicidade',
+      'privacy.s6_p1': 'O app exibe anúncios. Você pode gerenciar suas preferências de personalização no app (tela de consentimento na UE/Reino Unido) ou redefinir o ID de publicidade no dispositivo. Não segmentamos anúncios por categorias sensíveis.',
+      'privacy.s7_title': '7. Venda e compartilhamento de dados (CCPA/CPRA)',
+      'privacy.s7_p1': 'Não vendemos seus dados por dinheiro. O compartilhamento de identificadores com redes de anúncios pode ser considerado "compartilhamento" na Califórnia; você pode desativar anúncios personalizados no app ou escrever para queer-iq@enesefetokta.com.',
+      'privacy.s8_title': '8. Transferências internacionais',
+      'privacy.s8_p1': 'Seus dados podem ser processados fora da Turquia (EUA, UE etc.) na infraestrutura da Supabase, Resend, Cloudflare, Google e redes de anúncios, conforme o art. 9 da KVKK e salvaguardas do GDPR (cláusulas contratuais padrão), com criptografia TLS e em repouso.',
+      'privacy.s9_title': '9. Retenção de dados',
+      'privacy.s9_p1': 'Mantemos seus dados enquanto sua conta estiver ativa. Códigos OTP e logs de segurança expiram automaticamente. Ao excluir a conta, os dados ativos são removidos e backups técnicos são apagados em até 30 dias.',
+      'privacy.s10_title': '10. Exclusão de conta e dados',
+      'privacy.s10_p1': 'No app: Perfil → Excluir conta (confirmação por senha/código de 6 dígitos ou reautenticação).',
+      'privacy.s10_p2': 'Na web: Solicitações em https://queer-iq.enesefetokta.com/delete-account atendidas em até 5 dias úteis.',
+      'privacy.s10_p3': 'Por e-mail: Escreva para queer-iq@enesefetokta.com ou enesefetokta009@gmail.com (até 5 dias úteis).',
+      'privacy.s10_p4': 'Se usou o Facebook Login, você também pode remover o acesso nas configurações do Facebook.',
+      'privacy.s11_title': '11. Limite de idade',
+      'privacy.s11_p1': 'O QueerIQ destina-se a maiores de 18 anos. Caso identifiquemos dados de menores de 18 anos, excluiremos a conta e os dados.',
+      'privacy.s12_title': '12. Seus direitos',
+      'privacy.s12_p1': 'KVKK Artigo 11 (Turquia): Direito de saber, solicitar informações, corrigir, excluir, opor-se a decisões automatizadas e pleitear reparação.',
+      'privacy.s12_p2': 'GDPR (UE/Reino Unido): Acesso, retificação, apagamento, limitação, portabilidade, oposição, retirada do consentimento e reclamação à autoridade supervisora.',
+      'privacy.s12_p3': 'CCPA/CPRA (Califórnia): Direito de saber, excluir, corrigir, optar por sair do compartilhamento e não discriminação.',
+      'privacy.s12_callout': 'Solicitações: queer-iq@enesefetokta.com ou enesefetokta009@gmail.com. Resposta dentro dos prazos legais (máximo de 30 dias pela KVKK).',
+      'privacy.s13_title': '13. Segurança',
+      'privacy.s13_p1': 'Aplicamos medidas técnicas e administrativas razoáveis (TLS, controle de acesso, autenticação), embora nenhuma transmissão pela internet seja 100% segura.',
+      'privacy.s14_title': '14. Alterações nesta política',
+      'privacy.s14_p1': 'Mudanças relevantes serão anunciadas no app ou no site. A versão mais recente estará sempre publicada aqui.',
+
+      // CTA & Footer
+      'cta.title': 'Vamos manter viva a memória queer.',
+      'cta.subtitle': 'Comece a aprender com o QueerIQ, mantenha sua sequência e cresça com a comunidade.',
+      'cta.app_store_sub': 'Baixar na',
+      'cta.app_store_title': 'Em breve',
+      'cta.google_play_sub': 'Disponível no',
+      'cta.google_play_title': 'Em breve',
+      'footer.brand_desc': 'A plataforma moderna que torna a cultura, a história e a solidariedade queer acessíveis por meio da microaprendizagem.',
+      'footer.col_product': 'Produto',
+      'footer.col_safety': 'Segurança e Valores',
+      'footer.col_legal': 'Legal',
+      'footer.link_terms': 'Termos de uso',
+      'footer.link_privacy': 'Política de privacidade',
+      'footer.link_guidelines': 'Diretrizes da comunidade',
+      'footer.link_contact': 'Contato e Suporte',
+      'footer.copy': '© 2026 QueerIQ. Todos os direitos reservados.',
+      'footer.pride_tag': 'Desenvolvido com orgulho, igualdade e diversidade.',
+
+      // Support Fund
+      'nav.fund': 'Fundo de Apoio',
+      'fund.tag': 'Solidariedade Comunitária',
+      'fund.title': 'Fundo de Apoio aos Nossos Amigos Queer',
+      'fund.desc': '10% da receita líquida de anúncios gerada no QueerIQ é destinada ao Fundo de Apoio. Sempre que o fundo ultrapassa o limite mensal, o valor é doado a associações LGBTI+ pré-definidas.',
+      'fund.item1_title': 'Partilha Automática de 10%: ',
+      'fund.item1_text': '100% gratuito para os usuários; um décimo da receita líquida de anúncios vai para o fundo.',
+      'fund.item2_title': 'Limite Mensal e Acúmulo Garantido: ',
+      'fund.item2_text': 'Quando o limite é atingido, a doação é feita; abaixo dele, o saldo é transferido para o mês seguinte.',
+      'fund.item3_title': 'Associações Pré-definidas: ',
+      'fund.item3_text': 'Apoia ONGs LGBTI+ transparentes como Kaos GL, SPoD, Lambdaistanbul e ÜniKuir.',
+      'fund.cta_details': 'Ver condições e relatório de transparência',
+      'fund.card_header': 'Fundo de Apoio Queer',
+      'fund.card_badge': 'Modelo Transparente',
+      'fund.metric1_label': 'Receita Líquida',
+      'fund.metric2_label': 'Limite Mensal',
+      'fund.metric3_label': 'Acúmulo Garantido',
+      'fund.card_ngos_label': 'Beneficiários Pré-definidos',
+      'fundpage.breadcrumb': 'Fundo de Apoio',
+      'fundpage.main_heading': 'Fundo de Apoio QueerIQ — Termos e Transparência',
+      'fundpage.last_updated': 'Última atualização: 1 de dezembro de 2026',
+      'fundpage.badge_rate': '10% da Receita Líquida',
+      'fundpage.sim_title': 'Simulador Interativo do Fundo',
+      'fundpage.sim_live': 'Cálculo ao vivo',
+      'fundpage.sim_desc': 'Deslize a receita líquida mensal estimada para testar a alocação de 10% e a regra do limite mensal.',
+      'fundpage.sim_rev_label': 'Receita líquida mensal estimada:',
+      'fundpage.sim_limit_label': 'Limite Mínimo Mensal',
+      'fundpage.sim_limit_sub': 'Limite de transferência',
+      'fundpage.sim_share_label': 'Cota do Fundo (10%)',
+      'fundpage.sim_share_sub': 'Um décimo do líquido',
+      'fundpage.sim_status_label': 'Status do Período',
+      'fundpage.sim_ready_title': 'Limite Atingido: Doação Feita',
+      'fundpage.sim_ready_desc': 'Transferido para as ONGs LGBTI+ designadas com recibo publicado.',
+      'fundpage.sim_roll_title': 'Abaixo do Limite: Acumula',
+      'fundpage.sim_roll_desc': 'Preservado no fundo e transferido para o próximo mês.',
+      'fundpage.s1_title': '1. Missão e Definição',
+      'fundpage.s1_p1': 'O Fundo de Apoio QueerIQ destina 10% da receita líquida de anúncios do aplicativo diretamente para organizações LGBTI+.',
+      'fundpage.s1_callout': '100% gratuito para usuários: nenhuma doação ou pagamento adicional é solicitado.',
+      'fundpage.s2_title': '2. Fonte de Receita e Cálculo de 10%',
+      'fundpage.s2_p1': 'Após deduzir taxas de rede, comissões das lojas e impostos obrigatórios sobre o Google AdMob, exatamente 10% do líquido vai para o fundo.',
+      'fundpage.s3_title': '3. Limite Mensal e Regra de Acúmulo',
+      'fundpage.s3_p1': 'O limite mínimo mensal é de 2.500 ₺. Ao ser superado, a transferência ocorre em até 7 dias úteis.',
+      'fundpage.s3_callout': 'Garantia de acúmulo: se o saldo ficar abaixo do limite, ele nunca é perdido e passa automaticamente para o mês seguinte.',
+      'fundpage.s4_title': '4. Associações LGBTI+ Pré-definidas',
+      'fundpage.s4_p1': 'As doações são distribuídas por rodízio ou em partes iguais para organizações transparentes:',
+      'fundpage.ngo1_desc': 'Monitoramento de mídia, direitos humanos e arquivo queer.',
+      'fundpage.ngo2_desc': 'Políticas sociais, linha de apoio e assistência jurídica.',
+      'fundpage.ngo3_desc': 'Associação solidária, espaço comunitário e apoio em crises.',
+      'fundpage.ngo4_desc': 'Direitos universitários e solidariedade juvenil LGBTI+.',
+      'fundpage.s5_title': '5. Registro de Transparência e Recibos',
+      'fundpage.s5_p1': 'Comprovantes bancários e recibos oficiais são publicados no registro abaixo com dados sensíveis ocultados.',
+      'fundpage.tbl_period': 'Período',
+      'fundpage.tbl_rate': 'Taxa',
+      'fundpage.tbl_status': 'Status',
+      'fundpage.tbl_ngo': 'Beneficiário',
+      'fundpage.tbl_receipt': 'Recibo',
+      'fundpage.tbl_launch_status': 'Lançamento',
+      'fundpage.tbl_launch_receipt': 'Publicado no primeiro pagamento',
+      'fundpage.s6_title': '6. Privacidade e Contato',
+      'fundpage.s6_p1': 'Nenhum dado pessoal é compartilhado com anunciantes ou associações. Contato: queer-iq@enesefetokta.com.',
+
+      // Account Deletion Page & Form
+      'nav.delete_account': 'Excluir conta',
+      'delpage.breadcrumb': 'Excluir conta',
+      'delpage.main_heading': 'QueerIQ: Trivia for LGBTQIA+ — Solicitação de exclusão de conta e dados',
+      'delpage.last_updated': 'Última atualização: 1 de dezembro de 2026',
+      'delpage.developer_ref': 'Desenvolvedor: Enes Efe Tokta',
+      'delpage.s1_title': '1. Formulário web de exclusão de conta',
+      'delpage.s1_p1': 'Preencha o formulário abaixo para excluir permanentemente sua conta QueerIQ e todos os dados associados. Atendido em até 5 dias úteis.',
+      'delpage.form_email_label': 'E-mail cadastrado *',
+      'delpage.form_user_label': 'Nome de usuário / Apelido (Opcional)',
+      'delpage.form_provider_label': 'Método de login',
+      'delpage.opt_email': 'E-mail e senha',
+      'delpage.opt_google': 'Entrar com Google',
+      'delpage.opt_facebook': 'Entrar com Facebook',
+      'delpage.form_reason_label': 'Motivo (Opcional)',
+      'delpage.reason_none': 'Prefiro não informar',
+      'delpage.reason_unused': 'Não uso mais o aplicativo',
+      'delpage.reason_privacy': 'Preferência de privacidade',
+      'delpage.reason_other': 'Outro',
+      'delpage.form_note_label': 'Observação adicional (Opcional)',
+      'delpage.form_confirm': 'Confirmo que minha conta QueerIQ, meu perfil, meu histórico de XP e todos os dados no servidor serão excluídos de forma irreversível.',
+      'delpage.form_submit': 'Enviar solicitação de exclusão',
+      'delpage.form_success': 'Solicitação pronta! Se o seu app de e-mail não abriu, envie um e-mail para queer-iq@enesefetokta.com a partir do endereço cadastrado.',
+      'delpage.s2_title': '2. Etapas para exclusão (App e E-mail)',
+      'delpage.s2_p1': 'No app: Perfil → Excluir conta (confirmação por senha/código ou reautenticação).',
+      'delpage.s2_p2': 'Por e-mail: Envie para queer-iq@enesefetokta.com ou enesefetokta009@gmail.com. Atendido em até 5 dias úteis.',
+      'delpage.s3_title': '3. Dados excluídos ou retidos e prazos',
+      'delpage.s3_p1': 'A tabela abaixo resume os tipos de dados excluídos e os prazos de retenção:',
+      'delpage.tbl_type': 'Tipo de dado',
+      'delpage.tbl_scope': 'Escopo',
+      'delpage.tbl_action': 'Status',
+      'delpage.tbl_retention': 'Prazo de retenção',
+      'delpage.badge_deleted': 'Excluído permanentemente',
+      'delpage.badge_anon': 'Retido anonimamente',
+      'delpage.badge_isolated': 'Retido isolado',
+      'delpage.badge_not_stored': 'Não armazenado',
+      'delpage.r1_type': 'Identidade e conta',
+      'delpage.r1_scope': 'E-mail, UID, tokens de sessão',
+      'delpage.r1_ret': '0 dias (máx. 5 dias úteis)',
+      'delpage.r2_type': 'Perfil e progresso',
+      'delpage.r2_scope': 'Apelido, avatar, pronomes, XP, medalhas, duelos',
+      'delpage.r2_ret': '0 dias',
+      'delpage.r3_type': 'Logs de falha anônimos',
+      'delpage.r3_scope': 'Diagnósticos técnicos anônimos (Firebase)',
+      'delpage.r3_ret': 'Até 90 dias',
+      'delpage.r4_type': 'Logs de segurança',
+      'delpage.r4_scope': 'Prevenção de abusos e obrigações legais',
+      'delpage.r4_ret': 'Até 30 dias',
+      'delpage.r5_type': 'ID de publicidade (AdMob)',
+      'delpage.r5_scope': 'AAID / IDFA do dispositivo; não mantido nos servidores',
+      'delpage.r5_ret': '0 dias',
+      'delpage.s4_title': '4. Controlador de dados e contato',
+      'delpage.s4_p1': 'App: QueerIQ: Trivia for LGBTQIA+ • Desenvolvedor: Enes Efe Tokta • Contato: queer-iq@enesefetokta.com'
+    }
   };
 
-  if (mobileToggle && mobileDrawer) {
-    mobileToggle.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const isHidden = mobileDrawer.classList.toggle('hidden');
-      const isExpanded = !isHidden;
-      mobileToggle.setAttribute('aria-expanded', String(isExpanded));
-      mobileToggle.innerHTML = isExpanded ? CLOSE_ICON : HAMBURGER_ICON;
-    });
+  // State
+  let currentLanguage = 'tr';
 
-    mobileDrawer.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', closeMobileMenu);
-    });
+  // ===================================================================
+  // Localization Engine
+  // ===================================================================
+  function setLanguage(lang) {
+    if (!TRANSLATIONS[lang]) return;
+    currentLanguage = lang;
+    localStorage.setItem('queeriq_landing_lang', lang);
 
-    document.addEventListener('click', (e) => {
-      if (
-        !mobileDrawer.classList.contains('hidden') &&
-        !mobileDrawer.contains(e.target) &&
-        !mobileToggle.contains(e.target)
-      ) {
-        closeMobileMenu();
+    document.documentElement.setAttribute('lang', lang);
+
+    // Update all elements with data-i18n
+    const elements = document.querySelectorAll('[data-i18n]');
+    elements.forEach(function (el) {
+      const key = el.getAttribute('data-i18n');
+      if (TRANSLATIONS[lang][key] !== undefined) {
+        el.textContent = TRANSLATIONS[lang][key];
       }
     });
 
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !mobileDrawer.classList.contains('hidden')) {
-        closeMobileMenu();
+    // Update active class on language toggle buttons
+    document.querySelectorAll('.lang-btn').forEach(function (btn) {
+      const btnLang = btn.getAttribute('data-lang');
+      if (btnLang === lang) {
+        btn.classList.add('active');
+        btn.setAttribute('aria-pressed', 'true');
+      } else {
+        btn.classList.remove('active');
+        btn.setAttribute('aria-pressed', 'false');
       }
     });
   }
 
   // ===================================================================
-  // 2. Interactive Trivia Simulator (Phone Mockup)
+  // Interactive Trivia Simulator (Phone Mockup on Landing Page)
   // ===================================================================
-  const optionButtons = document.querySelectorAll('.trivia-opt-btn');
-  const feedbackBox = document.getElementById('phoneTriviaFeedback');
-  const xpRewardPill = document.getElementById('xpRewardPill');
-  let hasAnswered = false;
+  function setupTriviaSimulator() {
+    const optionButtons = document.querySelectorAll('.phone-opt-btn');
+    const feedbackBox = document.getElementById('phoneTriviaFeedback');
 
-  const DEFAULT_OPTION_ICON = `
-    <svg class="w-4 h-4 text-[#8E8E93]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-      <circle cx="12" cy="12" r="9"></circle>
-    </svg>
-  `;
+    if (!optionButtons.length || !feedbackBox) return;
 
-  const CORRECT_OPTION_ICON = `
-    <svg class="w-4 h-4 text-[#30D158]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-      <polyline points="20 6 9 17 4 12"></polyline>
-    </svg>
-  `;
+    optionButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const isCorrect = btn.getAttribute('data-correct') === 'true';
 
-  const resetTrivia = (e) => {
-    if (e) e.stopPropagation();
-    hasAnswered = false;
+        // Clear previous states
+        optionButtons.forEach(function (b) {
+          b.classList.remove('correct', 'incorrect');
+        });
 
-    optionButtons.forEach((btn) => {
-      btn.classList.remove('is-correct', 'is-wrong');
-      const iconWrap = btn.querySelector('.opt-icon');
-      if (iconWrap) {
-        iconWrap.innerHTML = DEFAULT_OPTION_ICON;
-      }
-    });
-
-    if (feedbackBox) {
-      feedbackBox.className = 'hidden';
-      feedbackBox.innerHTML = '';
-    }
-
-    if (xpRewardPill) {
-      xpRewardPill.classList.add('opacity-0', 'scale-90');
-      xpRewardPill.classList.remove('opacity-100', 'scale-100');
-    }
-  };
-
-  optionButtons.forEach((button) => {
-    button.addEventListener('click', () => {
-      if (hasAnswered) return;
-
-      const isCorrect = button.getAttribute('data-correct') === 'true';
-
-      if (isCorrect) {
-        hasAnswered = true;
-        button.classList.add('is-correct');
-
-        const iconWrap = button.querySelector('.opt-icon');
-        if (iconWrap) {
-          iconWrap.innerHTML = CORRECT_OPTION_ICON;
-        }
-
-        if (xpRewardPill) {
-          xpRewardPill.classList.remove('opacity-0', 'scale-90');
-          xpRewardPill.classList.add('opacity-100', 'scale-100');
-        }
-
-        if (feedbackBox) {
-          feedbackBox.className =
-            'mt-3 p-3 rounded-2xl bg-[#30D158]/15 border border-[#30D158]/35 text-slate-200 text-[11.5px] leading-relaxed block animate-fade-in';
-          feedbackBox.innerHTML = `
-            <div>
-              <strong class="font-bold text-[#30D158] block mb-0.5">Doğru Cevap (+10 XP)</strong>
-              28 Haziran 1969'da New York Greenwich Village'daki Stonewall Inn direnişi, modern kuir eşitlik hareketinin küresel dönüm noktasıdır.
-            </div>
-            <button id="resetTriviaBtn" type="button" class="mt-2 text-[11px] font-semibold text-[#818CF8] hover:underline block cursor-pointer">
-              Yeniden Dene
-            </button>
-          `;
-
-          const resetBtn = document.getElementById('resetTriviaBtn');
-          if (resetBtn) {
-            resetBtn.addEventListener('click', resetTrivia);
-          }
-        }
-      } else {
-        button.classList.add('is-wrong');
-        setTimeout(() => {
-          button.classList.remove('is-wrong');
-        }, 550);
-
-        if (feedbackBox) {
-          feedbackBox.className =
-            'mt-3 p-3 rounded-2xl bg-[#FF453A]/15 border border-[#FF453A]/35 text-slate-200 text-[11.5px] leading-relaxed block animate-fade-in';
-          feedbackBox.innerHTML = `
-            <div>
-              <strong class="font-bold text-[#FF453A] block mb-0.5">Yanlış Cevap — Tekrar Dene</strong>
-              İpucu: Christopher Street ve Greenwich Village'ın bulunduğu ikonik metropol.
-            </div>
-          `;
-        }
-      }
-    });
-  });
-
-  // ===================================================================
-  // 3. FAQ Accordion (Smooth CSS Grid Transition)
-  // ===================================================================
-  const accordionButtons = document.querySelectorAll('.accordion-trigger');
-
-  accordionButtons.forEach((button) => {
-    button.addEventListener('click', () => {
-      const parentItem = button.closest('.accordion-item');
-      if (!parentItem) return;
-
-      const isCurrentlyOpen = parentItem.classList.contains('open');
-
-      document.querySelectorAll('.accordion-item').forEach((item) => {
-        if (item !== parentItem) {
-          item.classList.remove('open');
-          const trigger = item.querySelector('.accordion-trigger');
-          if (trigger) trigger.setAttribute('aria-expanded', 'false');
+        if (isCorrect) {
+          btn.classList.add('correct');
+          feedbackBox.textContent = TRANSLATIONS[currentLanguage]['sim.feedback_correct'];
+          feedbackBox.className = 'phone-trivia-feedback visible';
+          feedbackBox.style.borderLeftColor = '#16A34A';
+          feedbackBox.style.color = '#166534';
+          feedbackBox.style.background = '#F0FDF4';
+        } else {
+          btn.classList.add('incorrect');
+          feedbackBox.textContent = TRANSLATIONS[currentLanguage]['sim.feedback_wrong'];
+          feedbackBox.className = 'phone-trivia-feedback visible';
+          feedbackBox.style.borderLeftColor = '#DC2626';
+          feedbackBox.style.color = '#991B1B';
+          feedbackBox.style.background = '#FEF2F2';
         }
       });
-
-      if (isCurrentlyOpen) {
-        parentItem.classList.remove('open');
-        button.setAttribute('aria-expanded', 'false');
-      } else {
-        parentItem.classList.add('open');
-        button.setAttribute('aria-expanded', 'true');
-      }
     });
-  });
-
-  // ===================================================================
-  // 4. Support Fund Interactive Simulator (destek-fonu.html)
-  // ===================================================================
-  const slider = document.getElementById('simulatorSlider');
-  const revDisplay = document.getElementById('simulatorRevenueDisplay');
-  const fundAmount = document.getElementById('simulatorFundAmount');
-  const statusCard = document.getElementById('simulatorStatusCard');
-  const statusTitle = document.getElementById('simulatorStatusTitle');
-  const statusDesc = document.getElementById('simulatorStatusDesc');
-
-  const updateSimulator = () => {
-    if (!slider || !revDisplay || !fundAmount || !statusCard || !statusTitle || !statusDesc) return;
-
-    const threshold = 2500;
-    const min = Number(slider.min) || 1000;
-    const max = Number(slider.max) || 100000;
-    const rev = Number(slider.value);
-    const fund = Math.round(rev * 0.10);
-
-    // Kaydırıcı doluluk çizgisi (Apple Indigo progress track)
-    const percent = ((rev - min) / (max - min)) * 100;
-    slider.style.background = `linear-gradient(90deg, #6366F1 ${percent}%, #2C2C2E ${percent}%)`;
-
-    revDisplay.textContent = `${rev.toLocaleString('tr-TR')} ₺`;
-    fundAmount.textContent = `${fund.toLocaleString('tr-TR')} ₺`;
-
-    if (fund >= threshold) {
-      statusCard.className = 'p-4 rounded-2xl bg-[#30D158]/15 border border-[#30D158]/30 transition-all';
-      statusTitle.className = 'text-sm font-bold text-white mt-1';
-      statusTitle.textContent = 'Eşik Aşıldı: Bağış Yapılır';
-      statusDesc.className = 'text-[11px] text-[#30D158] mt-0.5 leading-snug';
-      statusDesc.textContent = 'Derneklere resmi banka havalesiyle aktarılır ve dekont yayımlanır.';
-    } else {
-      statusCard.className = 'p-4 rounded-2xl bg-[#FF9F0A]/15 border border-[#FF9F0A]/30 transition-all';
-      statusTitle.className = 'text-sm font-bold text-white mt-1';
-      statusTitle.textContent = 'Limit Altında: Ertesi Aya Devreder';
-      statusDesc.className = 'text-[11px] text-[#FF9F0A] mt-0.5 leading-snug';
-      statusDesc.textContent = `${fund.toLocaleString('tr-TR')} ₺ fonda korunur, sıfırlanmaz ve bir sonraki aya eklenir.`;
-    }
-  };
-
-  if (slider) {
-    slider.addEventListener('input', updateSimulator);
-    updateSimulator();
   }
 
   // ===================================================================
-  // 5. Smooth Anchor Scrolling & Sticky Header Offset
+  // Mobile Navigation Drawer
   // ===================================================================
-  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-    anchor.addEventListener('click', function (e) {
-      const targetId = this.getAttribute('href');
-      if (!targetId || targetId === '#') return;
+  function setupMobileNav() {
+    const toggleBtn = document.getElementById('mobileNavToggle');
+    const drawer = document.getElementById('mobileDrawer');
 
-      const targetElement = document.querySelector(targetId);
-      if (targetElement) {
-        e.preventDefault();
-        const headerOffset = 84;
-        const elementPosition = targetElement.getBoundingClientRect().top;
-        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+    if (toggleBtn && drawer) {
+      toggleBtn.addEventListener('click', function () {
+        drawer.classList.toggle('open');
+      });
 
-        window.scrollTo({
-          top: offsetPosition,
-          behavior: 'smooth',
+      // Close when clicking any nav link inside drawer
+      drawer.querySelectorAll('.nav-link').forEach(function (link) {
+        link.addEventListener('click', function () {
+          drawer.classList.remove('open');
         });
-      }
+      });
+    }
+  }
+
+  // ===================================================================
+  // Language Switch Buttons Event Listeners
+  // ===================================================================
+  function setupLanguageSwitchers() {
+    document.querySelectorAll('.lang-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const selectedLang = btn.getAttribute('data-lang');
+        if (selectedLang) {
+          setLanguage(selectedLang);
+        }
+      });
     });
+  }
+
+  // ===================================================================
+  // Account Deletion Request Form (delete-account.html)
+  // ===================================================================
+  function setupDeleteAccountForm() {
+    const form = document.getElementById('deleteAccountForm');
+    const feedback = document.getElementById('delFormFeedback');
+    if (!form || !feedback) return;
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const email = document.getElementById('delEmail').value.trim();
+      const username = document.getElementById('delUsername').value.trim();
+      const provider = document.getElementById('delProvider').value;
+      const reason = document.getElementById('delReason').value;
+      const note = document.getElementById('delNote').value.trim();
+
+      const subject = encodeURIComponent('QueerIQ Hesap Silme Talebi');
+      const bodyLines = [
+        'Merhaba Enes Efe Tokta / QueerIQ Ekibi,',
+        '',
+        'QueerIQ: Trivia for LGBTQIA+ hesabımın ve ilişkili tüm kişisel verilerimin kalıcı olarak silinmesini talep ediyorum.',
+        '',
+        '• Kayıtlı E-posta: ' + email,
+        '• Kullanıcı Adı / Rumuz: ' + (username || '-'),
+        '• Giriş Yöntemi: ' + provider,
+        '• Silme Nedeni: ' + reason,
+        '• Ek Not: ' + (note || '-')
+      ];
+      const mailtoUrl = 'mailto:queer-iq@enesefetokta.com?subject=' + subject + '&body=' + encodeURIComponent(bodyLines.join('\n'));
+
+      const dict = TRANSLATIONS[currentLanguage] || TRANSLATIONS.tr;
+      feedback.textContent = dict['delpage.form_success'];
+      feedback.classList.add('visible');
+
+      window.location.href = mailtoUrl;
+    });
+  }
+
+  // ===================================================================
+  // Init on DOM Ready
+  // ===================================================================
+  document.addEventListener('DOMContentLoaded', function () {
+    // Check saved language or browser preference
+    const savedLang = localStorage.getItem('queeriq_landing_lang');
+    if (savedLang && TRANSLATIONS[savedLang]) {
+      setLanguage(savedLang);
+    } else {
+      setLanguage('tr'); // Default Turkish
+    }
+
+    setupLanguageSwitchers();
+    setupTriviaSimulator();
+    setupDeleteAccountForm();
+    setupMobileNav();
   });
-});
+
+})();

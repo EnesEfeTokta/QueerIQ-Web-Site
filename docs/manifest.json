@@ -1,0 +1,28 @@
+{
+  "documents": {
+    "privacy": {
+      "latest": "v1.0",
+      "versions": {
+        "v1.0": {
+          "effectiveDate": "2026-11-19",
+          "languages": {
+            "tr": "privacy/v1.0/tr.txt",
+            "en": "privacy/v1.0/en.txt"
+          }
+        }
+      }
+    },
+    "terms": {
+      "latest": "v1.1",
+      "versions": {
+        "v1.1": {
+          "effectiveDate": "2026-11-28",
+          "languages": {
+            "tr": "terms/v1.1/tr.txt",
+            "en": "terms/v1.1/en.txt"
+          }
+        }
+      }
+    }
+  }
+}

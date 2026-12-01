@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hesap ve Veri Silme Talebi - QueerIQ</title>
+  <meta name="description" content="QueerIQ: Trivia for LGBTQIA+ (Enes Efe Tokta) hesap ve veri silme talebi formu. Uygulama içi ve web üzerinden hesap silme adımları, silinen veri türleri ve ek saklama süreleri.">
+  <link rel="icon" type="image/png" href="assets/icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Global Navigation -->
+  <nav class="navbar" role="navigation" aria-label="Ana Navigasyon">
+    <div class="nav-container">
+      <a href="index.html" class="brand">
+        <div class="brand-icon-wrap">
+          <img src="assets/icon.png" alt="QueerIQ">
+        </div>
+        <span class="brand-name">QueerIQ</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html#features" class="nav-link" data-i18n="nav.features">Özellikler</a></li>
+        <li><a href="index.html#duels" class="nav-link" data-i18n="nav.duels">Düello &amp; Öğrenme</a></li>
+        <li><a href="index.html#safety" class="nav-link" data-i18n="nav.safety">Güvenlik &amp; Gizlilik</a></li>
+        <li><a href="destek-fonu.html" class="nav-link" data-i18n="nav.fund">Destek Fonu</a></li>
+        <li><a href="privacy.html" class="nav-link" data-i18n="legal.privacy_title">Gizlilik Politikası</a></li>
+        <li><a href="terms.html" class="nav-link" data-i18n="legal.terms_title">Kullanım Koşulları</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Dil Seçimi">
+          <button class="lang-btn active" data-lang="tr" aria-pressed="true">TR</button>
+          <button class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+          <button class="lang-btn" data-lang="fr" aria-pressed="false">FR</button>
+          <button class="lang-btn" data-lang="de" aria-pressed="false">DE</button>
+          <button class="lang-btn" data-lang="es" aria-pressed="false">ES</button>
+          <button class="lang-btn" data-lang="pt" aria-pressed="false">PT</button>
+        </div>
+
+        <a href="index.html#download" class="btn-primary btn-nav-cta" data-i18n="nav.download">Uygulamayı Keşfet</a>
+
+        <button class="mobile-toggle" id="mobileNavToggle" aria-label="Menüyü Aç/Kapat">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer">
+    <a href="index.html" class="nav-link" data-i18n="legal.page_home">Ana Sayfa</a>
+    <a href="index.html#features" class="nav-link" data-i18n="nav.features">Özellikler</a>
+    <a href="index.html#safety" class="nav-link" data-i18n="nav.safety">Güvenlik &amp; Gizlilik</a>
+    <a href="destek-fonu.html" class="nav-link" data-i18n="nav.fund">Destek Fonu</a>
+    <a href="privacy.html" class="nav-link" data-i18n="legal.privacy_title">Gizlilik Politikası</a>
+    <a href="terms.html" class="nav-link" data-i18n="legal.terms_title">Kullanım Koşulları</a>
+    <div class="mobile-drawer-bottom">
+      <div class="lang-switch" role="group" aria-label="Dil Seçimi">
+        <button class="lang-btn active" data-lang="tr">TR</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="fr">FR</button>
+        <button class="lang-btn" data-lang="de">DE</button>
+        <button class="lang-btn" data-lang="es">ES</button>
+        <button class="lang-btn" data-lang="pt">PT</button>
+      </div>
+      <a href="index.html#download" class="btn-primary" data-i18n="nav.download">Uygulamayı Keşfet</a>
+    </div>
+  </div>
+
+  <!-- Account Deletion Main Content -->
+  <main class="legal-page-main">
+    <div class="legal-page-container">
+      <!-- Breadcrumb Bar -->
+      <nav class="breadcrumb-bar" aria-label="Breadcrumb">
+        <a href="index.html" data-i18n="legal.page_home">Ana Sayfa</a>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+        <span class="current" data-i18n="delpage.breadcrumb">Hesap Silme</span>
+      </nav>
+
+      <!-- Document Header -->
+      <header class="legal-doc-header">
+        <h1 class="legal-doc-title" data-i18n="delpage.main_heading">
+          QueerIQ: Trivia for LGBTQIA+ — Hesap ve Veri Silme Talebi
+        </h1>
+        <div class="legal-doc-meta">
+          <div class="legal-doc-meta-left">
+            <span class="legal-meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+              <span data-i18n="delpage.last_updated">Son güncelleme: 1 Aralık 2026</span>
+            </span>
+            <span class="legal-meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+              <span data-i18n="delpage.developer_ref">Geliştirici: Enes Efe Tokta</span>
+            </span>
+          </div>
+
+          <a href="privacy.html" class="legal-switch-pill">
+            <span data-i18n="legal.switch_to_privacy">Gizlilik Politikası</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+        </div>
+      </header>
+
+      <!-- Document Body -->
+      <article class="legal-paper-card">
+        <!-- Section 1: Deletion Form -->
+        <section class="legal-section-block" id="deletion-form">
+          <h2 class="legal-section-title">
+            <span class="legal-section-number">1</span>
+            <span data-i18n="delpage.s1_title">1. Web Hesap Silme Talep Formu</span>
+          </h2>
+          <p class="legal-section-paragraph" data-i18n="delpage.s1_p1">
+            QueerIQ: Trivia for LGBTQIA+ hesabınızı ve ilişkili tüm verilerinizi kalıcı olarak silmek için aşağıdaki formu doldurabilirsiniz. Talebiniz doğrulandıktan sonra en geç 5 iş günü içinde işleme alınır.
+          </p>
+
+          <div class="del-form-card">
+            <form id="deleteAccountForm" class="del-form">
+              <div class="del-form-grid">
+                <div class="del-field">
+                  <label class="del-label" for="delEmail" data-i18n="delpage.form_email_label">Kayıtlı E-posta Adresi *</label>
+                  <input type="email" id="delEmail" class="del-input" required placeholder="ornek@eposta.com">
+                </div>
+
+                <div class="del-field">
+                  <label class="del-label" for="delUsername" data-i18n="delpage.form_user_label">Kullanıcı Adı / Rumuz (İsteğe Bağlı)</label>
+                  <input type="text" id="delUsername" class="del-input" placeholder="Alex M.">
+                </div>
+              </div>
+
+              <div class="del-form-grid">
+                <div class="del-field">
+                  <label class="del-label" for="delProvider" data-i18n="delpage.form_provider_label">Giriş Yöntemi</label>
+                  <select id="delProvider" class="del-select">
+                    <option value="E-posta / Şifre" data-i18n="delpage.opt_email">E-posta ve Şifre</option>
+                    <option value="Google" data-i18n="delpage.opt_google">Google ile Giriş</option>
+                    <option value="Facebook" data-i18n="delpage.opt_facebook">Facebook ile Giriş</option>
+                  </select>
+                </div>
+
+                <div class="del-field">
+                  <label class="del-label" for="delReason" data-i18n="delpage.form_reason_label">Silme Nedeni (İsteğe Bağlı)</label>
+                  <select id="delReason" class="del-select">
+                    <option value="Belirtilmedi" data-i18n="delpage.reason_none">Belirtmek istemiyorum</option>
+                    <option value="Artık kullanmıyorum" data-i18n="delpage.reason_unused">Uygulamayı artık kullanmıyorum</option>
+                    <option value="Gizlilik tercihi" data-i18n="delpage.reason_privacy">Gizlilik tercihi</option>
+                    <option value="Diğer" data-i18n="delpage.reason_other">Diğer</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="del-field">
+                <label class="del-label" for="delNote" data-i18n="delpage.form_note_label">Ek Not (İsteğe Bağlı)</label>
+                <textarea id="delNote" class="del-textarea" placeholder="Varsa eklemek istediğiniz detaylar..."></textarea>
+              </div>
+
+              <label class="del-checkbox-row" for="delConfirm">
+                <input type="checkbox" id="delConfirm" required>
+                <span data-i18n="delpage.form_confirm">QueerIQ hesabımın, profil bilgilerimin, XP geçmişimin ve ilişkili tüm sunucu verilerimin geri döndürülemez biçimde silineceğini onaylıyorum.</span>
+              </label>
+
+              <div>
+                <button type="submit" class="btn-danger" data-i18n="delpage.form_submit">Hesap Silme Talebi Oluştur</button>
+              </div>
+
+              <div id="delFormFeedback" class="del-form-feedback legal-callout-box success" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </section>
+
+        <!-- Section 2: Step-by-Step Instructions -->
+        <section class="legal-section-block">
+          <h2 class="legal-section-title">
+            <span class="legal-section-number">2</span>
+            <span data-i18n="delpage.s2_title">2. Hesap Silme Adımları (Uygulama İçi &amp; E-posta)</span>
+          </h2>
+          <p class="legal-section-paragraph" data-i18n="delpage.s2_p1">
+            Uygulama İçinden: QueerIQ uygulamasını açın → Profil → Hesabı Sil adımlarını izleyin. E-posta/şifre ile açılan hesaplarda şifre ve 6 haneli e-posta kodu; Google/Facebook ile açılan hesaplarda e-posta kodu veya yeniden giriş ile onay istenir.
+          </p>
+          <p class="legal-section-paragraph" data-i18n="delpage.s2_p2">
+            E-posta İle Doğrudan Talep: Uygulamaya erişiminiz yoksa kayıtlı e-posta adresinizden queer-iq@enesefetokta.com veya enesefetokta009@gmail.com adresine "QueerIQ Hesap Silme Talebi" konusuyla yazabilirsiniz. Talepler en geç 5 iş günü içinde işleme alınır.
+          </p>
+        </section>
+
+        <!-- Section 3: Data Types & Retention -->
+        <section class="legal-section-block">
+          <h2 class="legal-section-title">
+            <span class="legal-section-number">3</span>
+            <span data-i18n="delpage.s3_title">3. Silinen veya Saklanan Veri Türleri ve Saklama Süreleri</span>
+          </h2>
+          <p class="legal-section-paragraph" data-i18n="delpage.s3_p1">
+            Hesap silme talebiniz tamamlandığında hangi veri türlerinin kalıcı olarak silindiği ve hangilerinin yasal/teknik zorunluluk nedeniyle geçici süre saklandığı aşağıda özetlenmiştir:
+          </p>
+
+          <div class="fund-table-wrap">
+            <table class="fund-ledger-table">
+              <thead>
+                <tr>
+                  <th data-i18n="delpage.tbl_type">Veri Türü</th>
+                  <th data-i18n="delpage.tbl_scope">Kapsam</th>
+                  <th data-i18n="delpage.tbl_action">Durum</th>
+                  <th data-i18n="delpage.tbl_retention">Ek Saklama Süresi</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-i18n="delpage.r1_type">Kimlik ve Hesap</td>
+                  <td data-i18n="delpage.r1_scope">E-posta, kullanıcı kimliği (UID), oturum belirteçleri</td>
+                  <td><span class="del-badge-red" data-i18n="delpage.badge_deleted">Kalıcı Silinir</span></td>
+                  <td data-i18n="delpage.r1_ret">0 Gün (Anında / Maks. 5 iş günü)</td>
+                </tr>
+                <tr>
+                  <td data-i18n="delpage.r2_type">Profil ve Oyun İlerlemesi</td>
+                  <td data-i18n="delpage.r2_scope">Rumuz, avatar, zamirler, XP, rozetler, seriler ve düello puanları</td>
+                  <td><span class="del-badge-red" data-i18n="delpage.badge_deleted">Kalıcı Silinir</span></td>
+                  <td data-i18n="delpage.r2_ret">0 Gün</td>
+                </tr>
+                <tr>
+                  <td data-i18n="delpage.r3_type">Anonim Hata Kayıtları</td>
+                  <td data-i18n="delpage.r3_scope">Kimlikle eşleştirilemeyen çökme ve performans logları (Firebase)</td>
+                  <td><span class="fund-status-pill" data-i18n="delpage.badge_anon">Anonim Saklanır</span></td>
+                  <td data-i18n="delpage.r3_ret">En fazla 90 Gün</td>
+                </tr>
+                <tr>
+                  <td data-i18n="delpage.r4_type">Güvenlik ve Yasal Kayıtlar</td>
+                  <td data-i18n="delpage.r4_scope">Kötüye kullanım önleme ve yasal yükümlülük günlükleri</td>
+                  <td><span class="fund-status-pill" data-i18n="delpage.badge_isolated">İzole Saklanır</span></td>
+                  <td data-i18n="delpage.r4_ret">En fazla 30 Gün</td>
+                </tr>
+                <tr>
+                  <td data-i18n="delpage.r5_type">Reklam Kimliği (AdMob)</td>
+                  <td data-i18n="delpage.r5_scope">Cihaz bazlı AAID / IDFA; QueerIQ sunucularında saklanmaz</td>
+                  <td><span class="del-badge-neutral" data-i18n="delpage.badge_not_stored">Sunucuda Tutulmaz</span></td>
+                  <td data-i18n="delpage.r5_ret">0 Gün</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Section 4: Data Controller -->
+        <section class="legal-section-block">
+          <h2 class="legal-section-title">
+            <span class="legal-section-number">4</span>
+            <span data-i18n="delpage.s4_title">4. Veri Sorumlusu ve İletişim</span>
+          </h2>
+          <p class="legal-section-paragraph" data-i18n="delpage.s4_p1">
+            Uygulama: QueerIQ: Trivia for LGBTQIA+ • Geliştirici / Veri Sorumlusu: Enes Efe Tokta • İletişim: queer-iq@enesefetokta.com / enesefetokta009@gmail.com
+          </p>
+        </section>
+      </article>
+
+      <!-- Bottom Nav Actions -->
+      <div class="legal-doc-bottom-actions">
+        <a href="index.html" class="btn-secondary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          <span data-i18n="legal.btn_back_home">Ana Sayfa</span>
+        </a>
+
+        <a href="privacy.html" class="btn-primary">
+          <span data-i18n="legal.switch_to_privacy">Gizlilik Politikası</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand-col">
+          <a href="index.html" class="brand">
+            <div class="brand-icon-wrap">
+              <img src="assets/icon.png" alt="QueerIQ Logo">
+            </div>
+            <span class="brand-name">QueerIQ</span>
+          </a>
+          <p class="footer-desc" data-i18n="footer.brand_desc">
+            Kuir kültürünü, tarihini ve dayanışmasını interaktif trivia ve mikro-öğrenme yoluyla herkes için güvenli kılan modern platform.
+          </p>
+        </div>
+
+        <div>
+          <div class="footer-col-title" data-i18n="footer.col_product">Ürün</div>
+          <ul class="footer-list">
+            <li><a href="index.html#features" class="footer-link" data-i18n="nav.features">Özellikler</a></li>
+            <li><a href="index.html#duels" class="footer-link" data-i18n="nav.duels">Düello &amp; Öğrenme</a></li>
+            <li><a href="index.html#download" class="footer-link" data-i18n="nav.download">Uygulama</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title" data-i18n="footer.col_safety">Güvenlik &amp; İlkeler</div>
+          <ul class="footer-list">
+            <li><a href="index.html#safety" class="footer-link" data-i18n="nav.safety">Güvenlik İlkeleri</a></li>
+            <li><a href="destek-fonu.html" class="footer-link" data-i18n="nav.fund">Destek Fonu</a></li>
+            <li><a href="delete-account.html" class="footer-link" data-i18n="nav.delete_account">Hesap Silme</a></li>
+            <li><a href="terms.html" class="footer-link" data-i18n="footer.link_guidelines">Topluluk Kuralları</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title" data-i18n="footer.col_legal">Yasal Belgeler</div>
+          <ul class="footer-list">
+            <li><a href="terms.html" class="footer-link" data-i18n="footer.link_terms">Kullanım Şartları</a></li>
+            <li><a href="privacy.html" class="footer-link" data-i18n="footer.link_privacy">Gizlilik Politikası</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div data-i18n="footer.copy">© 2026 QueerIQ. Tüm hakları saklıdır.</div>
+        <div class="footer-pride-mark">
+          <span class="footer-pride-bar" aria-hidden="true"></span>
+          <span data-i18n="footer.pride_tag">Eşitlik, çeşitlilik ve onur ile geliştirildi.</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

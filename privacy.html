@@ -1,229 +1,412 @@
 <!DOCTYPE html>
-<html lang="tr" class="scroll-smooth">
+<html lang="tr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kullanım Şartları ve Topluluk Kuralları — QueerIQ</title>
-  <meta name="description" content="QueerIQ Kullanım Şartları, Hizmet Koşulları ve Topluluk Kuralları. Güvenli alan taahhüdü, nefret söylemine sıfır tolerans ve kullanıcı hakları.">
-  <meta name="author" content="Enes Efe Tokta">
-  <meta name="theme-color" content="#0A0A0C">
-  <link rel="canonical" href="https://queer-iq.enesefetokta.com/terms.html">
-
-  <!-- Open Graph -->
-  <meta property="og:type" content="article">
-  <meta property="og:url" content="https://queer-iq.enesefetokta.com/terms.html">
-  <meta property="og:title" content="Kullanım Şartları ve Topluluk Kuralları — QueerIQ">
-  <meta property="og:description" content="QueerIQ Topluluk İlkeleri ve Hizmet Şartları. Sıfır tolerans ve kapsayıcı öğrenme ortamı kuralları.">
-  <meta property="og:image" content="https://queer-iq.enesefetokta.com/assets/icon.png">
-
-  <!-- Favicon -->
+  <title>Gizlilik Politikası - QueerIQ</title>
+  <meta name="description" content="QueerIQ: Trivia for LGBTQIA+ Gizlilik Politikası ve KVKK Aydınlatma Metni. KVKK, GDPR ve CCPA/CPRA ilkelerine uygun veri koruma ve silme hakları.">
   <link rel="icon" type="image/png" href="assets/icon.png">
-  <link rel="apple-touch-icon" href="assets/icon.png">
-
-  <!-- Tailwind CSS via CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            brand: {
-              base: '#0A0A0C',
-              card: '#1C1C1E',
-              surface: '#2C2C2E',
-              indigo: '#6366F1',
-              indigoLight: '#818CF8',
-              rose: '#FF375F',
-              emerald: '#30D158'
-            }
-          },
-          fontFamily: {
-            sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', '"SF Pro Text"', 'Inter', 'Segoe UI', 'Roboto', 'sans-serif']
-          }
-        }
-      }
-    }
-  </script>
-
-  <!-- Custom Stylesheet -->
   <link rel="stylesheet" href="style.css">
 </head>
-<body class="bg-[#0A0A0C] text-white antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
+<body>
 
-  <!-- Top Pride Accent Ribbon -->
-  <div class="top-pride-ribbon" aria-hidden="true"></div>
-
-  <!-- Header -->
-  <header class="sticky top-0 z-50 w-full bg-[#0A0A0C]/85 backdrop-blur-xl border-b border-white/[0.08]">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between">
-      <a href="index.html" class="flex items-center gap-3 group">
-        <div class="w-9 h-9 rounded-[10px] overflow-hidden border border-white/[0.12] transition-transform group-hover:scale-105">
-          <img src="assets/icon.png" alt="QueerIQ" class="w-full h-full object-cover">
+  <!-- Global Navigation -->
+  <nav class="navbar" role="navigation" aria-label="Ana Navigasyon">
+    <div class="nav-container">
+      <a href="index.html" class="brand">
+        <div class="brand-icon-wrap">
+          <img src="assets/icon.png" alt="QueerIQ">
         </div>
-        <div class="flex flex-col">
-          <span class="text-base sm:text-lg font-extrabold tracking-tight text-white">QueerIQ</span>
-          <span class="text-[11px] font-medium text-[#8E8E93]">Kullanım Şartları</span>
-        </div>
+        <span class="brand-name">QueerIQ</span>
       </a>
 
-      <nav class="flex items-center gap-2 sm:gap-3 text-xs font-semibold">
-        <a href="privacy.html" class="hidden sm:inline-block px-3 py-1.5 rounded-lg text-[#8E8E93] hover:text-white transition-colors">
-          Gizlilik Politikası
-        </a>
-        <a href="destek-fonu.html" class="hidden sm:inline-block px-3 py-1.5 rounded-lg text-rose-400 hover:text-rose-300 transition-colors">
-          Destek Fonu
-        </a>
-        <a href="index.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#1C1C1E] hover:bg-[#2C2C2E] border border-white/[0.08] text-white transition-colors">
-          <svg class="w-3.5 h-3.5 text-[#818CF8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="15 18 9 12 15 6"></polyline>
-          </svg>
-          <span>Ana Sayfa</span>
-        </a>
-      </nav>
-    </div>
-  </header>
+      <ul class="nav-links">
+        <li><a href="index.html#features" class="nav-link" data-i18n="nav.features">Özellikler</a></li>
+        <li><a href="index.html#duels" class="nav-link" data-i18n="nav.duels">Düello &amp; Öğrenme</a></li>
+        <li><a href="index.html#safety" class="nav-link" data-i18n="nav.safety">Güvenlik &amp; Gizlilik</a></li>
+        <li><a href="destek-fonu.html" class="nav-link" data-i18n="nav.fund">Destek Fonu</a></li>
+        <li><a href="privacy.html" class="nav-link active" data-i18n="legal.privacy_title">Gizlilik Politikası</a></li>
+        <li><a href="terms.html" class="nav-link" data-i18n="legal.terms_title">Kullanım Koşulları</a></li>
+      </ul>
 
-  <main class="py-12 sm:py-16">
-    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Dil Seçimi">
+          <button class="lang-btn active" data-lang="tr" aria-pressed="true">TR</button>
+          <button class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+          <button class="lang-btn" data-lang="fr" aria-pressed="false">FR</button>
+          <button class="lang-btn" data-lang="de" aria-pressed="false">DE</button>
+          <button class="lang-btn" data-lang="es" aria-pressed="false">ES</button>
+          <button class="lang-btn" data-lang="pt" aria-pressed="false">PT</button>
+        </div>
+
+        <a href="index.html#download" class="btn-primary btn-nav-cta" data-i18n="nav.download">Uygulamayı Keşfet</a>
+
+        <button class="mobile-toggle" id="mobileNavToggle" aria-label="Menüyü Aç/Kapat">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer">
+    <a href="index.html" class="nav-link" data-i18n="legal.page_home">Ana Sayfa</a>
+    <a href="index.html#features" class="nav-link" data-i18n="nav.features">Özellikler</a>
+    <a href="index.html#safety" class="nav-link" data-i18n="nav.safety">Güvenlik &amp; Gizlilik</a>
+    <a href="destek-fonu.html" class="nav-link" data-i18n="nav.fund">Destek Fonu</a>
+    <a href="terms.html" class="nav-link" data-i18n="legal.terms_title">Kullanım Şartları</a>
+    <div class="mobile-drawer-bottom">
+      <div class="lang-switch" role="group" aria-label="Dil Seçimi">
+        <button class="lang-btn active" data-lang="tr">TR</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="fr">FR</button>
+        <button class="lang-btn" data-lang="de">DE</button>
+        <button class="lang-btn" data-lang="es">ES</button>
+        <button class="lang-btn" data-lang="pt">PT</button>
+      </div>
+      <a href="index.html#download" class="btn-primary" data-i18n="nav.download">Uygulamayı Keşfet</a>
+    </div>
+  </div>
+
+  <!-- Privacy Main Content -->
+  <main class="legal-page-main">
+    <div class="legal-page-container">
+      <!-- Breadcrumb Bar -->
+      <nav class="breadcrumb-bar" aria-label="Breadcrumb">
+        <a href="index.html" data-i18n="legal.page_home">Ana Sayfa</a>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+        <span class="current" data-i18n="privacy.title">Gizlilik Politikası</span>
+      </nav>
 
       <!-- Document Header -->
-      <div class="mb-8 space-y-3">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1C1C1E] border border-white/[0.08] text-xs font-medium text-[#8E8E93]">
-          <span class="w-1.5 h-1.5 rounded-full bg-[#818CF8]"></span>
-          <span>Son Güncelleme: Kasım 2026</span>
-        </div>
-
-        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
-          Kullanım Şartları & Topluluk Kuralları
+      <header class="legal-doc-header">
+        <h1 class="legal-doc-title" data-i18n="privacy.main_heading">
+          QueerIQ: Trivia for LGBTQIA+ – Gizlilik Politikası ve KVKK Aydınlatma Metni
         </h1>
+        <div class="legal-doc-meta">
+          <div class="legal-doc-meta-left">
+            <span class="legal-meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+              <span data-i18n="privacy.last_updated">Son güncelleme: 19 Kasım 2026</span>
+            </span>
+            <span class="legal-meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+              <span data-i18n="privacy.gdpr_label">KVKK, GDPR &amp; CCPA/CPRA Uyumlu</span>
+            </span>
+          </div>
 
-        <p class="text-sm sm:text-base text-[#8E8E93] leading-relaxed">
-          QueerIQ mobil uygulamasını ve ilişkili hizmetleri kullanarak aşağıdaki şartları ve topluluk standartlarını kabul etmiş sayılırsınız. Amacımız tüm kullanıcılar için güvenli, güçlendirici ve kapsayıcı bir öğrenme ortamı sunmaktır.
-        </p>
-
-        <!-- Quick Anchor Pills -->
-        <div class="pt-2 flex flex-wrap gap-2 text-xs font-medium">
-          <a href="#service-nature" class="px-3 py-1.5 rounded-full bg-[#1C1C1E] hover:bg-[#2C2C2E] border border-white/[0.08] text-slate-300 transition-colors">1. Hizmet Kapsamı</a>
-          <a href="#community-guidelines" class="px-3 py-1.5 rounded-full bg-rose-500/15 hover:bg-rose-500/20 border border-rose-500/30 text-rose-300 transition-colors">2. Güvenli Alan</a>
-          <a href="#intellectual-property" class="px-3 py-1.5 rounded-full bg-[#1C1C1E] hover:bg-[#2C2C2E] border border-white/[0.08] text-slate-300 transition-colors">3. Fikri Mülkiyet</a>
-          <a href="#termination" class="px-3 py-1.5 rounded-full bg-[#1C1C1E] hover:bg-[#2C2C2E] border border-white/[0.08] text-slate-300 transition-colors">4. Hesap İşlemleri</a>
-          <a href="#disclaimer" class="px-3 py-1.5 rounded-full bg-[#1C1C1E] hover:bg-[#2C2C2E] border border-white/[0.08] text-slate-300 transition-colors">5. Sorumluluk</a>
+          <a href="terms.html" class="legal-switch-pill">
+            <span data-i18n="legal.switch_to_terms">Kullanım Şartları</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
         </div>
-      </div>
+      </header>
 
-      <!-- Main Legal Card -->
-      <article class="surface-card p-6 sm:p-10 space-y-9 legal-prose">
-
-        <!-- 1 -->
-        <section id="service-nature" class="space-y-3.5">
-          <h2 class="flex items-center gap-2.5 text-lg sm:text-xl font-bold text-white">
-            <span class="w-6 h-6 rounded-lg bg-indigo-500/15 text-[#818CF8] text-xs font-bold inline-flex items-center justify-center flex-shrink-0">1</span>
-            <span>Hizmetin Niteliği ve Kapsamı</span>
+      <!-- Paper Document Card -->
+      <article class="legal-paper-card">
+        <!-- Section 1 -->
+        <section class="legal-section-block">
+          <h2 class="legal-section-title">
+            <span class="legal-section-number">1</span>
+            <span data-i18n="privacy.s1_title">1. Veri Sorumlusu</span>
           </h2>
-          <p class="text-sm text-slate-300 leading-relaxed">
-            QueerIQ; kuir tarihi, sineması, sanatı, temel insan hakları mücadeleleri ve kavramsal terminoloji alanında eğitim, farkındalık ve eğlence sunan interaktif bir mobil kültür ve trivia platformudur.
+          <p class="legal-section-paragraph" data-i18n="privacy.s1_p1">
+            Enes Efe Tokta (Bireysel Geliştirici), Türkiye
           </p>
-          <ul class="space-y-2 text-sm text-slate-300 list-disc pl-5 leading-relaxed">
-            <li><strong class="text-white">Trivia Turları:</strong> 10 soruluk bilgi yarışmaları, XP kazanımı ve seviye ilerlemesi.</li>
-            <li><strong class="text-white">Kuir Akademi:</strong> Tarih, sağlık, kültür ve temel kavramları öğreten kaydırılabilir bilgi kartları.</li>
-            <li><strong class="text-white">Kuir Sinema & Yapımlar:</strong> Kült film ve dizilerin özetleri, yayın platformu bilgileri ve yapımlara özel trivia testleri.</li>
-            <li><strong class="text-white">Haftalık Çift Arenası:</strong> Topluluk üyelerinin katıldığı haftalık çift oylamaları ve 8 farklı Onur rozetiyle profil kişiselleştirme.</li>
-          </ul>
-          <p class="text-sm text-slate-300 leading-relaxed">
-            QueerIQ, aylık net gelirlerinin %10'unu bağımsız kuir gençlik ve dayanışma projelerine aktaran <a href="destek-fonu.html" class="text-rose-400 hover:underline font-semibold">Kuir Dostlarımıza Destek Fonu</a> ile toplumsal dayanışmayı destekler.
+          <p class="legal-section-paragraph" data-i18n="privacy.s1_p2">
+            İletişim: queer-iq@enesefetokta.com veya enesefetokta009@gmail.com
+          </p>
+          <p class="legal-section-paragraph" data-i18n="privacy.s1_p3">
+            Web sitesi: https://queer-iq.enesefetokta.com
+          </p>
+          <p class="legal-section-paragraph" data-i18n="privacy.s1_p4">
+            Bu politika, QueerIQ mobil uygulaması ve web sitesi için geçerlidir. Politika; KVKK, GDPR ve CCPA/CPRA ilkelerine uygun olarak hazırlanmıştır.
           </p>
         </section>
 
-        <!-- 2 -->
-        <section id="community-guidelines" class="space-y-3.5 pt-7 border-t border-white/[0.08]">
-          <h2 class="flex items-center gap-2.5 text-lg sm:text-xl font-bold text-white">
-            <span class="w-6 h-6 rounded-lg bg-rose-500/20 text-[#FF375F] text-xs font-bold inline-flex items-center justify-center flex-shrink-0">2</span>
-            <span>Kullanıcı Davranış Kuralları & Güvenli Alan</span>
+        <!-- Section 2 -->
+        <section class="legal-section-block">
+          <h2 class="legal-section-title">
+            <span class="legal-section-number">2</span>
+            <span data-i18n="privacy.s2_title">2. Topladığımız Veriler</span>
           </h2>
-          <p class="text-sm text-slate-300 leading-relaxed">
-            QueerIQ, toksisiteden arındırılmış kapsayıcı bir dijital alandır. Platformumuzda aşağıdaki davranışlara karşı <strong class="text-white">sıfır tolerans</strong> politikası uygulanır:
+          <p class="legal-section-paragraph" data-i18n="privacy.s2_p1">
+            Hesap Bilgileri: E-posta adresi, kullanıcı adı/görünen ad, uygulama içinden seçilen avatar ve benzersiz kullanıcı kimliği (UUID). Google veya Facebook ile giriş yaparsanız, bu sağlayıcıdan yalnızca giriş için gerekli temel bilgileri (e-posta, ad) alırız.
           </p>
-          <ul class="space-y-2 text-sm text-slate-300 list-disc pl-5 leading-relaxed">
-            <li><strong class="text-white">Nefret Söylemi ve Ayrımcılık:</strong> Cinsel yönelim, cinsiyet kimliği, ırk, etnik köken, inanç, engellilik veya yaş temelinde ayrımcılık ve aşağılama içeren ifadeler kesinlikle yasaktır.</li>
-            <li><strong class="text-white">Taciz ve Siber Zorbalık:</strong> Diğer kullanıcıları hedef gösteren, rahatsız eden veya baskı oluşturan eylemler yasaktır.</li>
-            <li><strong class="text-white">Rıza Dışı İfşa (Outing):</strong> Başka bir kullanıcının kimliğini veya kişisel bilgilerini rızası olmaksızın açıklamak kabul edilemez.</li>
-            <li><strong class="text-white">Uygunsuz Kullanıcı Adları:</strong> Müstehcen, şiddet öven, nefret söylemi barındıran veya başkasını taklit eden rumuz kullanımı yasaktır.</li>
-          </ul>
-          <div class="p-4 rounded-2xl bg-[#2C2C2E] text-xs text-slate-200 leading-relaxed">
-            <strong class="text-[#FF375F]">Sıfır Tolerans İlkesi:</strong> Kuralları ihlal eden hesaplar ön ihtar yapılmaksızın kalıcı olarak kapatılır. Kullanıcılar uygulama içindeki <em>Soruyu Bildir</em> özelliğiyle hatalı veya uygunsuz içerikleri anında bildirebilir.
+          <p class="legal-section-paragraph" data-i18n="privacy.s2_p2">
+            Uygulama İçi Etkinlik: Trivia skorları, XP, seviye, can/kalp sayısı, tamamlanan Kuir Akademi kartları, Onur Rozetleri ve Çift Arenası oylamaları.
+          </p>
+          <p class="legal-section-paragraph" data-i18n="privacy.s2_p3">
+            Teknik Veriler: IP adresi (güvenlik ve spam önleme için sunucu günlüklerinde geçici olarak işlenir), cihaz modeli, işletim sistemi ve uygulama sürümü, çökme ve hata kayıtları, reklam kimliği ve uygulama kullanım istatistikleri.
+          </p>
+          <div class="legal-callout-box success" data-i18n="privacy.s2_callout">
+            Toplamadığımız Veriler: GPS/hassas konum, rehber, SMS, arama kaydı, kamera, mikrofon, biyometrik veri, sağlık verisi ve banka/kart bilgisi. Not: IP adresinden, reklam ve güvenlik hizmetleri tarafından kaba (şehir/ülke düzeyinde) konum türetilebilir.
           </div>
         </section>
 
-        <!-- 3 -->
-        <section id="intellectual-property" class="space-y-3.5 pt-7 border-t border-white/[0.08]">
-          <h2 class="flex items-center gap-2.5 text-lg sm:text-xl font-bold text-white">
-            <span class="w-6 h-6 rounded-lg bg-indigo-500/15 text-[#818CF8] text-xs font-bold inline-flex items-center justify-center flex-shrink-0">3</span>
-            <span>Fikri Mülkiyet ve İçerik Hakları</span>
+        <!-- Section 3 -->
+        <section class="legal-section-block">
+          <h2 class="legal-section-title">
+            <span class="legal-section-number">3</span>
+            <span data-i18n="privacy.s3_title">3. Cinsel Yönelim ve Cinsiyet Kimliği Hakkında</span>
           </h2>
-          <ul class="space-y-2 text-sm text-slate-300 list-disc pl-5 leading-relaxed">
-            <li>QueerIQ adı, logosu, arayüz tasarımları, yazılım kodları ve özgün içerik arşivinin tüm fikri mülkiyet hakları QueerIQ ve geliştiricisi <strong class="text-white">Enes Efe Tokta</strong>'ya aittir.</li>
-            <li>Sorular ve eğitim kartları açık tarihi belgeler, akademik yayınlar ve topluluk hafızası referans alınarak derlenmiştir.</li>
-            <li>İçeriklerin ticari amaçla izinsiz kopyalanması veya otomatik araçlarla (scraping) çekilmesi yasaktır; eğitim amaçlı alıntılar kaynak gösterilerek yapılabilir.</li>
-          </ul>
-        </section>
-
-        <!-- 4 -->
-        <section id="termination" class="space-y-3.5 pt-7 border-t border-white/[0.08]">
-          <h2 class="flex items-center gap-2.5 text-lg sm:text-xl font-bold text-white">
-            <span class="w-6 h-6 rounded-lg bg-indigo-500/15 text-[#818CF8] text-xs font-bold inline-flex items-center justify-center flex-shrink-0">4</span>
-            <span>Hesap Kapatma ve Askıya Alma Şartları</span>
-          </h2>
-          <ul class="space-y-2 text-sm text-slate-300 list-disc pl-5 leading-relaxed">
-            <li>Güvenli alan kurallarının ihlali, bot kullanımı veya XP/oylama manipülasyonu tespit edildiğinde hesaplar geçici olarak askıya alınabilir veya kalıcı olarak kapatılabilir.</li>
-            <li>Kullanıcılar istedikleri her an hesaplarını ve ilişkili tüm verilerini uygulama içinden veya <a href="privacy.html#deletion" class="text-[#818CF8] underline font-semibold">Gizlilik Politikası</a> sayfasında belirtilen e-posta yoluyla kalıcı olarak sildirebilir.</li>
-          </ul>
-        </section>
-
-        <!-- 5 -->
-        <section id="disclaimer" class="space-y-3.5 pt-7 border-t border-white/[0.08]">
-          <h2 class="flex items-center gap-2.5 text-lg sm:text-xl font-bold text-white">
-            <span class="w-6 h-6 rounded-lg bg-indigo-500/15 text-[#818CF8] text-xs font-bold inline-flex items-center justify-center flex-shrink-0">5</span>
-            <span>Sorumluluk Reddi ve Güncellemeler</span>
-          </h2>
-          <p class="text-sm text-slate-300 leading-relaxed">
-            QueerIQ, hizmeti <em class="text-slate-200">"olduğu gibi"</em> (as-is) sunar; içerik doğruluğu ve kesintisiz erişim için makul tüm teknik özen gösterilir. Bu şartlar yeni özellikler veya yasal düzenlemeler doğrultusunda güncellenebilir ve bu sayfada yayımlandığı anda yürürlüğe girer.
+          <p class="legal-section-paragraph" data-i18n="privacy.s3_p1">
+            QueerIQ, LGBTQIA+ tarihi ve kültürü üzerine bir bilgi yarışmasıdır. Hesap açmak veya uygulamayı kullanmak için cinsel yönelim ya da cinsiyet kimliği beyan etmeniz istenmez ve kaydedilmez. Uygulamayı kullanmanızdan bu tür bir çıkarım yapmaz, bu amaçla profil oluşturmaz ve bu bağlamı reklam hedeflemede kullanmayız. E-posta adresiniz ve kullanım verileriniz bu amaçla analiz edilmez.
           </p>
         </section>
 
-        <!-- 6 -->
-        <section id="terms-contact" class="space-y-3.5 pt-7 border-t border-white/[0.08]">
-          <h2 class="flex items-center gap-2.5 text-lg sm:text-xl font-bold text-white">
-            <span class="w-6 h-6 rounded-lg bg-indigo-500/15 text-[#818CF8] text-xs font-bold inline-flex items-center justify-center flex-shrink-0">6</span>
-            <span>İletişim ve Geri Bildirim</span>
+        <!-- Section 4 -->
+        <section class="legal-section-block">
+          <h2 class="legal-section-title">
+            <span class="legal-section-number">4</span>
+            <span data-i18n="privacy.s4_title">4. Verileri Neden ve Hangi Hukuki Sebeple İşleriz</span>
           </h2>
-          <div class="p-4 rounded-2xl bg-[#2C2C2E] text-xs space-y-1.5 text-slate-300">
-            <div><strong class="text-white">Uygulama:</strong> QueerIQ</div>
-            <div><strong class="text-white">Geliştirici:</strong> Enes Efe Tokta</div>
-            <div><strong class="text-white">E-posta:</strong> <a href="mailto:queer-iq@enesefetokta.com" class="text-[#818CF8] underline">queer-iq@enesefetokta.com</a></div>
-            <div><strong class="text-white">Gizlilik Politikası:</strong> <a href="privacy.html" class="text-[#818CF8] underline">https://queer-iq.enesefetokta.com/privacy.html</a></div>
+          <p class="legal-section-paragraph" data-i18n="privacy.s4_p1">
+            Sözleşmenin İfası: Hesap oluşturma, ilerlemenizin saklanması, uygulamanın çalışması ve sosyal girişle kimlik doğrulama.
+          </p>
+          <p class="legal-section-paragraph" data-i18n="privacy.s4_p2">
+            Meşru Menfaat: Güvenlik, kötüye kullanım ve spam önleme, hata ayıklama ve uygulama kararlılığı.
+          </p>
+          <p class="legal-section-paragraph" data-i18n="privacy.s4_p3">
+            Açık Rıza: Kişiselleştirilmiş reklamlar, reklam kimliği kullanımı, isteğe bağlı analitik ve bildirimler. Rızanızı dilediğiniz zaman uygulama veya cihaz ayarlarından geri çekebilirsiniz.
+          </p>
+          <p class="legal-section-paragraph" data-i18n="privacy.s4_p4">
+            Hukuki Yükümlülük: Yetkili makamların geçerli taleplerinin karşılanması.
+          </p>
+        </section>
+
+        <!-- Section 5 -->
+        <section class="legal-section-block">
+          <h2 class="legal-section-title">
+            <span class="legal-section-number">5</span>
+            <span data-i18n="privacy.s5_title">5. Hizmet Sağlayıcılar ve Alt İşleyiciler</span>
+          </h2>
+          <p class="legal-section-paragraph" data-i18n="privacy.s5_p1">
+            Supabase Inc.: Veritabanı, kimlik doğrulama ve sunucu fonksiyonları.
+          </p>
+          <p class="legal-section-paragraph" data-i18n="privacy.s5_p2">
+            Resend: Doğrulama kodu (OTP), şifre sıfırlama ve hesap silme e-postaları.
+          </p>
+          <p class="legal-section-paragraph" data-i18n="privacy.s5_p3">
+            Cloudflare, Inc.: DNS, DDoS koruması ve SSL/TLS.
+          </p>
+          <p class="legal-section-paragraph" data-i18n="privacy.s5_p4">
+            Google LLC (Firebase): Analitik ve çökme raporlama.
+          </p>
+          <p class="legal-section-paragraph" data-i18n="privacy.s5_p5">
+            Google ile Giriş ve Meta (Facebook) ile Giriş: Yalnızca siz tercih ederseniz.
+          </p>
+          <p class="legal-section-paragraph" data-i18n="privacy.s5_p6">
+            Reklam Ağları: Google AdMob, Meta Ads/Audience Network ve Unity Ads. Bu sağlayıcılar reklam göstermek için reklam kimliği, IP adresi ve cihaz bilgisi gibi verileri kendi gizlilik politikalarına göre işleyebilir.
+          </p>
+          <p class="legal-section-paragraph" data-i18n="privacy.s5_p7">
+            Google Play Billing: Ödemeler Google tarafından işlenir; kart bilgilerinizi görmeyiz.
+          </p>
+        </section>
+
+        <!-- Section 6 -->
+        <section class="legal-section-block">
+          <h2 class="legal-section-title">
+            <span class="legal-section-number">6</span>
+            <span data-i18n="privacy.s6_title">6. Reklamlar</span>
+          </h2>
+          <p class="legal-section-paragraph" data-i18n="privacy.s6_p1">
+            Uygulamada reklam gösterilir. Reklam kişiselleştirme tercihinizi uygulama içinden (AB/Birleşik Krallık'ta açılışta gösterilen onay ekranından) yönetebilirsiniz. Kişiselleştirmeyi reddederseniz yalnızca kişiselleştirilmemiş reklamlar gösterilir. Cihaz ayarlarınızdan reklam kimliğini sıfırlayabilir veya devre dışı bırakabilirsiniz. Cinsel yönelim, cinsiyet kimliği gibi hassas kategorilere dayalı reklam hedeflemesi yapmayız ve yapılmasını talep etmeyiz.
+          </p>
+        </section>
+
+        <!-- Section 7 -->
+        <section class="legal-section-block">
+          <h2 class="legal-section-title">
+            <span class="legal-section-number">7</span>
+            <span data-i18n="privacy.s7_title">7. Veri Satışı ve Paylaşımı (CCPA/CPRA)</span>
+          </h2>
+          <p class="legal-section-paragraph" data-i18n="privacy.s7_p1">
+            Verilerinizi para karşılığında satmayız. Ancak reklam ağlarıyla reklam kimliği gibi verilerin paylaşılması Kaliforniya yasasında "paylaşım" sayılabilir. Bunu istemiyorsanız, uygulamadaki reklam tercihlerinden kişiselleştirilmiş reklamları kapatabilir veya queer-iq@enesefetokta.com adresine yazarak itiraz edebilirsiniz. Bu hakkınızı kullandığınız için ayrımcılığa uğramazsınız.
+          </p>
+        </section>
+
+        <!-- Section 8 -->
+        <section class="legal-section-block">
+          <h2 class="legal-section-title">
+            <span class="legal-section-number">8</span>
+            <span data-i18n="privacy.s8_title">8. Yurt Dışına Aktarım</span>
+          </h2>
+          <p class="legal-section-paragraph" data-i18n="privacy.s8_p1">
+            Verileriniz; Supabase, Resend, Cloudflare, Google ve reklam ağlarının altyapısında Türkiye dışında (ABD, AB vb.) işlenebilir. Bu aktarımlar KVKK Madde 9, GDPR'daki uygun güvenceler (ör. standart sözleşme maddeleri) ve ilgili mevzuata uygun şekilde yapılır. Aktarım sırasında TLS, bekleme anında şifreleme gibi sektör standardı önlemler kullanılır.
+          </p>
+        </section>
+
+        <!-- Section 9 -->
+        <section class="legal-section-block">
+          <h2 class="legal-section-title">
+            <span class="legal-section-number">9</span>
+            <span data-i18n="privacy.s9_title">9. Saklama Süresi</span>
+          </h2>
+          <p class="legal-section-paragraph" data-i18n="privacy.s9_p1">
+            Verileriniz hesabınız aktif olduğu sürece saklanır. OTP ve güvenlik kayıtları süresi dolunca otomatik olarak silinir. Hesabınız silindiğinde verileriniz aktif sistemlerden silinir; teknik yedeklerde en fazla 30 gün kalabilir ve ardından yok edilir. Yasal yükümlülük gerektirdiği hâllerde ilgili kayıtlar gereken süre boyunca saklanabilir.
+          </p>
+        </section>
+
+        <!-- Section 10 -->
+        <section class="legal-section-block">
+          <h2 class="legal-section-title">
+            <span class="legal-section-number">10</span>
+            <span data-i18n="privacy.s10_title">10. Hesabınızı ve Verilerinizi Silme</span>
+          </h2>
+          <p class="legal-section-paragraph" data-i18n="privacy.s10_p1">
+            Uygulama İçinden: Profil → Hesabı Sil. E-posta/şifre ile açılan hesaplarda şifre ve 6 haneli e-posta kodu; Google/Facebook ile açılan hesaplarda e-posta kodu veya yeniden giriş ile onay istenir.
+          </p>
+          <p class="legal-section-paragraph" data-i18n="privacy.s10_p2">
+            Web Üzerinden: https://queer-iq.enesefetokta.com/delete-account ile yapılan taleplerde en geç 5 iş günü içinde işleme alınır.
+          </p>
+          <p class="legal-section-paragraph" data-i18n="privacy.s10_p3">
+            E-posta İle: queer-iq@enesefetokta.com veya enesefetokta009@gmail.com adresine silme talebi gönderin. Talebiniz en geç 5 iş günü içinde işleme alınır.
+          </p>
+          <p class="legal-section-paragraph" data-i18n="privacy.s10_p4">
+            Facebook ile giriş yaptıysanız, Facebook ayarlarından uygulama erişimini kaldırıp yukarıdaki yollardan verilerinizin silinmesini de isteyebilirsiniz.
+          </p>
+        </section>
+
+        <!-- Section 11 -->
+        <section class="legal-section-block">
+          <h2 class="legal-section-title">
+            <span class="legal-section-number">11</span>
+            <span data-i18n="privacy.s11_title">11. Yaş Sınırı</span>
+          </h2>
+          <p class="legal-section-paragraph" data-i18n="privacy.s11_p1">
+            QueerIQ 18 yaş ve üzeri kullanıcılar içindir; 18 yaşın altındaki çocuklara yönelik değildir. 18 yaş altı bir kişiye ait veri toplandığını fark edersek ilgili hesabı ve verileri siler, reklam taleplerini çocuğa yönelik olmayan şekilde yönetiriz.
+          </p>
+        </section>
+
+        <!-- Section 12 -->
+        <section class="legal-section-block">
+          <h2 class="legal-section-title">
+            <span class="legal-section-number">12</span>
+            <span data-i18n="privacy.s12_title">12. Haklarınız</span>
+          </h2>
+          <p class="legal-section-paragraph" data-i18n="privacy.s12_p1">
+            KVKK Madde 11 (Türkiye): Verilerinizin işlenip işlenmediğini öğrenme; bilgi talep etme; amacına uygun kullanılıp kullanılmadığını öğrenme; yurt içi/yurt dışı aktarılan üçüncü kişileri bilme; eksik veya yanlış işlenmişse düzeltilmesini isteme; silinmesini veya yok edilmesini isteme; bu işlemlerin üçüncü kişilere bildirilmesini isteme; otomatik analiz sonucu aleyhinize bir sonuca itiraz etme ve kanuna aykırı işleme nedeniyle zararın giderilmesini talep etme.
+          </p>
+          <p class="legal-section-paragraph" data-i18n="privacy.s12_p2">
+            GDPR (AB/Birleşik Krallık): Erişim, düzeltme, silme, işlemeyi kısıtlama, veri taşınabilirliği, itiraz, rızayı geri çekme ve yetkili denetim otoritesine şikâyet hakkı.
+          </p>
+          <p class="legal-section-paragraph" data-i18n="privacy.s12_p3">
+            CCPA/CPRA (Kaliforniya): Bilme, silme, düzeltme, paylaşımdan çıkma (opt-out) ve ayrımcılığa uğramama hakkı.
+          </p>
+          <div class="legal-callout-box" data-i18n="privacy.s12_callout">
+            Başvurular İçin: queer-iq@enesefetokta.com veya enesefetokta009@gmail.com. Talepleri mevzuattaki sürelerde (KVKK'da en geç 30 gün) yanıtlarız.
           </div>
         </section>
 
+        <!-- Section 13 -->
+        <section class="legal-section-block">
+          <h2 class="legal-section-title">
+            <span class="legal-section-number">13</span>
+            <span data-i18n="privacy.s13_title">13. Güvenlik</span>
+          </h2>
+          <p class="legal-section-paragraph" data-i18n="privacy.s13_p1">
+            Verilerinizin korunması için aktarımda şifreleme (TLS), erişim kontrolü ve kimlik doğrulama gibi makul teknik ve idari önlemler uygularız. Ancak internet üzerinden yapılan hiçbir aktarımın tamamen güvenli olduğu garanti edilemez.
+          </p>
+        </section>
+
+        <!-- Section 14 -->
+        <section class="legal-section-block">
+          <h2 class="legal-section-title">
+            <span class="legal-section-number">14</span>
+            <span data-i18n="privacy.s14_title">14. Değişiklikler</span>
+          </h2>
+          <p class="legal-section-paragraph" data-i18n="privacy.s14_p1">
+            Bu politikayı güncelleyebiliriz. Önemli değişiklikleri uygulama içinden veya web sitesinden duyururuz. Güncel sürüm her zaman bu sayfada yayımlanır.
+          </p>
+        </section>
       </article>
+
+      <!-- Bottom Nav Actions -->
+      <div class="legal-doc-bottom-actions">
+        <a href="index.html" class="btn-secondary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          <span data-i18n="legal.btn_back_home">Ana Sayfa</span>
+        </a>
+
+        <a href="terms.html" class="btn-primary">
+          <span data-i18n="legal.switch_to_terms">Kullanım Şartları</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </a>
+      </div>
     </div>
   </main>
 
   <!-- Footer -->
-  <footer class="border-t border-white/[0.08] py-10 text-xs text-[#8E8E93]">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div class="flex items-center gap-2.5">
-        <img src="assets/icon.png" alt="QueerIQ" class="w-6 h-6 rounded-md border border-white/[0.12]">
-        <span class="font-bold text-white">QueerIQ</span>
-        <span>•</span>
-        <span>© 2026</span>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand-col">
+          <a href="index.html" class="brand">
+            <div class="brand-icon-wrap">
+              <img src="assets/icon.png" alt="QueerIQ Logo">
+            </div>
+            <span class="brand-name">QueerIQ</span>
+          </a>
+          <p class="footer-desc" data-i18n="footer.brand_desc">
+            Kuir kültürünü, tarihini ve dayanışmasını interaktif trivia ve mikro-öğrenme yoluyla herkes için güvenli kılan modern platform.
+          </p>
+        </div>
+
+        <div>
+          <div class="footer-col-title" data-i18n="footer.col_product">Ürün</div>
+          <ul class="footer-list">
+            <li><a href="index.html#features" class="footer-link" data-i18n="nav.features">Özellikler</a></li>
+            <li><a href="index.html#duels" class="footer-link" data-i18n="nav.duels">Düello & Öğrenme</a></li>
+            <li><a href="index.html#download" class="footer-link" data-i18n="nav.download">Uygulama</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title" data-i18n="footer.col_safety">Güvenlik & İlkeler</div>
+          <ul class="footer-list">
+            <li><a href="index.html#safety" class="footer-link" data-i18n="nav.safety">Güvenlik İlkeleri</a></li>
+            <li><a href="destek-fonu.html" class="footer-link" data-i18n="nav.fund">Destek Fonu</a></li>
+            <li><a href="delete-account.html" class="footer-link" data-i18n="nav.delete_account">Hesap Silme</a></li>
+            <li><a href="terms.html" class="footer-link" data-i18n="footer.link_guidelines">Topluluk Kuralları</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title" data-i18n="footer.col_legal">Yasal Belgeler</div>
+          <ul class="footer-list">
+            <li><a href="terms.html" class="footer-link" data-i18n="footer.link_terms">Kullanım Şartları</a></li>
+            <li><a href="privacy.html" class="footer-link" data-i18n="footer.link_privacy">Gizlilik Politikası</a></li>
+          </ul>
+        </div>
       </div>
-      <div class="flex flex-wrap items-center justify-center gap-5">
-        <a href="index.html" class="hover:text-white transition-colors">Ana Sayfa</a>
-        <a href="destek-fonu.html" class="text-rose-400 hover:underline">Destek Fonu</a>
-        <a href="hesap-silme.html" class="text-[#FF453A] hover:underline">Hesap Silme</a>
-        <a href="privacy.html" class="hover:text-white transition-colors">Gizlilik Politikası</a>
-        <a href="terms.html" class="text-white font-semibold">Kullanım Şartları</a>
+
+      <div class="footer-bottom">
+        <div data-i18n="footer.copy">© 2026 QueerIQ. Tüm hakları saklıdır.</div>
+        <div class="footer-pride-mark">
+          <span class="footer-pride-bar" aria-hidden="true"></span>
+          <span data-i18n="footer.pride_tag">Eşitlik, çeşitlilik ve onur ile geliştirildi.</span>
+        </div>
       </div>
     </div>
   </footer>
@@ -231,3 +414,4 @@
   <script src="script.js"></script>
 </body>
 </html>
+

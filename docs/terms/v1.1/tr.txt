@@ -1,0 +1,84 @@
+QueerIQ: Trivia for LGBTQIA+ – Kullanım Koşulları
+
+Sürüm 1.1 – Yürürlük ve son güncelleme tarihi: 28 Kasım 2026
+
+1. Hizmet Sağlayıcı ve Genel Bilgiler
+Uygulama / Platform: QueerIQ: Trivia for LGBTQIA+
+Koşulların Adresi: https://queer-iq.enesefetokta.com/terms.html
+Hizmet Sağlayıcı: Enes Efe Tokta (bireysel geliştirici), Türkiye
+İletişim: queer-iq@enesefetokta.com veya enesefetokta009@gmail.com
+
+QueerIQ'yu indirerek, hesap oluşturarak veya kullanarak bu Koşullar'ı kabul etmiş sayılırsınız. Kişisel verilerinizin nasıl işlendiği [GİZLİLİK POLİTİKASI BAĞLANTISI: https://queer-iq.enesefetokta.com/privacy.html] adresindeki Gizlilik Politikası'nda açıklanmıştır ve bu Koşullar'ın ayrılmaz bir parçasıdır. Koşullar'ı kabul etmiyorsanız uygulamayı kullanmayın.
+
+2. Yaş Sınırı ve Kullanıcı Uygunluğu (18+)
+QueerIQ yalnızca 18 yaş ve üzeri yetişkinler içindir. Uygulamaya kayıt olan veya uygulamayı kullanan herkes en az 18 yaşında olduğunu ve bu Koşullar'ı bağlayıcı olarak kabul ettiğini beyan eder. Yaş, geliştirici tarafından ayrıca doğrulanmaz; 18 yaşın altında olduğu anlaşılan bir kullanıcının hesabı ve verileri silinebilir.
+
+3. Sağlık ve Eğitim İçeriklerine İlişkin Sorumluluk Reddi
+İçerik Kapsamı: Kuir Akademi ve trivia sorularında yer alan cinsel sağlık, korunma yöntemleri (kondom, PrEP vb.) ve üreme sağlığı bilgileri yalnızca genel farkındalık ve eğitim amaçlıdır.
+Tıbbi Tavsiye Değildir: Uygulamadaki hiçbir içerik profesyonel tıbbi tavsiye, klinik tanı veya tedavi yerine geçmez. Sağlığınızla ilgili kararları vermeden önce yetkili bir sağlık uzmanına başvurunuz. Acil bir sağlık durumunda bulunduğunuz ülkenin acil yardım hattını (Türkiye'de 112) arayın.
+Doğruluk: İçerikleri güncel ve doğru tutmaya özen gösteririz; ancak tıbbi bilgiler zamanla değişebilir ve her ülkede aynı geçerli olmayabilir. Bir hata fark ederseniz queer-iq@enesefetokta.com adresine bildirebilirsiniz.
+
+4. Kullanıcı Hesapları ve Kabul Edilebilir Kullanım
+Hesap Güvenliği: Hesap bilgilerinizin (e-posta hesabınız, şifreniz ve doğrulama kodlarınız) güvenliğinden siz sorumlusunuz. Hesabınız kişiseldir; devredilemez ve paylaşılamaz.
+Kullanıcı Adı ve Avatar: Seçtiğiniz kullanıcı adı başkasının kimliğini taklit etmemeli; nefret söyleminden, tacizden veya müstehcen ifadelerden arındırılmış olmalıdır. Uygunsuz bulduğunuz kullanıcı adlarını queer-iq@enesefetokta.com adresine bildirebilirsiniz; bu tür adları değiştirme veya kaldırma hakkımız saklıdır.
+Yasaklı davranışlar:
+Uygulamanın sunucu altyapısına, API'lerine veya veritabanına yetkisiz erişmeye çalışmak.
+Bot, otomasyon veya benzeri yöntemlerle haksız XP kazanmak ya da Çift Arenası oylarını manipüle etmek.
+Uygulamayı kopyalamak amacıyla tersine mühendislik yapmak veya alt yapıya zarar vermek (kanunen izin verilen haller saklıdır).
+Nefret söylemi, taciz, tehdit veya yasa dışı amaçlarla platformu kullanmak.
+Başka kullanıcıların hesaplarına erişmeye çalışmak veya kişisel bilgilerini izinsiz toplamak.
+Hesabın Askıya Alınması / Silinmesi: Bu kurallara aykırı davranışları tespit etmemiz hâlinde hesabı uyarı yaparak veya yapmadan geçici olarak askıya alma ya da kapatma hakkımız saklıdır. Hesabınızın kapatılmasına itiraz etmek için iletisim adresimize yazabilirsiniz. Siz de dilediğiniz zaman uygulama içinden (Profil → Hesabı Sil) veya Gizlilik Politikası'nda belirtilen diğer yöntemlerle hesabınızı kalıcı olarak silebilirsiniz.
+Önemli: Hesabınızı silmeniz, Google Play üzerinden başlattığınız abonelikleri otomatik olarak iptal etmez. Abonelik ücretlerinin tahsil edilmesini istemiyorsanız, hesabınızı silmeden önce aboneliğinizi Google Play'den ayrıca iptal etmeniz gerekir.
+
+5. Reklamlar
+Uygulamanın ücretsiz sürümünde üçüncü taraf reklam ağları (Google AdMob, Meta ve Unity Ads) üzerinden reklamlar gösterilir. Reklamların içeriğinden ilgili reklam verenler sorumludur. Reklam kişiselleştirme tercihlerinize ilişkin ayrıntılar Gizlilik Politikası’ndadır.
+
+6. Fikri Mülkiyet Hakları
+Uygulama Varlıkları: QueerIQ adı, logosu, özel arayüz tasarımları, rozet illüstrasyonları, soru veritabanı ve yazılım kodları geliştirici Enes Efe Tokta'ya aittir. Yazılı izin olmaksızın kopyalanamaz, çoğalttırılamaz veya ticari amaçla dağıtılamaz. Size, uygulamayı kişisel ve ticari olmayan amaçlarla kullanmak için sürekli olmayan, devredilemez, sınırlı bir kullanım hakkı tanınır.
+Üçüncü Taraf Referanslar: Trivia sorularında ve Çift Arenası bölümünde adı geçen dizi, film, kitap veya kurgusal karakter adları ilgili hak sahiplerine aittir. Bu adlar; eğitim, eleştiri ve kültürel bilgi yarışması amacıyla, ilgili mevzuatta (Türkiye'de 5846 sayılı FSEK'in alıntı hükmleri ve diğer ülkelerdeki benzer istisnalar) izin verilen çerçevede referans gösterilmektedir. QueerIQ, adı geçen yapımların veya hak sahiplerinin onayladığı ya da onlarla bağlantılı bir uygulama değildir.
+Telif İhlali Bildirimi: Bir içeriğin haklarınızı ihlal ettiğini düşünüyorsanız queer-iq@enesefetokta.com adresine ilgili içeriği ve hak sahipliğinizi belirten bir bildirim gönderebilirsiniz; bildirimi inceleyip gerekli hâllerde içeriği düzenler veya kaldırırız.
+
+7. Puanlama ve Ödüllendirme Sistemi
+QueerIQ'da XP (deneyim puanı), seviye, Onur Rozetleri ve başarı oranı yalnızca uygulama içi ilerlemenizi göstermek ve oyun deneyimini eğlenceli kılmak için kullanılır. Bunların gerçek para değeri yoktur; nakde, ürüne veya başka bir ödüle çevrilemez ve devredilemez.
+
+7.1 XP kazanma kuralları
+a) Trivia turları. Her soru için süre 15 saniyedir. Bir turda kazandığınız XP, o turdaki başarı oranınıza göre belirlenir:
+
+
+Hız bonusu: Bir soruyu ilk 5 saniye içinde doğru yanıtlarsanız +5 XP kazanırsınız. Hız bonusu, turun XP'sinin parçasıdır: tur başarı oranınız %50'nin altında kalırsa bonus dahil hiçbir XP verilmez.
+b) Kuir Akademi içerikleri. Bir akademi içeriğini ilk kez tamamladığınızda 20 XP kazanırsınız. Aynı içeriği tekrar kullanmanız XP kazandırmaz.
+c) Çift Arenası (Ship Battles). Çift Arenası'nda kullandığınız her oy için 30 XP kazanırsınız.
+
+7.2 Başarı oranı
+Başarı oranı XP'den bağımsızdır ve her soru için ayrı hesaplanır. Uygulamayı kurduğunuz andan itibaren yanıtlamanız istenen tüm sorular dikkate alınır; yanlış yanıt ile boş bırakılan (süresi dolan) soru aynı sayılır. Başarı oranı, doğru yanıt sayısının toplam soru sayısına bölünmesiyle bulunur.
+Örnek: 100 sorunun 60'ına doğru, 30'una yanlış yanıt verdiyseniz ve 10'unu boş bıraktıysanız başarı oranınız %60'tır. Başarı oranı %0 ile %100 arasında değer alır. Şimdilik başarı oranı yalnızca soru bazında hesaplanır; ileride farklı ölçütler eklenebilir.
+
+7.3 Genel kurallar
+Hesabınız silindiğinde XP, seviye, rozet ve başarı oranı verileriniz de silinir.
+Bot, otomasyon veya hata/açık kullanımı gibi haksız yollarla elde edildiği anlaşılan XP, rozet ve oranları düzeltme veya sıfırlama hakkımız saklıdır (bkz. Madde 4).
+Teknik bir hata nedeniyle yanlış hesaplanan XP veya oranları düzeltebiliriz.
+Bu kuralları ve XP miktarlarını güncelleyebiliriz; önemli değişiklikleri Madde 11'de belirtildiği şekilde duyururuz.
+
+8. Gelir Modeli ve Uygulama İçi Özellikler
+Ödeme Altyapısı: Uygulama içi abonelikler (QueerIQ+) ve tek seferlik dijital ürünler (ekstra can, joker paketleri, özel trivia paketleri) yalnızca Google Play Faturalandırma (Google Play Billing) üzerinden satın alınır. Geliştirici kredi kartı veya banka bilgilerinizi görmez ve saklamaz.
+Fiyat ve Dönem Bilgisi: Her aboneliğin güncel ücreti, faturalandırma dönemi (aylık veya yıllık) ve varsa ücretsiz deneme/indirim koşulları satın alma ekranında satın almadan önce açıkça gösterilir. Satın alma ekranında gösterilen bilgiler esastır.
+Otomatik Yenileme: QueerIQ+ abonelikleri seçilen döneme göre (aylık veya yıllık) otomatik olarak yenilenir. Mevcut dönemin bitiminden en az 24 saat önce iptal edilmediği sürece, bir sonraki dönemin ücreti Google Play hesabınızdan tahsil edilir.
+İptal ve Yönetim: Aboneliğinizi dilediğiniz zaman Google Play Store → Ödemeler ve abonelikler → Abonelikler menüsünden yönetebilir veya iptal edebilirsiniz. İptal, mevcut faturalandırma dönemi sonunda geçerli olur; o dönemin kalan süresi boyunca premium ayrıcalıklarınız (5 dakikada bir can yenilenmesi, çevrimdışı mod vb.) devam eder.
+İade ve Cayma: İade talepleri Google Play'in iade politikası kapsamında Google Play üzerinden değerlendirilir. Dijital içerik ve hizmetlerde, ifasına sizin onayınızla başlanmış olması hâlinde mevzuat uyarınca cayma hakkı sona erebilir. Bununla birlikte, bulunduğunuz ülkedeki zorunlu tüketici hakları (örneğin hizmetin teknik bir arıza nedeniyle hiç sunulamaması veya AB/Birleşik Krallık'taki yasal cayma hakkı kuralları) saklıdır ve bu Koşullar bunları sınırlamaz.
+Sanal Öğeler: Hızlı can yenilenmesi, jokerler, trivia paketleri ve XP puanları yalnızca uygulama içinde kullanım hakkı sağlar; gerçek para değeri yoktur, nakde çevrilemez ve devredilemez. Hesabınız silindiğinde veya kapatıldığında kullanılmamış sanal öğeler geçersiz olur.
+Fiyat Değişiklikleri: Abonelik fiyatlarını güncelleme hakkımız saklıdır. Fiyat artışları yürürlüğe girmeden önce size Google Play üzerinden bildirilir; gerekli durumlarda onayınız istenir. Onaylamazsanız abonelik yeni fiyatla yenilenmez.
+
+9. Hizmetin Kesintiye Uğraması ve Değişiklikler
+Uygulamayı kesintisiz ve hatasız sunmayı hedefleriz; ancak sunucu bakımı, üçüncü taraf hizmet kesintileri veya olağanüstü durumlar nedeniyle geçici erişim sorunları yaşanabilir. Özellikleri ve içerikleri zaman zaman değiştirebilir veya kaldırabiliriz. Ücretli bir özelliğin sunulmaması hâlinde, mevzuattan doğan haklarınız (ücret iadesi dahil) saklıdır.
+
+10. Sorumluluğun Sınırlandırılması
+Uygulama, yasaların izin verdiği ölçüde "olduğu gibi" ve "mevcut haliyle" sunulur. Yasaların izin verdiği azami ölçüde, geliştirici uygulamanın kullanımından veya kullanılamamasından doğan dolaylı zararlardan sorumlu tutulamaz. Bu sınırlama; kast veya ağır kusurdan doğan sorumluluğu, ölüm veya bedensel zarar sorumluluğunu ve kanunen sınırlandırılamayacak diğer sorumlulukları kapsamaz.
+
+11. Koşullar'ın Değiştirilmesi
+Bu Koşullar'ı zaman zaman güncelleyebiliriz. Önemli değişiklikleri yürürlüğe girmeden önce uygulama içinden veya web sitesinden duyururız. Değişiklikten sonra uygulamayı kullanmaya devam etmeniz, güncel Koşullar'ı kabul ettiğiniz anlamına gelir. Kabul etmiyorsanız hesabınızı silebilirsiniz.
+
+12. Uygulanacak Hukuk ve Uyuşmazlıklar
+Bu Koşullar Türkiye Cumhuriyeti yasalarına tabidir. Uyuşmazlıklarda Türkiye mahkemeleri ve icra daireleri yetkilidir. Ancak tüketici sıfatıyla yerleşik olduğunuz ülkenin zorunlu tüketici koruma hükümleri ve o ülkedeki mahkemelere/tüketici hakem heyetlerine başvuru haklarınız saklıdır. Türkiye'de tüketici şikayetleriniz için ilgili Tüketici Hakem Heyeti veya Tüketici Mahkemesi'ne başvurabilirsiniz.
+
+13. Kısmi Geçersizlik ve İletişim
+Bu Koşullar'ın herhangi bir hükmü geçersiz sayılırsa, diğer hükümler geçerliliğini korur. Sorularınız, şikâyetleriniz ve talepleriniz için: queer-iq@enesefetokta.com veya enesefetokta009@gmail.com

@@ -1,0 +1,68 @@
+QueerIQ: Trivia for LGBTQIA+ – Gizlilik Politikası ve KVKK Aydınlatma Metni
+
+Son güncelleme: 19 Kasım 2026
+
+1. Veri Sorumlusu
+Enes Efe Tokta (Bireysel Geliştirici), Türkiye
+İletişim: queer-iq@enesefetokta.com veya enesefetokta009@gmail.com
+Web sitesi: https://queer-iq.enesefetokta.com
+
+Bu politika, QueerIQ mobil uygulaması ve web sitesi için geçerlidir. Politika; KVKK, GDPR ve CCPA/CPRA ilkelerine uygun olarak hazırlanmıştır.
+
+2. Topladığımız Veriler
+Hesap Bilgileri: E-posta adresi, kullanıcı adı/görünen ad, uygulama içinden seçilen avatar ve benzersiz kullanıcı kimliği (UUID). Google veya Facebook ile giriş yaparsanız, bu sağlayıcıdan yalnızca giriş için gerekli temel bilgileri (e-posta, ad) alırız.
+Uygulama İçi Etkinlik: Trivia skorları, XP, seviye, can/kalp sayısı, tamamlanan Kuir Akademi kartları, Onur Rozetleri ve Çift Arenası oylamaları.
+Teknik Veriler: IP adresi (güvenlik ve spam önleme için sunucu günlüklerinde geçici olarak işlenir), cihaz modeli, işletim sistemi ve uygulama sürümü, çökme ve hata kayıtları, reklam kimliği ve uygulama kullanım istatistikleri.
+Toplamadığımız Veriler: GPS/hassas konum, rehber, SMS, arama kaydı, kamera, mikrofon, biyometrik veri, sağlık verisi ve banka/kart bilgisi. Not: IP adresinden, reklam ve güvenlik hizmetleri tarafından kaba (şehir/ülke düzeyinde) konum türetilebilir.
+
+3. Cinsel Yönelim ve Cinsiyet Kimliği Hakkında
+QueerIQ, LGBTQIA+ tarihi ve kültürü üzerine bir bilgi yarışmasıdır. Hesap açmak veya uygulamayı kullanmak için cinsel yönelim ya da cinsiyet kimliği beyan etmeniz istenmez ve kaydedilmez. Uygulamayı kullanmanızdan bu tür bir çıkarım yapmaz, bu amaçla profil oluşturmaz ve bu bağlamı reklam hedeflemede kullanmayız. E-posta adresiniz ve kullanım verileriniz bu amaçla analiz edilmez.
+
+4. Verileri Neden ve Hangi Hukuki Sebeple İşleriz
+Sözleşmenin İfası: Hesap oluşturma, ilerlemenizin saklanması, uygulamanın çalışması ve sosyal girişle kimlik doğrulama.
+Meşru Menfaat: Güvenlik, kötüye kullanım ve spam önleme, hata ayıklama ve uygulama kararlılığı.
+Açık Rıza: Kişiselleştirilmiş reklamlar, reklam kimliği kullanımı, isteğe bağlı analitik ve bildirimler. Rızanızı dilediğiniz zaman uygulama veya cihaz ayarlarından geri çekebilirsiniz.
+Hukuki Yükümlülük: Yetkili makamların geçerli taleplerinin karşılanması.
+
+5. Hizmet Sağlayıcılar ve Alt İşleyiciler
+Supabase Inc.: Veritabanı, kimlik doğrulama ve sunucu fonksiyonları.
+Resend: Doğrulama kodu (OTP), şifre sıfırlama ve hesap silme e-postaları.
+Cloudflare, Inc.: DNS, DDoS koruması ve SSL/TLS.
+Google LLC (Firebase): Analitik ve çökme raporlama.
+Google ile Giriş ve Meta (Facebook) ile Giriş: Yalnızca siz tercih ederseniz.
+Reklam Ağları: Google AdMob, Meta Ads/Audience Network ve Unity Ads. Bu sağlayıcılar reklam göstermek için reklam kimliği, IP adresi ve cihaz bilgisi gibi verileri kendi gizlilik politikalarına göre işleyebilir.
+Google Play Billing: Ödemeler Google tarafından işlenir; kart bilgilerinizi görmeyiz.
+
+6. Reklamlar
+Uygulamada reklam gösterilir. Reklam kişiselleştirme tercihinizi uygulama içinden (AB/Birleşik Krallık'ta açılışta gösterilen onay ekranından) yönetebilirsiniz. Kişiselleştirmeyi reddederseniz yalnızca kişiselleştirilmemiş reklamlar gösterilir. Cihaz ayarlarınızdan reklam kimliğini sıfırlayabilir veya devre dışı bırakabilirsiniz. Cinsel yönelim, cinsiyet kimliği gibi hassas kategorilere dayalı reklam hedeflemesi yapmayız ve yapılmasını talep etmeyiz.
+
+7. Veri Satışı ve Paylaşımı (CCPA/CPRA)
+Verilerinizi para karşılığında satmayız. Ancak reklam ağlarıyla reklam kimliği gibi verilerin paylaşılması Kaliforniya yasasında "paylaşım" sayılabilir. Bunu istemiyorsanız, uygulamadaki reklam tercihlerinden kişiselleştirilmiş reklamları kapatabilir veya queer-iq@enesefetokta.com adresine yazarak itiraz edebilirsiniz. Bu hakkınızı kullandığınız için ayrımcılığa uğramazsınız.
+
+8. Yurt Dışına Aktarım
+Verileriniz; Supabase, Resend, Cloudflare, Google ve reklam ağlarının altyapısında Türkiye dışında (ABD, AB vb.) işlenebilir. Bu aktarımlar KVKK Madde 9, GDPR'daki uygun güvenceler (ör. standart sözleşme maddeleri) ve ilgili mevzuata uygun şekilde yapılır. Aktarım sırasında TLS, bekleme anında şifreleme gibi sektör standardı önlemler kullanılır.
+
+9. Saklama Süresi
+Verileriniz hesabınız aktif olduğu sürece saklanır. OTP ve güvenlik kayıtları süresi dolunca otomatik olarak silinir. Hesabınız silindiğinde verileriniz aktif sistemlerden silinir; teknik yedeklerde en fazla 30 gün kalabilir ve ardından yok edilir. Yasal yükümlülük gerektirdiği hâllerde ilgili kayıtlar gereken süre boyunca saklanabilir.
+
+10. Hesabınızı ve Verilerinizi Silme
+Uygulama İçinden: Profil → Hesabı Sil. E-posta/şifre ile açılan hesaplarda şifre ve 6 haneli e-posta kodu; Google/Facebook ile açılan hesaplarda e-posta kodu veya yeniden giriş ile onay istenir.
+Web Üzerinden: https://queer-iq.enesefetokta.com/delete-account ile yapılan taleplerde en geç 5 iş günü içinde işleme alınır.
+E-posta İle: queer-iq@enesefetokta.com veya enesefetokta009@gmail.com adresine silme talebi gönderin. Talebiniz en geç 5 iş günü içinde işleme alınır.
+Facebook ile giriş yaptıysanız, Facebook ayarlarından uygulama erişimini kaldırıp yukarıdaki yollardan verilerinizin silinmesini de isteyebilirsiniz.
+
+11. Yaş Sınırı
+QueerIQ 18 yaş ve üzeri kullanıcılar içindir; 18 yaşın altındaki çocuklara yönelik değildir. 18 yaş altı bir kişiye ait veri toplandığını fark edersek ilgili hesabı ve verileri siler, reklam taleplerini çocuğa yönelik olmayan şekilde yönetiriz.
+
+12. Haklarınız
+KVKK Madde 11 (Türkiye): Verilerinizin işlenip işlenmediğini öğrenme; bilgi talep etme; amacına uygun kullanılıp kullanılmadığını öğrenme; yurt içi/yurt dışı aktarılan üçüncü kişileri bilme; eksik veya yanlış işlenmişse düzeltilmesini isteme; silinmesini veya yok edilmesini isteme; bu işlemlerin üçüncü kişilere bildirilmesini isteme; otomatik analiz sonucu aleyhinize bir sonuca itiraz etme ve kanuna aykırı işleme nedeniyle zararın giderilmesini talep etme.
+GDPR (AB/Birleşik Krallık): Erişim, düzeltme, silme, işlemeyi kısıtlama, veri taşınabilirliği, itiraz, rızayı geri çekme ve yetkili denetim otoritesine şikâyet hakkı.
+CCPA/CPRA (Kaliforniya): Bilme, silme, düzeltme, paylaşımdan çıkma (opt-out) ve ayrımcılığa uğramama hakkı.
+
+Başvurular İçin: queer-iq@enesefetokta.com veya enesefetokta009@gmail.com. Talepleri mevzuattaki sürelerde (KVKK'da en geç 30 gün) yanıtlarız.
+
+13. Güvenlik
+Verilerinizin korunması için aktarımda şifreleme (TLS), erişim kontrolü ve kimlik doğrulama gibi makul teknik ve idari önlemler uygularız. Ancak internet üzerinden yapılan hiçbir aktarımın tamamen güvenli olduğu garanti edilemez.
+
+14. Değişiklikler
+Bu politikayı güncelleyebiliriz. Önemli değişiklikleri uygulama içinden veya web sitesinden duyururuz. Güncel sürüm her zaman bu sayfada yayımlanır.
